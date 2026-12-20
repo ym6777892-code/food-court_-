@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة تحكم المدير | FOOD COURT</title>
+  <link rel="icon" href="../food_court_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__in">
+      <div class="topbar__brand">
+        <img src="../food_court_logo.jpg" alt="FOOD COURT" class="topbar__logo">
+        <div>
+          <h1>لوحة تحكم المدير</h1>
+          <p>تعديل الأسعار والأصناف والصور — جاهز للربط مع Odoo</p>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <a href="../index.html" target="_blank" class="btn btn--ghost">معاينة الموقع ↗</a>
+        <button id="saveBtn" type="button" class="btn btn--primary">حفظ التعديلات</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Status & Quick Actions -->
+    <section class="status-bar">
+      <div id="statusText" class="status-pill">جاري تحميل البيانات...</div>
+      <div class="status-actions">
+        
+        <button id="resetBtn" type="button" class="btn btn--danger-ghost">استعادة الأصلي</button>
+      </div>
+    </section>
+
+    <!-- Send Offer Notification Box -->
+    <details class="offer-sender" open>
+      <summary>🔔 إرسال إشعار عرض للعملاء</summary>
+      <div class="offer-sender__body">
+        <div class="offer-sender__grid">
+          <label class="field">
+            <span>المطعم</span>
+            <select id="offerBrandSelect" class="offer-select">
+              <option value="go-crispy">GO CRISPY</option>
+              <option value="e3genha">أعجنها (E3GENHA)</option>
+              <option value="5-burger">5 BURGER</option>
+              <option value="batatsaya">بطاطساية (BATATSAYA)</option>
+              <option value="mabhara">مبهرة (MABHARA)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>عنوان العرض</span>
+            <input id="offerTitleInput" type="text" placeholder="مثال: خصم 20% على جميع الساندوتشات اليوم">
+          </label>
+        </div>
+        <label class="field">
+          <span>تفاصيل العرض</span>
+          <textarea id="offerDescInput" rows="2" placeholder="مثال: ساري اليوم حتى الساعة 12 منتصف الليل داخل ممشى الزمالك"></textarea>
+        </label>
+
+        <div class="offer-img-row">
+          <img id="offerImgPreview" class="offer-img-preview" alt="" hidden>
+          <label class="file-btn">
+            <span>إرفاق صورة للعرض (اختياري)</span>
+            <input id="offerImgInput" type="file" accept="image/*" hidden>
+          </label>
+          <button id="offerImgClearBtn" type="button" class="clear-img-btn" hidden>مسح الصورة</button>
+        </div>
+
+        <div class="offer-sender__actions">
+          <button id="sendOfferBtn" type="button" class="btn btn--primary">إرسال الإشعار للعملاء 🔔</button>
+          <span class="offer-sender__note">يصل فوراً لكل العملاء المفعّلين للإشعارات (في الوضع التجريبي يظهر مباشرة على نفس المتصفح — وعند ربط الداتا بيز يصل لكل الموبايلات حتى لو الموقع مقفول).</span>
+        </div>
+
+        <div id="sentOffersWrap" class="sent-offers" hidden>
+          <h4>الإشعارات المرسلة مؤخراً</h4>
+          <div id="sentOffersList" class="sent-offers__list"></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Restaurant Tabs -->
+    <nav id="brandTabs" class="brand-tabs" aria-label="اختر المطعم"></nav>
+
+    <!-- Search & Filters -->
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="ابحث عن صنف بالعربي أو الإنجليزي..." class="search-input" autocomplete="off">
+      <label class="toggle-chip">
+        <input id="showOdooIds" type="checkbox">
+        <span>إظهار حقل كود Odoo</span>
+      </label>
+    </div>
+
+    <!-- Menu Editor -->
+    <div id="editorRoot" class="editor-root"></div>
+
+    <!-- Future Odoo Integration Box -->
+    <details class="odoo-box">
+      <summary>إعدادات الربط المستقبلي مع نظام Odoo (غير مفعّل حالياً)</summary>
+      <div class="odoo-box__body">
+        <p>عند ربط سيستم Odoo لاحقاً، يمكنك وضع رابط الـ API الذي يُرجع نفس هيكل <code>data/menus.json</code> لتتحدث الأسعار في المنيو تلقائياً بمجرد تغييرها في Odoo.</p>
+        <label class="field">
+          <span>رابط API (Endpoint URL)</span>
+          <input id="odooEndpoint" type="url" dir="ltr" placeholder="https://your-server.com/api/menus.json">
+        </label>
+        <label class="toggle-chip">
+          <input id="odooEnabled" type="checkbox">
+          <span>تفعيل الجلب التلقائي من Odoo عند تحميل المنيو</span>
+        </label>
+      </div>
+    </details>
+  </main>
+
+  <!-- Built-in HTML5 Canvas Image Cropper / Adjuster Modal -->
+  <div id="cropModal" class="crop-modal" role="dialog" aria-modal="true" aria-labelledby="cropTitle" hidden>
+    <div class="crop-modal__backdrop" id="cropBackdrop"></div>
+    <div class="crop-card">
+      <div class="crop-card__head">
+        <div>
+          <h3 id="cropTitle">تعديل وقص الصورة</h3>
+          <p class="crop-hint">اسحب الصورة لتظبيط مكانها وكبّر أو دوّر حسب الشكل المناسب</p>
+        </div>
+        <button id="cropCloseBtn" type="button" class="crop-x" aria-label="إغلاق">&times;</button>
+      </div>
+
+      <div class="crop-stage" id="cropStage">
+        <canvas id="cropCanvas" width="400" height="300"></canvas>
+        <div class="crop-grid" aria-hidden="true"></div>
+      </div>
+
+      <div class="crop-controls">
+        <div class="crop-row">
+          <span class="crop-label">الأبعاد:</span>
+          <div class="crop-ratios">
+            <button type="button" class="ratio-btn is-active" data-ratio="4:3">4:3 (كارت الصنف)</button>
+            <button type="button" class="ratio-btn" data-ratio="1:1">1:1 (مربع)</button>
+          </div>
+        </div>
+
+        <label class="crop-row crop-row--zoom">
+          <span class="crop-label">التكبير:</span>
+          <input id="cropZoom" type="range" min="1" max="3" step="0.02" value="1">
+          <span id="cropZoomVal" class="crop-zoom-val">1.0×</span>
+        </label>
+
+        <div class="crop-tools">
+          <button id="cropRotateBtn" type="button" class="btn btn--tool">⟳ تدوير 90°</button>
+          <button id="cropResetBtn" type="button" class="btn btn--tool">↺ إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="crop-card__foot">
+        <button id="cropCancelBtn" type="button" class="btn btn--danger-ghost">إلغاء</button>
+        <button id="cropApplyBtn" type="button" class="btn btn--primary">تطبيق الصورة ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

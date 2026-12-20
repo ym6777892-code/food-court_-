@@ -3,15 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FOOD COURT | Zamalek Promenade</title>
+  <title>FOOD COURT | ممشى الزمالك</title>
   <meta name="description" content="FOOD COURT – ممشى الزمالك: خمسة مطاعم في مكان واحد. Five restaurants in one place.">
   <meta name="theme-color" content="#faf6ef">
 
-  <!-- Canonical: uncomment and fill ONLY when the real published URL is known -->
-  <!-- <link rel="canonical" href="https://USERNAME.github.io/REPO/"> -->
-
-  <!-- Open Graph. og:image must be an absolute URL, so add it after publishing:
-       <meta property="og:image" content="https://USERNAME.github.io/REPO/food_court_logo.jpg"> -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="FOOD COURT | Zamalek Promenade">
   <meta property="og:description" content="FOOD COURT – ممشى الزمالك: خمسة مطاعم في مكان واحد.">
@@ -19,55 +14,271 @@
 
   <link rel="icon" href="food_court_logo.jpg">
   <link rel="apple-touch-icon" href="food_court_logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="watermark" aria-hidden="true"></div>
-
-  <a class="skip" href="#restaurants" data-i18n="skip">تخطَّ إلى المطاعم</a>
-
-  <header class="topbar">
-    <div class="wrap topbar__in">
-      <span class="topbar__brand">FOOD COURT</span>
-      <div class="topbar__actions">
-        <a id="instagram-link" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n-aria="instagramAria">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+  <div class="hub">
+    <!-- Minimal 2-item Top Bar (Option 2: calm & uncluttered on mobile) -->
+    <header class="topbar">
+      <button id="profile-btn" class="profile-btn" type="button" data-i18n-aria="profileAria">
+        <span class="profile-btn__avatar" id="profile-btn-avatar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
-        </a>
-        <button id="lang-toggle" class="lang-btn" type="button" data-i18n-aria="langAria">
-          <span data-i18n="langBtn">English</span>
+        </span>
+        <span class="notif-dot" id="notif-dot" hidden></span>
+      </button>
+      <button id="lang-toggle" class="lang-btn" type="button" data-i18n-aria="langAria">
+        <span data-i18n="langBtn">EN</span>
+      </button>
+    </header>
+
+    <!-- Centered quiet brand hero + 3 + 2 icon grid -->
+    <main class="stage" id="restaurants">
+      <div class="brand-head">
+        <img class="brand-head__logo" src="food_court_logo.jpg" width="160" height="72" alt="" data-i18n-alt="logoAlt">
+        <h1 class="brand-head__title">FOOD COURT</h1>
+        <p class="brand-head__sub" data-i18n="location">ممشى الزمالك</p>
+        <p class="brand-head__hint" data-i18n="pickLabel">اختر مطعمك</p>
+      </div>
+
+      <div id="cards" class="icon-grid" aria-label="المطاعم"></div>
+    </main>
+
+    <!-- Slim footer -->
+    <footer class="footer">
+      <span data-i18n="footer">FOOD COURT – ممشى الزمالك</span>
+      <span class="footer__dot" aria-hidden="true">·</span>
+      <a id="instagram-footer" class="footer__ig" href="#" target="_blank" rel="noopener noreferrer" data-i18n="instagramText">إنستجرام</a>
+    </footer>
+  </div>
+
+  <!-- Fixed Delivery-App Style Bottom Navigation Bar (Option 2) -->
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <button type="button" class="bnav-item is-active" id="bnav-home">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z"/>
+      </svg>
+      <span data-i18n="navHome">المطاعم</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-offers">
+      <span class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+        <span class="bnav-badge" id="bnav-offers-badge" hidden>0</span>
+      </span>
+      <span data-i18n="navOffers">العروض</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-cart">
+      <span class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="bnav-badge" id="cart-badge" hidden>0</span>
+      </span>
+      <span data-i18n="navCart">السلة</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-profile">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span data-i18n="navProfile">حسابي</span>
+    </button>
+  </nav>
+
+  <!-- Full-screen in-page menu viewer (single URL for all 5 restaurants) -->
+  <div id="menu-viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer__bar">
+      <button id="viewer-back" class="viewer__back" type="button" data-i18n-aria="backAria">
+        <svg class="viewer__back-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span data-i18n="backBtn">المطاعم</span>
+      </button>
+
+      <div class="viewer__center">
+        <span id="viewer-title" class="viewer__title"></span>
+        <nav id="viewer-tabs" class="viewer__tabs" aria-label="Switch restaurant"></nav>
+      </div>
+
+      <div class="viewer__actions">
+        <button id="viewer-cart-btn" class="viewer__cart" type="button" data-i18n-aria="cartAria">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="viewer__cart-badge" id="viewer-cart-badge" hidden>0</span>
+        </button>
+        <button id="viewer-lang" class="viewer__lang" type="button" data-i18n-aria="langAria">
+          <span data-i18n="langBtn">EN</span>
         </button>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <img class="hero__logo" src="food_court_logo.jpg" width="340" height="136" alt="" data-i18n-alt="logoAlt" fetchpriority="high">
-      <h1 id="hero-title" class="hero__title">FOOD COURT</h1>
-      <p class="hero__ar" lang="ar" dir="rtl">ممشى الزمالك</p>
-      <p class="hero__headline" data-i18n="heroHeadline">اكتشف مطعمك المفضل في مكان واحد.</p>
-      <p class="hero__desc" data-i18n="heroDesc">استكشف مجموعة متنوعة من المطاعم في مكان واحد مع FOOD COURT – ممشى الزمالك.</p>
-      <a class="cta" href="#restaurants">
-        <span data-i18n="cta">اكتشف المطاعم</span>
-        <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(90deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </section>
-
-    <section id="restaurants" class="restaurants wrap" aria-labelledby="rest-title">
-      <h2 id="rest-title" class="section-title" data-i18n="sectionTitle">مطاعمنا</h2>
-      <div id="cards" class="cards"></div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__in">
-      <p data-i18n="footer">FOOD COURT – ممشى الزمالك</p>
-      <a id="instagram-footer" class="footer__ig" href="#" target="_blank" rel="noopener noreferrer" data-i18n="instagramText">تابعنا على إنستجرام</a>
+    <div class="viewer__body">
+      <div id="viewer-loading" class="viewer__loading" aria-hidden="true">
+        <div class="viewer__spinner"></div>
+        <span data-i18n="loadingMenu">جاري تحميل المنيو...</span>
+      </div>
+      <iframe
+        id="viewer-frame"
+        class="viewer__frame"
+        title="Restaurant menu"
+        loading="eager"
+        referrerpolicy="same-origin"
+      ></iframe>
     </div>
-  </footer>
+  </div>
 
+  <!-- Unified Shopping Cart Drawer -->
+  <div id="cart-drawer" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-modal__backdrop" id="cart-backdrop"></div>
+    <div class="cart-sheet">
+      <div class="cart-sheet__head">
+        <div>
+          <h2 id="cart-title" data-i18n="cartTitle">سلة الطلبات</h2>
+          <p id="cart-subtitle" class="cart-sheet__sub"></p>
+        </div>
+        <div class="cart-sheet__head-actions">
+          <button id="cart-clear-btn" class="cart-clear-btn" type="button" data-i18n="clearCart" hidden>تفريغ</button>
+          <button id="cart-close-btn" class="cart-close-btn" type="button" data-i18n-aria="closeCartAria">&times;</button>
+        </div>
+      </div>
+
+      <div id="cart-body" class="cart-sheet__body"></div>
+
+      <div id="cart-footer" class="cart-sheet__foot" hidden>
+        <label class="cart-note-field">
+          <span data-i18n="noteLabel">ملاحظات الطلب / رقم الطاولة</span>
+          <input id="cart-note" type="text" data-i18n-placeholder="notePlaceholder" placeholder="مثال: طاولة 5 — بدون بصل">
+        </label>
+        <div class="cart-total-row">
+          <div>
+            <strong data-i18n="totalLabel">الإجمالي</strong>
+            <small data-i18n="vatNote">شامل ضريبة القيمة المضافة 14%</small>
+          </div>
+          <span id="cart-grand-total" class="cart-grand-total">0 ج.م</span>
+        </div>
+        <button id="cart-copy-btn" class="cart-copy-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span data-i18n="copyOrderBtn">نسخ ملخص الطلب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Profile & Offers Drawer -->
+  <div id="profile-drawer" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+    <div class="cart-modal__backdrop" id="profile-backdrop"></div>
+    <div class="cart-sheet profile-sheet">
+      <div class="cart-sheet__head">
+        <div>
+          <h2 id="profile-title" data-i18n="profileTitle">حسابي والعروض</h2>
+          <p class="demo-tag" data-i18n="demoTag">نسخة تجريبية — جاهزة لربط الداتا بيز</p>
+        </div>
+        <button id="profile-close-btn" class="cart-close-btn" type="button" data-i18n-aria="closeProfileAria">&times;</button>
+      </div>
+
+      <!-- Signed-out (Guest) View -->
+      <div id="profile-guest" class="profile-body">
+        <div class="guest-card">
+          <div class="guest-card__icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+          </div>
+          <h3 data-i18n="guestTitle">خلي العروض توصلك أول بأول</h3>
+          <p data-i18n="guestDesc">التسجيل اختياري بالكامل — تقدر تتصفح وتطلب كضيف عادي. سجّل دخول عشان تحط صورتك وتستقبل إشعارات العروض والخصومات من الـ 5 مطاعم.</p>
+
+          <button id="google-login-btn" class="google-btn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span data-i18n="googleLoginBtn">المتابعة باستخدام Google (تجريبي)</span>
+          </button>
+
+          <button id="guest-offers-btn" class="guest-link-btn" type="button" data-i18n="previewOffersBtn">مشاهدة العروض بدون تسجيل</button>
+        </div>
+      </div>
+
+      <!-- Signed-in / Offers View -->
+      <div id="profile-member" class="profile-member" hidden>
+        <div class="profile-tabs" role="tablist">
+          <button type="button" class="profile-tab is-active" data-ptab="account" data-i18n="tabAccount">حسابي</button>
+          <button type="button" class="profile-tab" data-ptab="offers">
+            <span data-i18n="tabOffers">العروض والإشعارات</span>
+            <span id="offers-tab-badge" class="tab-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <!-- Account Tab -->
+        <div id="ptab-account" class="profile-body">
+          <div class="avatar-editor">
+            <div class="avatar-circle" id="profile-avatar-preview">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="avatar-actions">
+              <label class="avatar-upload-btn">
+                <span data-i18n="changePhotoBtn">تغيير الصورة</span>
+                <input id="profile-photo-input" type="file" accept="image/*" hidden>
+              </label>
+              <button id="profile-remove-photo" class="avatar-remove-btn" type="button" data-i18n="removePhotoBtn" hidden>حذف</button>
+            </div>
+          </div>
+
+          <label class="cart-note-field">
+            <span data-i18n="nameLabel">الاسم</span>
+            <input id="profile-name-input" type="text" maxlength="40">
+          </label>
+          <label class="cart-note-field">
+            <span data-i18n="emailLabel">البريد الإلكتروني (Google)</span>
+            <input id="profile-email-input" type="email" dir="ltr" readonly>
+          </label>
+
+          <label class="pref-row">
+            <span data-i18n="notifPrefLabel">استقبال إشعارات العروض على الموبايل</span>
+            <input id="profile-notif-toggle" type="checkbox" checked>
+          </label>
+
+          <div class="profile-foot-actions">
+            <button id="profile-save-btn" class="cart-copy-btn" type="button" data-i18n="saveProfileBtn">حفظ التغييرات</button>
+            <button id="profile-logout-btn" class="logout-btn" type="button" data-i18n="logoutBtn">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <!-- Offers / Notifications Tab -->
+        <div id="ptab-offers" class="profile-body" hidden>
+          <div class="push-perm-card" id="push-perm-card">
+            <span id="push-perm-status" data-i18n="pushEnableHint">فعّل إشعارات الموبايل عشان توصلك العروض فوراً</span>
+            <div class="push-perm-actions">
+              <button id="enable-push-btn" class="push-enable-btn" type="button" data-i18n="enablePushBtn">تفعيل الإشعارات</button>
+              <button id="test-push-btn" class="push-test-btn" type="button" data-i18n="testPushBtn" hidden>تجربة إشعار</button>
+            </div>
+          </div>
+
+          <div class="offers-head">
+            <span data-i18n="offersSub">أحدث العروض من المطاعم</span>
+            <button id="offers-read-all" class="offers-read-btn" type="button" data-i18n="markAllRead">تحديد الكل كمقروء</button>
+          </div>
+          <div id="offers-list" class="offers-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hub-toast" class="hub-toast" hidden></div>
+
+  <script src="js/supabase-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

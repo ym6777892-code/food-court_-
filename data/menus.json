@@ -1,0 +1,3050 @@
+{
+  "version": "1.0",
+  "currency": "EGP",
+  "vat_included": true,
+  "vat_rate": 14,
+  "odoo_sync": {
+    "enabled": false,
+    "endpoint": "",
+    "notes": "Future Odoo JSON API / middleware URL. When enabled, menus read live prices from endpoint."
+  },
+  "brands": {
+    "go-crispy": {
+      "storageKey": "gc-lang",
+      "brand": {
+        "ar": "جو كريسبي",
+        "en": "GO CRISPY"
+      },
+      "tagline": {
+        "ar": "قرمشة على أصولها",
+        "en": "Crispy, done right."
+      },
+      "noteBanner": {
+        "ar": "الكومبو = بطاطس + مشروب غازي",
+        "en": "Combo adds fries and a soft drink"
+      },
+      "sections": [
+        {
+          "id": "sandwiches",
+          "title": {
+            "ar": "ساندوتشات الدجاج",
+            "en": "Chicken Sandwiches"
+          },
+          "cols": [
+            {
+              "ar": "عادي",
+              "en": "Regular"
+            },
+            {
+              "ar": "كومبو",
+              "en": "Combo"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "فاير تيستي",
+                "en": "Fire Tasty"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "4 ستربس، بيف بيكون، شيدر، رانش، مايونيز",
+                "en": "4 strips, beef bacon, cheddar, ranch, mayo"
+              },
+              "prices": [
+                405,
+                465
+              ],
+              "id": "go-crispy_sandwiches_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فاير تكساس",
+                "en": "Fire Texas"
+              },
+              "desc": {
+                "ar": "4 ستربس، سلامي، روز بيف، شيدر، صوص تكساس",
+                "en": "4 strips, salami, roast beef, cheddar, Texas sauce"
+              },
+              "prices": [
+                395,
+                455
+              ],
+              "id": "go-crispy_sandwiches_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فاير جلوري",
+                "en": "Fire Glory"
+              },
+              "desc": {
+                "ar": "4 ستربس، أصابع موزاريلا، شيدر، صوص سيزر",
+                "en": "4 strips, mozzarella stick, cheddar, Caesar"
+              },
+              "prices": [
+                405,
+                465
+              ],
+              "id": "go-crispy_sandwiches_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فاير كينج",
+                "en": "Fire King"
+              },
+              "desc": {
+                "ar": "4 ستربس، تركي مدخن، شيدر، باربيكيو",
+                "en": "4 strips, smoked turkey, cheddar, BBQ"
+              },
+              "prices": [
+                390,
+                445
+              ],
+              "id": "go-crispy_sandwiches_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سبيشيال",
+                "en": "Special"
+              },
+              "desc": {
+                "ar": "ستربس، بيف بيكون، شيدر، رانش، مايونيز",
+                "en": "Strips, beef bacon, cheddar, ranch, mayo"
+              },
+              "prices": [
+                255,
+                310
+              ],
+              "id": "go-crispy_sandwiches_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "ديب تيست",
+                "en": "Deep Taste"
+              },
+              "desc": {
+                "ar": "ستربس، كابوتشا، صوص تكساس",
+                "en": "Strips, iceberg lettuce, Texas sauce"
+              },
+              "prices": [
+                235,
+                295
+              ],
+              "id": "go-crispy_sandwiches_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "كلاسيك",
+                "en": "Classic"
+              },
+              "desc": {
+                "ar": "ستربس، كابوتشا، مايونيز",
+                "en": "Strips, iceberg lettuce, mayo"
+              },
+              "prices": [
+                220,
+                275
+              ],
+              "id": "go-crispy_sandwiches_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أرابيان راب",
+                "en": "Arabian Wrap"
+              },
+              "desc": {
+                "ar": "تورتيلا، ستربس، كابوتشا، شيدر، مايونيز",
+                "en": "Tortilla, strips, lettuce, cheddar, mayo"
+              },
+              "prices": [
+                195,
+                255
+              ],
+              "id": "go-crispy_sandwiches_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "chicken-meals",
+          "title": {
+            "ar": "وجبات الدجاج",
+            "en": "Chicken Meals"
+          },
+          "cols": [
+            {
+              "ar": "عادي",
+              "en": "Regular"
+            },
+            {
+              "ar": "كومبو",
+              "en": "Combo"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "وجبة دجاج 3 قطع",
+                "en": "3-Piece Chicken Meal"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "3 قطع بروست + كول سلو + عيش",
+                "en": "3 broast pieces, coleslaw, bread"
+              },
+              "prices": [
+                275,
+                330
+              ],
+              "id": "go-crispy_chicken-meals_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة دجاج 4 قطع",
+                "en": "4-Piece Chicken Meal"
+              },
+              "desc": {
+                "ar": "4 قطع بروست + كول سلو + عيش",
+                "en": "4 broast pieces, coleslaw, bread"
+              },
+              "prices": [
+                330,
+                390
+              ],
+              "id": "go-crispy_chicken-meals_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة دجاج 2 قطعة",
+                "en": "2-Piece Chicken Meal"
+              },
+              "desc": {
+                "ar": "قطعتين بروست + عيش",
+                "en": "2 broast pieces, bread"
+              },
+              "prices": [
+                190,
+                250
+              ],
+              "id": "go-crispy_chicken-meals_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "tender-meals",
+          "title": {
+            "ar": "وجبات التندر",
+            "en": "Tender Meals"
+          },
+          "cols": [
+            {
+              "ar": "عادي",
+              "en": "Regular"
+            },
+            {
+              "ar": "كومبو",
+              "en": "Combo"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "تندر 10 قطع",
+                "en": "10-Piece Tenders"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "10 ستربس + كول سلو + 3 عيش",
+                "en": "10 strips, coleslaw, 3 breads"
+              },
+              "prices": [
+                650,
+                705
+              ],
+              "id": "go-crispy_tender-meals_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "تندر 5 قطع",
+                "en": "5-Piece Tenders"
+              },
+              "desc": {
+                "ar": "5 ستربس + كول سلو + عيش",
+                "en": "5 strips, coleslaw, bread"
+              },
+              "prices": [
+                325,
+                385
+              ],
+              "id": "go-crispy_tender-meals_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "تندر 3 قطع",
+                "en": "3-Piece Tenders"
+              },
+              "desc": {
+                "ar": "3 ستربس + كول سلو + عيش",
+                "en": "3 strips, coleslaw, bread"
+              },
+              "prices": [
+                200,
+                260
+              ],
+              "id": "go-crispy_tender-meals_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "kids-meals",
+          "title": {
+            "ar": "وجبات الأطفال",
+            "en": "Kids Meals"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "وجبة أطفال - تندر",
+                "en": "Kids Meal - Tenders"
+              },
+              "desc": {
+                "ar": "قطعتين تندر + بطاطس + عصير",
+                "en": "2 tenders, fries, juice"
+              },
+              "price": 165,
+              "id": "go-crispy_kids-meals_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة أطفال - قطعة دجاج",
+                "en": "Kids Meal - Chicken Piece"
+              },
+              "desc": {
+                "ar": "قطعة بروست + بطاطس + عصير",
+                "en": "1 broast piece, fries, juice"
+              },
+              "price": 160,
+              "id": "go-crispy_kids-meals_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "family-meals",
+          "variant": "dark",
+          "grid": true,
+          "title": {
+            "ar": "الوجبات العائلية",
+            "en": "Family Meals"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "وجبة عائلية 18 قطعة",
+                "en": "18-Piece Family Meal"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "بطاطس عائلية + كول سلو + 5 عيش + مشروب 1 لتر",
+                "en": "Family fries, coleslaw, 5 breads, 1 L drink"
+              },
+              "price": 1410,
+              "id": "go-crispy_family-meals_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة عائلية 15 قطعة",
+                "en": "15-Piece Family Meal"
+              },
+              "desc": {
+                "ar": "بطاطس عائلية + كول سلو + 5 عيش + مشروب 1 لتر",
+                "en": "Family fries, coleslaw, 5 breads, 1 L drink"
+              },
+              "price": 1235,
+              "id": "go-crispy_family-meals_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة عائلية 12 قطعة",
+                "en": "12-Piece Family Meal"
+              },
+              "desc": {
+                "ar": "بطاطس عائلية + كول سلو + 4 عيش + مشروب 1 لتر",
+                "en": "Family fries, coleslaw, 4 breads, 1 L drink"
+              },
+              "price": 990,
+              "id": "go-crispy_family-meals_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "وجبة عائلية 9 قطع",
+                "en": "9-Piece Family Meal"
+              },
+              "desc": {
+                "ar": "بطاطس عائلية + كول سلو + 3 عيش",
+                "en": "Family fries, coleslaw, 3 breads"
+              },
+              "price": 740,
+              "id": "go-crispy_family-meals_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "sides",
+          "layout": "compact",
+          "title": {
+            "ar": "السايدز",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "طبق ريزو",
+                "en": "Rizo Plate"
+              },
+              "price": 185,
+              "id": "go-crispy_sides_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بطاطس عائلية",
+                "en": "Family Fries"
+              },
+              "price": 140,
+              "id": "go-crispy_sides_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "قطعة بروست مختارة",
+                "en": "Broast Piece"
+              },
+              "price": 115,
+              "id": "go-crispy_sides_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "قطعة تندر",
+                "en": "Tender Piece"
+              },
+              "price": 115,
+              "id": "go-crispy_sides_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "أصابع موزاريلا - 3 قطع",
+                "en": "Mozzarella Sticks - 3 pcs"
+              },
+              "price": 90,
+              "id": "go-crispy_sides_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "حلقات بصل - 4 قطع",
+                "en": "Onion Rings - 4 pcs"
+              },
+              "price": 90,
+              "id": "go-crispy_sides_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كول سلو صغير",
+                "en": "Small Coleslaw"
+              },
+              "price": 60,
+              "id": "go-crispy_sides_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بطاطس",
+                "en": "Fries"
+              },
+              "price": 55,
+              "id": "go-crispy_sides_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "عيش - قطعة",
+                "en": "Bread - 1 pc"
+              },
+              "price": 20,
+              "id": "go-crispy_sides_09",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "layout": "compact",
+          "title": {
+            "ar": "مشروبات",
+            "en": "Drinks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "كولا عائلي",
+                "en": "Family Cola"
+              },
+              "price": 110,
+              "id": "go-crispy_drinks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بيبسي",
+                "en": "Pepsi"
+              },
+              "price": 35,
+              "id": "go-crispy_drinks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مياه",
+                "en": "Water"
+              },
+              "price": 25,
+              "id": "go-crispy_drinks_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "extras",
+          "layout": "extras",
+          "title": {
+            "ar": "إضافات وصوصات",
+            "en": "Extras & Sauces"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "إضافات اللحوم",
+                "en": "Toppings"
+              },
+              "price": 70,
+              "desc": {
+                "ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج",
+                "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"
+              },
+              "id": "go-crispy_extras_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "مخللات",
+                "en": "Pickles"
+              },
+              "price": 50,
+              "desc": {
+                "ar": "هالبينو، خيار مخلل",
+                "en": "Jalapeño · Pickles"
+              },
+              "id": "go-crispy_extras_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أي صوص إضافي",
+                "en": "Any extra sauce"
+              },
+              "price": 50,
+              "wide": true,
+              "desc": {
+                "ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند",
+                "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"
+              },
+              "id": "go-crispy_extras_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        }
+      ]
+    },
+    "e3genha": {
+      "storageKey": "e3genha-lang",
+      "brand": {
+        "ar": "أعجنها",
+        "en": "E3GENHA"
+      },
+      "tagline": {
+        "ar": "عجينة طازة.. وخبز على الطلب",
+        "en": "Fresh dough, baked to order."
+      },
+      "sections": [
+        {
+          "id": "pizza",
+          "title": {
+            "ar": "البيتزا الإيطالي",
+            "en": "Italian Pizza"
+          },
+          "cols": [
+            {
+              "ar": "وسط",
+              "en": "Medium"
+            },
+            {
+              "ar": "كبير",
+              "en": "Large"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "تشيكن باربكيو",
+                "en": "Chicken BBQ"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "فراخ، باربكيو، موزاريلا، بارميزان",
+                "en": "BBQ chicken, mozzarella, parmesan"
+              },
+              "prices": [
+                260,
+                350
+              ],
+              "id": "e3genha_pizza_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيبروني",
+                "en": "Pepperoni"
+              },
+              "badge": "recommend",
+              "desc": {
+                "ar": "بيبروني، موزاريلا، بارميزان",
+                "en": "Pepperoni, mozzarella, parmesan"
+              },
+              "prices": [
+                250,
+                320
+              ],
+              "id": "e3genha_pizza_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سي فود",
+                "en": "Seafood"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "جمبري، كاليماري، كابوريا، موزاريلا",
+                "en": "Shrimp, calamari, crab sticks, mozzarella"
+              },
+              "prices": [
+                380,
+                490
+              ],
+              "id": "e3genha_pizza_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "ميكس لحوم",
+                "en": "Mixed Meats"
+              },
+              "badge": "new",
+              "prices": [
+                370,
+                515
+              ],
+              "id": "e3genha_pizza_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "لحم مفروم",
+                "en": "Minced Beef"
+              },
+              "badge": "new",
+              "prices": [
+                295,
+                390
+              ],
+              "id": "e3genha_pizza_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "سوبر سوبريم",
+                "en": "Super Supreme"
+              },
+              "prices": [
+                345,
+                410
+              ],
+              "id": "e3genha_pizza_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "سجق",
+                "en": "Egyptian Sausage"
+              },
+              "prices": [
+                270,
+                350
+              ],
+              "id": "e3genha_pizza_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "تونة",
+                "en": "Tuna"
+              },
+              "prices": [
+                310,
+                355
+              ],
+              "id": "e3genha_pizza_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "تشيكن رانش",
+                "en": "Chicken Ranch"
+              },
+              "desc": {
+                "ar": "فراخ، صوص رانش، موزاريلا، بارميزان",
+                "en": "Chicken, ranch sauce, mozzarella, parmesan"
+              },
+              "prices": [
+                260,
+                350
+              ],
+              "id": "e3genha_pizza_09",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "ميكس جبنة",
+                "en": "Mixed Cheese"
+              },
+              "desc": {
+                "ar": "موزاريلا، شيدر، ريكفورد، بارميزان",
+                "en": "Mozzarella, cheddar, roquefort, parmesan"
+              },
+              "prices": [
+                240,
+                330
+              ],
+              "id": "e3genha_pizza_10",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "خضروات",
+                "en": "Vegetable"
+              },
+              "desc": {
+                "ar": "فلفل ألوان، فلفل أخضر، زيتون، موزاريلا",
+                "en": "Bell peppers, green pepper, olives, mozzarella"
+              },
+              "prices": [
+                195,
+                270
+              ],
+              "id": "e3genha_pizza_11",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سوسيس",
+                "en": "Hot Dog"
+              },
+              "prices": [
+                210,
+                280
+              ],
+              "id": "e3genha_pizza_12",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مارجريتا",
+                "en": "Margherita"
+              },
+              "desc": {
+                "ar": "صوص طماطم، موزاريلا، بارميزان",
+                "en": "Tomato sauce, mozzarella, parmesan"
+              },
+              "prices": [
+                170,
+                240
+              ],
+              "id": "e3genha_pizza_13",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "manakeesh",
+          "title": {
+            "ar": "المناقيش",
+            "en": "Manakeesh"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "منقوشة عكاوي وموتزاريلا",
+                "en": "Akkawi & Mozzarella"
+              },
+              "badge": "new",
+              "price": 120,
+              "id": "e3genha_manakeesh_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "منقوشة جبنة ولبنة",
+                "en": "Cheese & Labneh"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "جبنة عكاوي ولبنة",
+                "en": "Akkawi cheese and labneh"
+              },
+              "price": 220,
+              "id": "e3genha_manakeesh_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "لحم بالعجين",
+                "en": "Lahm Bi Ajeen"
+              },
+              "desc": {
+                "ar": "لحم، دبس رمان، ليمون",
+                "en": "Meat, pomegranate molasses, lemon"
+              },
+              "price": 195,
+              "id": "e3genha_manakeesh_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "منقوشة زعتر مع جبنة",
+                "en": "Za'atar & Cheese"
+              },
+              "desc": {
+                "ar": "زعتر وجبنة عكاوي",
+                "en": "Za'atar and akkawi cheese"
+              },
+              "price": 145,
+              "id": "e3genha_manakeesh_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "منقوشة جبنة حارة",
+                "en": "Spicy Cheese"
+              },
+              "price": 130,
+              "id": "e3genha_manakeesh_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "منقوشة ميكس جبنة",
+                "en": "Mixed Cheese"
+              },
+              "price": 125,
+              "id": "e3genha_manakeesh_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "منقوشة زعتر",
+                "en": "Za'atar"
+              },
+              "desc": {
+                "ar": "زعتر، طماطم، خيار، زيتون، نعناع",
+                "en": "Za'atar, tomato, cucumber, olives, mint"
+              },
+              "price": 95,
+              "id": "e3genha_manakeesh_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "calzone",
+          "title": {
+            "ar": "كالزوني",
+            "en": "Calzone"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "كالزوني ميكس لحوم",
+                "en": "Mixed Meats Calzone"
+              },
+              "badge": "new",
+              "price": 330,
+              "id": "e3genha_calzone_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كالزوني تشكن جريل",
+                "en": "Grilled Chicken Calzone"
+              },
+              "badge": "new",
+              "price": 260,
+              "id": "e3genha_calzone_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كالزوني لحم مفروم",
+                "en": "Minced Beef Calzone"
+              },
+              "price": 275,
+              "id": "e3genha_calzone_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كالزوني سجق",
+                "en": "Egyptian Sausage Calzone"
+              },
+              "price": 250,
+              "id": "e3genha_calzone_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كالزوني ميكس جبن",
+                "en": "Mixed Cheese Calzone"
+              },
+              "price": 240,
+              "id": "e3genha_calzone_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كالزوني سوسيس",
+                "en": "Hot Dog Calzone"
+              },
+              "price": 210,
+              "id": "e3genha_calzone_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "feteer",
+          "title": {
+            "ar": "الفطير الشرقي",
+            "en": "Egyptian Feteer"
+          },
+          "cols": [
+            {
+              "ar": "وسط",
+              "en": "Medium"
+            },
+            {
+              "ar": "كبير",
+              "en": "Large"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "سجق وكيري",
+                "en": "Sausage & Kiri"
+              },
+              "badge": "bestseller",
+              "prices": [
+                275,
+                370
+              ],
+              "id": "e3genha_feteer_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "ميكس لحوم",
+                "en": "Mixed Meats"
+              },
+              "badge": "new",
+              "prices": [
+                390,
+                515
+              ],
+              "id": "e3genha_feteer_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "تشيكن باربكيو",
+                "en": "Chicken BBQ"
+              },
+              "badge": "new",
+              "prices": [
+                320,
+                435
+              ],
+              "id": "e3genha_feteer_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "لحم مفروم",
+                "en": "Minced Beef"
+              },
+              "badge": "chef",
+              "prices": [
+                325,
+                445
+              ],
+              "id": "e3genha_feteer_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بسطرمة وكيري",
+                "en": "Pastrami & Kiri"
+              },
+              "prices": [
+                310,
+                445
+              ],
+              "id": "e3genha_feteer_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "تشيكن رانش",
+                "en": "Chicken Ranch"
+              },
+              "prices": [
+                320,
+                435
+              ],
+              "id": "e3genha_feteer_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "تونة",
+                "en": "Tuna"
+              },
+              "prices": [
+                335,
+                410
+              ],
+              "id": "e3genha_feteer_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "ميكس جبنة",
+                "en": "Mixed Cheese"
+              },
+              "prices": [
+                285,
+                415
+              ],
+              "id": "e3genha_feteer_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "سجق",
+                "en": "Egyptian Sausage"
+              },
+              "prices": [
+                295,
+                390
+              ],
+              "id": "e3genha_feteer_09",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بسطرمة",
+                "en": "Pastrami"
+              },
+              "prices": [
+                275,
+                420
+              ],
+              "id": "e3genha_feteer_10",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "سوسيس",
+                "en": "Hot Dog"
+              },
+              "prices": [
+                220,
+                330
+              ],
+              "id": "e3genha_feteer_11",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "sweet-feteer",
+          "title": {
+            "ar": "الحلو",
+            "en": "Sweet Feteer"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "فطيرة نوتيلا وموز - وسط",
+                "en": "Nutella & Banana - Medium"
+              },
+              "badge": "bestseller",
+              "price": 250,
+              "id": "e3genha_sweet-feteer_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة مثلث",
+                "en": "Muthallath Feteer"
+              },
+              "badge": "new",
+              "price": 365,
+              "id": "e3genha_sweet-feteer_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة بستاشيو",
+                "en": "Pistachio"
+              },
+              "badge": "new",
+              "price": 355,
+              "id": "e3genha_sweet-feteer_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة ميكس شيكولاتة",
+                "en": "Mixed Chocolate"
+              },
+              "price": 315,
+              "id": "e3genha_sweet-feteer_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة قشطة وعسل ومكسرات",
+                "en": "Cream, Honey & Nuts"
+              },
+              "price": 280,
+              "id": "e3genha_sweet-feteer_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة لوتس",
+                "en": "Lotus"
+              },
+              "price": 240,
+              "id": "e3genha_sweet-feteer_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة كاستر ولبن",
+                "en": "Custard & Milk"
+              },
+              "price": 120,
+              "id": "e3genha_sweet-feteer_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فطيرة سكر ولبن",
+                "en": "Sugar & Milk"
+              },
+              "price": 90,
+              "id": "e3genha_sweet-feteer_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "layout": "compact",
+          "title": {
+            "ar": "مشروبات",
+            "en": "Drinks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بيبسي",
+                "en": "Pepsi"
+              },
+              "price": 35,
+              "id": "e3genha_drinks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مياه",
+                "en": "Water"
+              },
+              "price": 25,
+              "id": "e3genha_drinks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "addons",
+          "variant": "dark",
+          "layout": "compact",
+          "title": {
+            "ar": "الإضافات",
+            "en": "Add-ons"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "سجق",
+                "en": "Sausage"
+              },
+              "price": 115,
+              "id": "e3genha_addons_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فراخ",
+                "en": "Chicken"
+              },
+              "price": 95,
+              "id": "e3genha_addons_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "حشو أطراف",
+                "en": "Stuffed Crust"
+              },
+              "price": 95,
+              "id": "e3genha_addons_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "بسطرمة",
+                "en": "Pastrami"
+              },
+              "price": 90,
+              "id": "e3genha_addons_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "ميكس جبنة",
+                "en": "Mixed Cheese"
+              },
+              "price": 90,
+              "id": "e3genha_addons_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "سلامي",
+                "en": "Salami"
+              },
+              "price": 85,
+              "id": "e3genha_addons_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كيري",
+                "en": "Kiri"
+              },
+              "price": 80,
+              "id": "e3genha_addons_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مشروم",
+                "en": "Mushroom"
+              },
+              "price": 65,
+              "id": "e3genha_addons_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "رانش",
+                "en": "Ranch"
+              },
+              "price": 60,
+              "id": "e3genha_addons_09",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "زيتون",
+                "en": "Olives"
+              },
+              "price": 60,
+              "id": "e3genha_addons_10",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فلفل",
+                "en": "Peppers"
+              },
+              "price": 60,
+              "id": "e3genha_addons_11",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "باربيكيو",
+                "en": "BBQ"
+              },
+              "price": 60,
+              "id": "e3genha_addons_12",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "5-burger": {
+      "storageKey": "5b-lang",
+      "brand": {
+        "ar": "5 BURGER",
+        "en": "5 BURGER"
+      },
+      "tagline": {
+        "ar": "ملك البرجر",
+        "en": "Burgers that wear the crown."
+      },
+      "noteBanner": {
+        "ar": "كل برجر في عيش بريوش مع كابوتشا وطماطم وخيار مخلل. الكومبو = بطاطس + مشروب غازي",
+        "en": "Every burger: brioche bun, lettuce, tomato, pickles. Combo adds fries and a soft drink"
+      },
+      "sections": [
+        {
+          "id": "burgers",
+          "title": {
+            "ar": "البرجر",
+            "en": "Burgers"
+          },
+          "cols": [
+            {
+              "ar": "سنجل",
+              "en": "Single"
+            },
+            {
+              "ar": "سنجل كومبو",
+              "en": "S. Combo"
+            },
+            {
+              "ar": "دبل",
+              "en": "Double"
+            },
+            {
+              "ar": "دبل كومبو",
+              "en": "D. Combo"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "بافو بومب",
+                "en": "Buffo Bomb"
+              },
+              "desc": {
+                "ar": "بيف بيكون، أصابع موزاريلا، شيدر، صوص بافلو",
+                "en": "Beef bacon, mozzarella sticks, cheddar, Buffalo sauce"
+              },
+              "prices": [
+                280,
+                350,
+                365,
+                430
+              ],
+              "id": "5-burger_burgers_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "رانش بيكون",
+                "en": "Ranch Bacon"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "بيف بيكون، شيدر، صوص رانش",
+                "en": "Beef bacon, cheddar, ranch sauce"
+              },
+              "prices": [
+                240,
+                310,
+                325,
+                385
+              ],
+              "id": "5-burger_burgers_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فايف كلاسيك",
+                "en": "Five Classic"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "الطعم الأصلي: كابوتشا، طماطم، مخلل، مايونيز",
+                "en": "The original: lettuce, tomato, pickles, mayo"
+              },
+              "prices": [
+                170,
+                245,
+                250,
+                310
+              ],
+              "id": "5-burger_burgers_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سويت كرانش",
+                "en": "Sweet Crunch"
+              },
+              "desc": {
+                "ar": "بيف بيكون، بصل كرانشي، سويت شيلي",
+                "en": "Beef bacon, crunchy onions, sweet chili"
+              },
+              "prices": [
+                235,
+                310,
+                335,
+                400
+              ],
+              "id": "5-burger_burgers_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "ماشروم ميلت",
+                "en": "Mushroom Melt"
+              },
+              "badge": "recommend",
+              "desc": {
+                "ar": "مشروم مكرمل، شيدر، مايونيز",
+                "en": "Caramelized mushrooms, cheddar, mayo"
+              },
+              "prices": [
+                220,
+                275,
+                285,
+                350
+              ],
+              "id": "5-burger_burgers_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "تكساس ميلت",
+                "en": "Texas Melt"
+              },
+              "desc": {
+                "ar": "بصل مكرمل، شيدر، صوص تكساس",
+                "en": "Caramelized onions, cheddar, Texas sauce"
+              },
+              "prices": [
+                215,
+                270,
+                285,
+                345
+              ],
+              "id": "5-burger_burgers_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "starters",
+          "title": {
+            "ar": "المقبلات",
+            "en": "Starters"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "فايف بيكون فرايز",
+                "en": "Five Bacon Fries"
+              },
+              "desc": {
+                "ar": "بطاطس، شيدر، بيف بيكون",
+                "en": "Fries, cheddar, beef bacon"
+              },
+              "price": 145,
+              "id": "5-burger_starters_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "تشيز فرايز",
+                "en": "Cheese Fries"
+              },
+              "badge": "recommend",
+              "desc": {
+                "ar": "بطاطس بصوص الشيدر",
+                "en": "Fries with cheddar sauce"
+              },
+              "price": 100,
+              "id": "5-burger_starters_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أونيون رينجز - 4 قطع",
+                "en": "Onion Rings - 4 pcs"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "مع صوص رانش",
+                "en": "With ranch dip"
+              },
+              "price": 90,
+              "id": "5-burger_starters_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "موزاريلا ستيكس - 3 قطع",
+                "en": "Mozzarella Sticks - 3 pcs"
+              },
+              "desc": {
+                "ar": "مع صوص رانش",
+                "en": "With ranch dip"
+              },
+              "price": 90,
+              "id": "5-burger_starters_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فارم كلاسيك - صغير",
+                "en": "Farm Classic Fries - Small"
+              },
+              "price": 55,
+              "id": "5-burger_starters_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "salads",
+          "title": {
+            "ar": "السلطات",
+            "en": "Salads"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "سلطة تشيكن سيزر",
+                "en": "Chicken Caesar Salad"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "فراخ، كابوتشا، طماطم شيري، سيزر",
+                "en": "Chicken, lettuce, cherry tomato, Caesar"
+              },
+              "price": 150,
+              "id": "5-burger_salads_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سلطة شيف",
+                "en": "Chef Salad"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "تركي مدخن، روز بيف، كابوتشا، سيزر",
+                "en": "Smoked turkey, roast beef, lettuce, Caesar"
+              },
+              "price": 130,
+              "id": "5-burger_salads_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سلطة سيزر",
+                "en": "Caesar Salad"
+              },
+              "desc": {
+                "ar": "كابوتشا، طماطم شيري، سيزر",
+                "en": "Lettuce, cherry tomato, Caesar"
+              },
+              "price": 105,
+              "id": "5-burger_salads_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "layout": "compact",
+          "title": {
+            "ar": "مشروبات",
+            "en": "Drinks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بيبسي",
+                "en": "Pepsi"
+              },
+              "price": 35,
+              "id": "5-burger_drinks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مياه",
+                "en": "Water"
+              },
+              "price": 25,
+              "id": "5-burger_drinks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "شاي",
+                "en": "Tea"
+              },
+              "price": 50,
+              "id": "5-burger_drinks_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "شاي أخضر",
+                "en": "Green Tea"
+              },
+              "price": 50,
+              "id": "5-burger_drinks_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "شاي بحليب",
+                "en": "Milk Tea"
+              },
+              "price": 80,
+              "id": "5-burger_drinks_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "extras",
+          "layout": "extras",
+          "title": {
+            "ar": "إضافات وصوصات",
+            "en": "Extras & Sauces"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "إضافات اللحوم",
+                "en": "Toppings"
+              },
+              "price": 70,
+              "desc": {
+                "ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج",
+                "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"
+              },
+              "id": "5-burger_extras_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "مخللات",
+                "en": "Pickles"
+              },
+              "price": 50,
+              "desc": {
+                "ar": "هالبينو، خيار مخلل",
+                "en": "Jalapeño · Pickles"
+              },
+              "id": "5-burger_extras_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيض",
+                "en": "Egg"
+              },
+              "price": 30,
+              "id": "5-burger_extras_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "أي صوص إضافي",
+                "en": "Any extra sauce"
+              },
+              "price": 50,
+              "wide": true,
+              "desc": {
+                "ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند",
+                "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"
+              },
+              "id": "5-burger_extras_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        }
+      ]
+    },
+    "batatsaya": {
+      "storageKey": "batatsaya-lang",
+      "brand": {
+        "ar": "بطاطساية",
+        "en": "BATATSAYA"
+      },
+      "tagline": {
+        "ar": "البطاطس هي البطل",
+        "en": "Where fries are the hero"
+      },
+      "sections": [
+        {
+          "id": "mix",
+          "title": {
+            "ar": "ميكس بطاطساية",
+            "en": "Batatsaya Mix"
+          },
+          "cols": [
+            {
+              "ar": "عادي",
+              "en": "Regular"
+            },
+            {
+              "ar": "كبير",
+              "en": "Large"
+            }
+          ],
+          "items": [
+            {
+              "name": {
+                "ar": "ميكس بطاطساية",
+                "en": "Batatsaya Mix"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "بطاطس بصوص تكساس وصوص بافلو",
+                "en": "Fries with Texas and Buffalo sauces"
+              },
+              "prices": [
+                160,
+                185
+              ],
+              "id": "batatsaya_mix_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بطاطساية كلاسيك",
+                "en": "Batatsaya Classic"
+              },
+              "desc": {
+                "ar": "بطاطس فريش مقرمشة",
+                "en": "Fresh-cut crispy fries"
+              },
+              "prices": [
+                110,
+                160
+              ],
+              "id": "batatsaya_mix_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "signature",
+          "variant": "card",
+          "grid": true,
+          "title": {
+            "ar": "بطاطساية سيجنتشر",
+            "en": "Batatsaya Signature"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بطاطساية كريسبي",
+                "en": "Batatsaya Crispy"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "بطاطس، ستربس فراخ، شيدر، هالبينو، رانش، بافلو",
+                "en": "Fries, chicken strip, cheddar, jalapeño, ranch, Buffalo"
+              },
+              "price": 225,
+              "id": "batatsaya_signature_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بطاطساية سموكي",
+                "en": "Batatsaya Smoky"
+              },
+              "desc": {
+                "ar": "بطاطس، بيف بيكون، بصل، شيدر، باربيكيو",
+                "en": "Fries, beef bacon, onion, cheddar, BBQ"
+              },
+              "price": 220,
+              "id": "batatsaya_signature_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بطاطساية فاير",
+                "en": "Batatsaya Fire"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "بطاطس، هالبينو، بصل، شيدر، باربيكيو",
+                "en": "Fries, jalapeño, onion, cheddar, BBQ"
+              },
+              "price": 210,
+              "id": "batatsaya_signature_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بطاطساية الأصلية",
+                "en": "Batatsaya Original"
+              },
+              "desc": {
+                "ar": "بطاطس، بصل، مخلل، شيدر، صوص تكساس",
+                "en": "Fries, onion, pickles, cheddar, Texas sauce"
+              },
+              "price": 210,
+              "id": "batatsaya_signature_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "crepes",
+          "title": {
+            "ar": "كريب",
+            "en": "Crepes"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "كريب مكس",
+                "en": "Mix Crepe"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "فراخ، روز بيف، سلامي، تركي، موزاريلا",
+                "en": "Chicken, roast beef, salami, turkey, mozzarella"
+              },
+              "price": 250,
+              "id": "batatsaya_crepes_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "كريب زنجر",
+                "en": "Zinger Crepe"
+              },
+              "desc": {
+                "ar": "ستربس، موزاريلا، فلفل ألوان",
+                "en": "Chicken strips, mozzarella, peppers"
+              },
+              "price": 200,
+              "id": "batatsaya_crepes_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "كريب بطاطس",
+                "en": "Potato Crepe"
+              },
+              "desc": {
+                "ar": "بطاطس، موزاريلا، فلفل ألوان",
+                "en": "Fries, mozzarella, peppers"
+              },
+              "price": 140,
+              "id": "batatsaya_crepes_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "waffles",
+          "title": {
+            "ar": "الوافل",
+            "en": "Waffles"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "وافل شوكلت دارك",
+                "en": "Dark Chocolate Waffle"
+              },
+              "badge": "bestseller",
+              "price": 195,
+              "id": "batatsaya_waffles_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "وافل شوكلت بيضاء",
+                "en": "White Chocolate Waffle"
+              },
+              "badge": "chef",
+              "price": 195,
+              "id": "batatsaya_waffles_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "وافل كراميل",
+                "en": "Caramel Waffle"
+              },
+              "price": 195,
+              "id": "batatsaya_waffles_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "وافل مكس توت",
+                "en": "Mixed Berry Waffle"
+              },
+              "price": 195,
+              "id": "batatsaya_waffles_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "وافل فراولة",
+                "en": "Strawberry Waffle"
+              },
+              "price": 195,
+              "id": "batatsaya_waffles_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "snacks",
+          "layout": "compact",
+          "title": {
+            "ar": "إضافات وسناكس",
+            "en": "Extras & Snacks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بطاطس كيري",
+                "en": "Kiri Potatoes"
+              },
+              "price": 100,
+              "id": "batatsaya_snacks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "كريسبي تشيكن",
+                "en": "Crispy Chicken"
+              },
+              "price": 85,
+              "id": "batatsaya_snacks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "صوص جبنة إضافي",
+                "en": "Extra Cheese Sauce"
+              },
+              "price": 65,
+              "id": "batatsaya_snacks_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "فشار صغير",
+                "en": "Popcorn - Small"
+              },
+              "price": 50,
+              "id": "batatsaya_snacks_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "layout": "compact",
+          "title": {
+            "ar": "مشروبات",
+            "en": "Drinks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "مشروب غازي",
+                "en": "Soft Drink"
+              },
+              "price": 35,
+              "id": "batatsaya_drinks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مياه معدنية",
+                "en": "Mineral Water"
+              },
+              "price": 25,
+              "id": "batatsaya_drinks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        },
+        {
+          "id": "extras",
+          "layout": "extras",
+          "title": {
+            "ar": "إضافات وصوصات",
+            "en": "Extras & Sauces"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "إضافات اللحوم",
+                "en": "Toppings"
+              },
+              "price": 70,
+              "desc": {
+                "ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج",
+                "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"
+              },
+              "id": "batatsaya_extras_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "مخللات",
+                "en": "Pickles"
+              },
+              "price": 50,
+              "desc": {
+                "ar": "هالبينو، خيار مخلل",
+                "en": "Jalapeño · Pickles"
+              },
+              "id": "batatsaya_extras_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أي صوص إضافي",
+                "en": "Any extra sauce"
+              },
+              "price": 50,
+              "wide": true,
+              "desc": {
+                "ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند",
+                "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"
+              },
+              "id": "batatsaya_extras_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        }
+      ]
+    },
+    "mabhara": {
+      "storageKey": "mabhara-lang",
+      "brand": {
+        "ar": "مبهرة",
+        "en": "MABHARA"
+      },
+      "tagline": {
+        "ar": "نودلز وباستا بنكهات شرقية وآسيوية",
+        "en": "Noodles and pasta with Eastern and Asian flavors"
+      },
+      "sections": [
+        {
+          "id": "pasta",
+          "title": {
+            "ar": "الباستا",
+            "en": "Pasta"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بيني ألفريدو",
+                "en": "Penne Alfredo"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "فراخ، مشروم، صوص أبيض، بارميزان",
+                "en": "Chicken, mushroom, white sauce, parmesan"
+              },
+              "price": 220,
+              "id": "mabhara_pasta_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيني سي فود",
+                "en": "Penne Seafood"
+              },
+              "desc": {
+                "ar": "جمبري، كاليماري، صوص روزيه، بارميزان",
+                "en": "Shrimp, calamari, pink sauce, parmesan"
+              },
+              "price": 305,
+              "id": "mabhara_pasta_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "فيتوتشيني لحم مدخن",
+                "en": "Smoked Beef Fettuccine"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "روز بيف، مشروم، صوص أبيض",
+                "en": "Roast beef, mushroom, white sauce"
+              },
+              "price": 250,
+              "id": "mabhara_pasta_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيني بيستو",
+                "en": "Penne Pesto"
+              },
+              "desc": {
+                "ar": "فراخ، صوص بيستو، صوص أبيض",
+                "en": "Chicken, pesto, white sauce"
+              },
+              "price": 275,
+              "id": "mabhara_pasta_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيني تونة",
+                "en": "Penne Tuna"
+              },
+              "desc": {
+                "ar": "تونة، فلفل ألوان، صوص روزيه",
+                "en": "Tuna, bell peppers, pink sauce"
+              },
+              "price": 275,
+              "id": "mabhara_pasta_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "سباجيتي كرات اللحم",
+                "en": "Spaghetti Meatballs"
+              },
+              "desc": {
+                "ar": "كرات لحم، صوص أحمر، بارميزان",
+                "en": "Meatballs, red sauce, parmesan"
+              },
+              "price": 250,
+              "id": "mabhara_pasta_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيني أرابياتا",
+                "en": "Penne Arrabbiata"
+              },
+              "desc": {
+                "ar": "صوص أحمر حار، فلفل ألوان، زيتون",
+                "en": "Spicy red sauce, bell peppers, olives"
+              },
+              "price": 235,
+              "id": "mabhara_pasta_07",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "بيني كربونارا",
+                "en": "Penne Carbonara"
+              },
+              "desc": {
+                "ar": "بيض، ثوم، زيت زيتون، بارميزان",
+                "en": "Egg, garlic, olive oil, parmesan"
+              },
+              "price": 160,
+              "id": "mabhara_pasta_08",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "noodles",
+          "title": {
+            "ar": "النودلز",
+            "en": "Noodles"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "نودلز دجاج",
+                "en": "Chicken Noodles"
+              },
+              "badge": "bestseller",
+              "desc": {
+                "ar": "فراخ متبلة وصوص النودلز",
+                "en": "Marinated chicken, noodle sauce"
+              },
+              "price": 185,
+              "id": "mabhara_noodles_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "نودلز سي فود",
+                "en": "Seafood Noodles"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "جمبري، كاليماري، صوص أبيض",
+                "en": "Shrimp, calamari, white sauce"
+              },
+              "price": 265,
+              "id": "mabhara_noodles_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "نودلز روبيان",
+                "en": "Rubian Noodles"
+              },
+              "desc": {
+                "ar": "كابوريا، زبدة، صوص النودلز",
+                "en": "Crab sticks, butter, noodle sauce"
+              },
+              "price": 240,
+              "id": "mabhara_noodles_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "نودلز لحم وخضار",
+                "en": "Beef & Vegetable Noodles"
+              },
+              "desc": {
+                "ar": "لحم مفروم، فلفل ألوان، طماطم، زيتون",
+                "en": "Minced beef, peppers, tomato, olives"
+              },
+              "price": 210,
+              "id": "mabhara_noodles_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "نودلز سجق",
+                "en": "Sausage Noodles"
+              },
+              "desc": {
+                "ar": "سجق وصوص النودلز",
+                "en": "Egyptian sausage, noodle sauce"
+              },
+              "price": 175,
+              "id": "mabhara_noodles_05",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "نودلز كبدة",
+                "en": "Liver Noodles"
+              },
+              "desc": {
+                "ar": "كبدة، فلفل ألوان، صوص أحمر",
+                "en": "Liver, bell peppers, red sauce"
+              },
+              "price": 170,
+              "id": "mabhara_noodles_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "biryani",
+          "title": {
+            "ar": "البرياني والأرز",
+            "en": "Biryani & Rice"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "أرز برياني روبيان",
+                "en": "Shrimp Biryani"
+              },
+              "badge": "chef",
+              "desc": {
+                "ar": "جمبري، أرز برياني، صوص برياني",
+                "en": "Shrimp, biryani rice, biryani sauce"
+              },
+              "price": 410,
+              "id": "mabhara_biryani_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أرز خروف",
+                "en": "Kharouf Rice"
+              },
+              "desc": {
+                "ar": "أرز بالخلطة وموزة لحم",
+                "en": "Seasoned rice with meat shank"
+              },
+              "price": 355,
+              "id": "mabhara_biryani_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أرز برياني لحم",
+                "en": "Meat Biryani"
+              },
+              "desc": {
+                "ar": "موزة لحم، أرز برياني، صوص برياني",
+                "en": "Meat shank, biryani rice, biryani sauce"
+              },
+              "price": 350,
+              "id": "mabhara_biryani_03",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "name": {
+                "ar": "أرز برياني دجاج",
+                "en": "Chicken Biryani"
+              },
+              "desc": {
+                "ar": "صدور فراخ، أرز برياني، صوص برياني",
+                "en": "Chicken breast, biryani rice, biryani sauce"
+              },
+              "price": 335,
+              "id": "mabhara_biryani_04",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "layout": "compact",
+          "title": {
+            "ar": "مشروبات",
+            "en": "Drinks"
+          },
+          "items": [
+            {
+              "name": {
+                "ar": "بيبسي",
+                "en": "Pepsi"
+              },
+              "price": 35,
+              "id": "mabhara_drinks_01",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            },
+            {
+              "name": {
+                "ar": "مياه",
+                "en": "Water"
+              },
+              "price": 25,
+              "id": "mabhara_drinks_02",
+              "odoo_id": null,
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

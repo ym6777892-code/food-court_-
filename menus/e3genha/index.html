@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أعجنها | E3GENHA | FOOD COURT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__in">
+      <div class="hero__logo-box">
+        <img class="hero__logo" src="logo-badge.png" alt="أعجنها | E3GENHA">
+      </div>
+      <div class="hero__copy">
+        <h1 id="heroTag" class="hero__tag"></h1>
+        <p id="heroTagSub" class="hero__sub"></p>
+      </div>
+    </div>
+  </header>
+  
+
+  <nav class="brand-nav" aria-label="أقسام المنيو">
+    <div class="brand-nav__in">
+      <div id="catTabs" class="cat-tabs"></div>
+      <button id="langBtn" class="lang-btn" type="button">English</button>
+    </div>
+  </nav>
+
+  <div class="vat-bar"><span id="vatNote"></span></div>
+
+  <main class="wrap">
+    <div id="menuRoot"></div>
+    
+  </main>
+
+  <footer class="foot">
+    <strong>أعجنها | E3GENHA</strong>
+    <span id="footVat"></span>
+  </footer>
+
+  <script src="../../js/supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
