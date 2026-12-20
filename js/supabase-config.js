@@ -7,11 +7,25 @@
   const SUPABASE_KEY = "sb_publishable_-EuXgfxpWix0YiVxy49Z0A_ejsqUd5X";
   const BUCKET = "food-court-images";
 
+    function getAdminBearerToken() {
+    try {
+      if (window.FoodCourtAdminAuth && typeof window.FoodCourtAdminAuth.getAccessToken === "function") {
+        const t = window.FoodCourtAdminAuth.getAccessToken();
+        if (t) return t;
+      }
+      const raw = localStorage.getItem("fc_admin_session_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.access_token) return parsed.access_token;
+      }
+    } catch (_e) {}
+    return SUPABASE_KEY;
+  }
   function headers(extra) {
     return Object.assign(
       {
         apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + SUPABASE_KEY,
+        Authorization: "Bearer " + getAdminBearerToken(),
         "Content-Type": "application/json"
       },
       extra || {}
@@ -37,7 +51,7 @@
       method: "POST",
       headers: {
         apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + SUPABASE_KEY,
+        Authorization: "Bearer " + getAdminBearerToken(),
         "Content-Type": contentType,
         "x-upsert": "true"
       },
