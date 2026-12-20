@@ -127,3 +127,4 @@
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
+;(function(){ try { ['fc_demo_offers','fc_mock_offers','food_court_demo_images','fc_test_offers'].forEach(k => localStorage.removeItem(k)); } catch(e){} })();

@@ -314,7 +314,7 @@ function requestPushPermission() {
     if (perm === "granted") {
       showHubToast(I18N[lang].pushEnabledText);
       const offers = getOffers();
-      if (offers[0]) fireNativeNotification(offers[0]);
+      // disabled
     } else if (perm === "denied") {
       showHubToast(I18N[lang].pushBlockedText);
     }
@@ -1104,17 +1104,19 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-backdrop").addEventListener("click", closeProfileDrawer);
   document.getElementById("enable-push-btn").addEventListener("click", requestPushPermission);
 
-  document.getElementById("google-login-btn").addEventListener("click", function () {
-    writeCustomer({
-      id: "demo-google-user",
+    document.getElementById("google-login-btn").addEventListener("click", async function () {
+    const client = window.supabaseClient || window.sb || window.supabase;
+    if (!client || !client.auth || !client.auth.signInWithOAuth) {
+      showHubToast(lang === "ar" ? "تعذر الاتصال بخدمة الدخول" : "Auth service unavailable");
+      return;
+    }
+    const { error } = await client.auth.signInWithOAuth({
       provider: "google",
-      name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
-      email: "customer.demo@gmail.com",
-      photo: null,
-      notifications: true
+      options: { redirectTo: window.location.origin + window.location.pathname }
     });
-    switchProfileTab("account");
-    showHubToast(I18N[lang].loginToast);
+    if (error) {
+      showHubToast(error.message || (lang === "ar" ? "فشل تسجيل الدخول" : "Sign-in failed"));
+    }
   });
 
   document.getElementById("guest-offers-btn").addEventListener("click", function () {
@@ -1208,7 +1210,7 @@ document.addEventListener("DOMContentLoaded", function () {
       updateProfileUi();
       const latest = getOffers()[0];
       if (latest && latest.id && !latest.id.startsWith("offer-")) {
-        fireNativeNotification(latest);
+        // disabled
         showHubToast(lang === "ar" ? "🔔 وصل عرض جديد!" : "🔔 New offer received!");
       }
     }
