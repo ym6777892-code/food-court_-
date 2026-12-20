@@ -33,7 +33,10 @@
     <p style="margin:0 0 16px;color:#666;font-size:14px;">أدخل البريد الإلكتروني وكلمة المرور المسجلين في Supabase للوصول إلى لوحة التحكم.</p>
     <form id="adminLoginForm" style="display:grid;gap:12px;">
       <input id="adminEmailInput" type="email" required autocomplete="username" placeholder="البريد الإلكتروني للمدير" style="padding:12px;border:1px solid #d4d4d8;border-radius:10px;font-size:14px;">
-      <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="كلمة المرور" style="padding:12px;border:1px solid #d4d4d8;border-radius:10px;font-size:14px;">
+      <div class="admin-password-field">
+        <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="كلمة المرور" style="padding:12px;border:1px solid #d4d4d8;border-radius:10px;font-size:14px;">
+        <button id="adminPasswordToggle" class="admin-password-toggle" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button>
+      </div>
       <button id="adminLoginBtn" type="submit" class="btn btn--primary" style="width:100%;">دخول</button>
       <div id="adminLoginError" style="color:#b91c1c;font-size:13px;min-height:18px;"></div>
     </form>
