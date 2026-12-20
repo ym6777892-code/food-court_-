@@ -1,7 +1,7 @@
 (function () {
   const SUPABASE_URL = 'https://armxlfhlyrwfloyesdoi.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_-EuXgfxpWix0YiVxy49Z0A_ejsqUd5X';
-  const ADMIN_USER_ID = '63480d6d-953b-4d4c-a252-8750493ce184';
+  const ADMIN_USER_ID = '04ee404b-fcc7-4886-9f47-ccc0d5e79484';
   const STORAGE_KEY = 'fc_admin_session_v1';
   const listeners = new Set();
 
