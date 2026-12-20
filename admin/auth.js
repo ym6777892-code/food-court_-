@@ -3,6 +3,7 @@
   const SUPABASE_KEY = 'sb_publishable_-EuXgfxpWix0YiVxy49Z0A_ejsqUd5X';
   const ADMIN_USER_ID = '70adb9ae-f6c5-4226-a361-01aafd09d9dc';
   const STORAGE_KEY = 'fc_admin_session_v1';
+  const listeners = new Set();
 
   function readStored() {
     try {
@@ -16,11 +17,14 @@
   }
 
   function writeStored(session) {
-    try {
-      if (!session) localStorage.removeItem(STORAGE_KEY);
-      else localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    } catch (_e) {}
-  }
+try {
+  if (!session) localStorage.removeItem(STORAGE_KEY);
+  else localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+} catch (_e) {}
+const user = session && session.user ? session.user : null;
+const payload = { session: session || null, user: user, isAdmin: Boolean(user && user.id === ADMIN_USER_ID) };
+listeners.forEach(function (cb) { try { cb(payload); } catch (_e) {} });
+}
 
   function isExpired(session) {
     if (!session || !session.expires_at) return true;
@@ -65,9 +69,11 @@
     return { session: session, user: session.user || null, isAdmin: isAdmin };
   }
 
-  function onAuthChange(_callback) {
-    return function () {};
-  }
+  function onAuthChange(callback) {
+if (typeof callback !== 'function') return function () {};
+listeners.add(callback);
+return function () { listeners.delete(callback); };
+}
 
   async function signIn(email, password) {
     const res = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
