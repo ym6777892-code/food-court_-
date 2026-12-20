@@ -278,7 +278,6 @@ function updatePushUi() {
   const card = document.getElementById("push-perm-card");
   const status = document.getElementById("push-perm-status");
   const enBtn = document.getElementById("enable-push-btn");
-  const testBtn = document.getElementById("test-push-btn");
   if (!card || !status || !enBtn || !testBtn) return;
 
   const t = I18N[lang];
