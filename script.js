@@ -80,7 +80,7 @@ const DEFAULT_OFFERS = [
     brand: { ar: "GO CRISPY", en: "GO CRISPY" },
     time: { ar: "منذ ساعة", en: "1h ago" },
     title: { ar: "خصم 15% على الوجبات العائلية", en: "15% off family meals" },
-    desc: { ar: "عرض ممشى الزمالك", en: "Zamalek promenade offer" },
+    desc: { ar: "عرض تجريبي — اضغط لفتح منيو جو كريسبي.", en: "Demo offer — tap to open GO CRISPY menu." },
     image: null
   },
   {
@@ -89,7 +89,7 @@ const DEFAULT_OFFERS = [
     brand: { ar: "أعجنها", en: "E3GENHA" },
     time: { ar: "اليوم", en: "Today" },
     title: { ar: "فطيرة حلوة مجاناً مع أي 2 بيتزا", en: "Free sweet feteer with 2 pizzas" },
-    desc: { ar: "عرض ممشى الزمالك", en: "Zamalek promenade offer" },
+    desc: { ar: "عرض تجريبي — متاح طوال اليوم داخل الممشى.", en: "Demo offer — available all day at the promenade." },
     image: null
   },
   {
@@ -98,7 +98,7 @@ const DEFAULT_OFFERS = [
     brand: { ar: "5 BURGER", en: "5 BURGER" },
     time: { ar: "أمس", en: "Yesterday" },
     title: { ar: "ترقية مجانية للكومبو", en: "Free combo upgrade" },
-    desc: { ar: "عرض ممشى الزمالك", en: "Zamalek promenade offer" },
+    desc: { ar: "عرض تجريبي — اضغط لتصفح ساندوتشات البرجر.", en: "Demo offer — tap to browse burger sandwiches." },
     image: null
   },
   {
@@ -107,7 +107,7 @@ const DEFAULT_OFFERS = [
     brand: { ar: "بطاطساية", en: "BATATSAYA" },
     time: { ar: "أمس", en: "Yesterday" },
     title: { ar: "صوص إضافي مجاناً على البطاطس اللوديد", en: "Free extra sauce on loaded fries" },
-    desc: { ar: "عرض ممشى الزمالك", en: "Zamalek promenade offer" },
+    desc: { ar: "عرض تجريبي — اختار صوصك المفضل مجاناً.", en: "Demo offer — pick your favorite sauce for free." },
     image: null
   }
 ];
@@ -147,7 +147,7 @@ const I18N = {
     clearedToast: "تم تفريغ السلة",
     profileAria: "حسابي والعروض",
     profileTitle: "حسابي والعروض",
-    demoTag: "ممشى الزمالك",
+    demoTag: "نسخة تجريبية — جاهزة لربط الداتا بيز",
     closeProfileAria: "إغلاق الحساب",
     guestTitle: "خلي العروض توصلك أول بأول",
     guestDesc: "التسجيل اختياري بالكامل — تقدر تتصفح وتطلب كضيف عادي. سجّل دخول عشان تحط صورتك وتستقبل إشعارات العروض والخصومات من الـ 5 مطاعم.",
@@ -172,7 +172,7 @@ const I18N = {
     pushBlockedText: "الإشعارات مقفولة من إعدادات المتصفح",
     pushUnsupportedText: "المتصفح ده لا يدعم إشعارات النظام",
     enablePushBtn: "تفعيل الإشعارات",
-    testPushBtn: "إرسال إشعار"
+    testPushBtn: "تجربة إشعار"
   },
   en: {
     location: "Zamalek Promenade",
@@ -208,11 +208,11 @@ const I18N = {
     clearedToast: "Cart cleared",
     profileAria: "My profile & offers",
     profileTitle: "Profile & Offers",
-    demoTag: "Zamalek Promenade",
+    demoTag: "Demo mode — ready for database",
     closeProfileAria: "Close profile",
     guestTitle: "Get offers delivered first",
     guestDesc: "Sign-in is completely optional — browse and order as a guest anytime. Sign in to add your photo and receive promo notifications from all 5 restaurants.",
-    googleLoginBtn: "Continue with Google",
+    googleLoginBtn: "Continue with Google (Demo)",
     previewOffersBtn: "Preview offers without signing in",
     tabAccount: "Account",
     tabOffers: "Offers & Alerts",
@@ -226,7 +226,7 @@ const I18N = {
     offersSub: "Latest offers from our restaurants",
     markAllRead: "Mark all read",
     savedProfileToast: "Profile saved ✓",
-    loginToast: "Signed in ✓",
+    loginToast: "Signed in (demo mode) ✓",
     logoutToast: "Signed out",
     pushEnableHint: "Enable phone notifications to get offers instantly",
     pushEnabledText: "Phone notifications enabled ✓",
@@ -278,14 +278,14 @@ function updatePushUi() {
   const card = document.getElementById("push-perm-card");
   const status = document.getElementById("push-perm-status");
   const enBtn = document.getElementById("enable-push-btn");
-  if (!card || !status || !enBtn || !testBtn) return;
+  const testBtn = document.getElementById("test-push-btn"); if (testBtn) testBtn.hidden = true;
+  if (!card || !status || !enBtn) return;
 
   const t = I18N[lang];
   if (!("Notification" in window)) {
     card.classList.remove("is-on");
     status.textContent = t.pushUnsupportedText;
     enBtn.hidden = true;
-    testBtn.hidden = true;
     return;
   }
 
@@ -293,17 +293,14 @@ function updatePushUi() {
     card.classList.add("is-on");
     status.textContent = t.pushEnabledText;
     enBtn.hidden = true;
-    testBtn.hidden = false;
   } else if (Notification.permission === "denied") {
     card.classList.remove("is-on");
     status.textContent = t.pushBlockedText;
     enBtn.hidden = true;
-    testBtn.hidden = true;
   } else {
     card.classList.remove("is-on");
     status.textContent = t.pushEnableHint;
     enBtn.hidden = false;
-    testBtn.hidden = true;
   }
 }
 
@@ -1109,10 +1106,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.getElementById("google-login-btn").addEventListener("click", function () {
     writeCustomer({
-      id: "",
+      id: "demo-google-user",
       provider: "google",
-      name: lang === "ar" ? "" : "",
-      email: "",
+      name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
+      email: "customer.demo@gmail.com",
       photo: null,
       notifications: true
     });
@@ -1142,9 +1139,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!f) return;
     compressAvatarFile(f, function (dataUrl) {
       const user = readCustomer() || {
-        id: "", provider: "google",
-        name: lang === "ar" ? "" : "",
-        email: "", notifications: true
+        id: "demo-google-user", provider: "google",
+        name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
+        email: "customer.demo@gmail.com", notifications: true
       };
       user.photo = dataUrl;
       writeCustomer(user);
@@ -1162,7 +1159,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-save-btn").addEventListener("click", function () {
     const user = readCustomer();
     if (!user) return;
-    user.name = (document.getElementById("profile-name-input").value || "").trim() || (lang === "ar" ? "" : "");
+    user.name = (document.getElementById("profile-name-input").value || "").trim() || (lang === "ar" ? "عميل تجريبي" : "Demo Guest");
     user.notifications = document.getElementById("profile-notif-toggle").checked;
     writeCustomer(user);
     if (user.notifications && "Notification" in window && Notification.permission === "default") {
@@ -1199,6 +1196,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Listen for live offer pushes from /admin/ in same browser (demo mode)
   window.addEventListener("storage", function (ev) {
     if (ev.key === CART_KEY) {
       updateCartBadges();
