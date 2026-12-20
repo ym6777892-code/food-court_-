@@ -3,8 +3,8 @@
    ==========================================================
    Includes:
    - Unified cross-restaurant shopping cart (localStorage)
-   - Customer Profile + Google Sign-In demo (localStorage)
-   - Admin-sent Offers Inbox (localStorage["foodcourt-offers"])
+   - Customer Profile + Google Sign-In (Supabase Auth)
+   - Supabase Offers Inbox
    - Real Browser/Phone Notification API + Service Worker (sw.js)
    ========================================================== */
 const CONFIG = {
@@ -73,45 +73,6 @@ const CONFIG = {
   ]
 };
 
-const DEFAULT_OFFERS = [
-  {
-    id: "offer-gc-family",
-    brandId: "go-crispy",
-    brand: { ar: "GO CRISPY", en: "GO CRISPY" },
-    time: { ar: "منذ ساعة", en: "1h ago" },
-    title: { ar: "خصم 15% على الوجبات العائلية", en: "15% off family meals" },
-    desc: { ar: "عرض تجريبي — اضغط لفتح منيو جو كريسبي.", en: "Demo offer — tap to open GO CRISPY menu." },
-    image: null
-  },
-  {
-    id: "offer-e3genha-sweet",
-    brandId: "e3genha",
-    brand: { ar: "أعجنها", en: "E3GENHA" },
-    time: { ar: "اليوم", en: "Today" },
-    title: { ar: "فطيرة حلوة مجاناً مع أي 2 بيتزا", en: "Free sweet feteer with 2 pizzas" },
-    desc: { ar: "عرض تجريبي — متاح طوال اليوم داخل الممشى.", en: "Demo offer — available all day at the promenade." },
-    image: null
-  },
-  {
-    id: "offer-5b-combo",
-    brandId: "5-burger",
-    brand: { ar: "5 BURGER", en: "5 BURGER" },
-    time: { ar: "أمس", en: "Yesterday" },
-    title: { ar: "ترقية مجانية للكومبو", en: "Free combo upgrade" },
-    desc: { ar: "عرض تجريبي — اضغط لتصفح ساندوتشات البرجر.", en: "Demo offer — tap to browse burger sandwiches." },
-    image: null
-  },
-  {
-    id: "offer-batatsaya-sauce",
-    brandId: "batatsaya",
-    brand: { ar: "بطاطساية", en: "BATATSAYA" },
-    time: { ar: "أمس", en: "Yesterday" },
-    title: { ar: "صوص إضافي مجاناً على البطاطس اللوديد", en: "Free extra sauce on loaded fries" },
-    desc: { ar: "عرض تجريبي — اختار صوصك المفضل مجاناً.", en: "Demo offer — pick your favorite sauce for free." },
-    image: null
-  }
-];
-
 const I18N = {
   ar: {
     location: "ممشى الزمالك",
@@ -147,11 +108,10 @@ const I18N = {
     clearedToast: "تم تفريغ السلة",
     profileAria: "حسابي والعروض",
     profileTitle: "حسابي والعروض",
-    demoTag: "نسخة تجريبية — جاهزة لربط الداتا بيز",
     closeProfileAria: "إغلاق الحساب",
     guestTitle: "خلي العروض توصلك أول بأول",
     guestDesc: "التسجيل اختياري بالكامل — تقدر تتصفح وتطلب كضيف عادي. سجّل دخول عشان تحط صورتك وتستقبل إشعارات العروض والخصومات من الـ 5 مطاعم.",
-    googleLoginBtn: "المتابعة باستخدام Google (تجريبي)",
+    googleLoginBtn: "المتابعة باستخدام Google",
     previewOffersBtn: "مشاهدة العروض بدون تسجيل",
     tabAccount: "حسابي",
     tabOffers: "العروض والإشعارات",
@@ -163,9 +123,9 @@ const I18N = {
     saveProfileBtn: "حفظ التغييرات",
     logoutBtn: "تسجيل الخروج",
     offersSub: "أحدث العروض من المطاعم",
+    offersEmpty: "لا توجد عروض حالياً",
     markAllRead: "تحديد الكل كمقروء",
     savedProfileToast: "تم حفظ بيانات البروفايل ✓",
-    loginToast: "تم تسجيل الدخول التجريبي ✓",
     logoutToast: "تم تسجيل الخروج",
     pushEnableHint: "فعّل إشعارات الموبايل عشان توصلك العروض فوراً",
     pushEnabledText: "إشعارات الموبايل مفعّلة ✓",
@@ -208,11 +168,10 @@ const I18N = {
     clearedToast: "Cart cleared",
     profileAria: "My profile & offers",
     profileTitle: "Profile & Offers",
-    demoTag: "Demo mode — ready for database",
     closeProfileAria: "Close profile",
     guestTitle: "Get offers delivered first",
     guestDesc: "Sign-in is completely optional — browse and order as a guest anytime. Sign in to add your photo and receive promo notifications from all 5 restaurants.",
-    googleLoginBtn: "Continue with Google (Demo)",
+    googleLoginBtn: "Continue with Google",
     previewOffersBtn: "Preview offers without signing in",
     tabAccount: "Account",
     tabOffers: "Offers & Alerts",
@@ -224,9 +183,9 @@ const I18N = {
     saveProfileBtn: "Save changes",
     logoutBtn: "Sign out",
     offersSub: "Latest offers from our restaurants",
+    offersEmpty: "There are no offers right now.",
     markAllRead: "Mark all read",
     savedProfileToast: "Profile saved ✓",
-    loginToast: "Signed in (demo mode) ✓",
     logoutToast: "Signed out",
     pushEnableHint: "Enable phone notifications to get offers instantly",
     pushEnabledText: "Phone notifications enabled ✓",
@@ -240,7 +199,6 @@ const I18N = {
 const STORAGE_KEY = "foodcourt-lang";
 const CART_KEY = "foodcourt-cart";
 const CUSTOMER_KEY = "foodcourt-customer";
-const OFFERS_KEY = "foodcourt-offers";
 const READ_OFFERS_KEY = "foodcourt-read-offers";
 const EXTS = ["jpg", "jpeg", "png", "webp"];
 let lang = "ar";
@@ -347,7 +305,7 @@ function fireNativeNotification(offer) {
   }
 }
 
-/* ---------- Offers (admin-sent + default demo fallback) ---------- */
+/* ---------- Supabase Offers ---------- */
 let liveOffersCache = [];
 let seenOfferIds = new Set();
 
@@ -363,15 +321,13 @@ function formatRelativeTime(iso) {
 }
 
 function getOffers() {
-  if (liveOffersCache.length > 0) return liveOffersCache;
-  return DEFAULT_OFFERS;
+  return liveOffersCache;
 }
 
 function syncOffersFromSupabase(isInitial) {
   if (!window.FC_SUPABASE || !window.FC_SUPABASE.fetchOffers) return;
   window.FC_SUPABASE.fetchOffers().then(function (rows) {
-    if (!Array.isArray(rows) || rows.length === 0) return;
-    const mapped = rows.map(function (r) {
+    const mapped = (Array.isArray(rows) ? rows : []).map(function (r) {
       return {
         id: r.id,
         brandId: r.brand_id,
@@ -390,7 +346,11 @@ function syncOffersFromSupabase(isInitial) {
     mapped.forEach(function (m) { seenOfferIds.add(m.id); });
     liveOffersCache = mapped;
     updateProfileUi();
-  }).catch(function () {});
+  }).catch(function (error) {
+    liveOffersCache = [];
+    updateProfileUi();
+    showHubToast(error.message || (lang === "ar" ? "تعذر تحميل العروض" : "Could not load offers"));
+  });
 }
 
 function readReadOffers() {
@@ -429,6 +389,49 @@ function writeCustomer(profile) {
     else localStorage.removeItem(CUSTOMER_KEY);
   } catch (e) {}
   updateProfileUi();
+}
+
+function syncCustomerFromAuthSession(session) {
+  const authUser = session && session.user;
+  if (!authUser) {
+    writeCustomer(null);
+    return;
+  }
+
+  const current = readCustomer();
+  const profile = current && current.id === authUser.id ? current : null;
+  const metadata = authUser.user_metadata || {};
+  writeCustomer({
+    id: authUser.id,
+    provider: (authUser.app_metadata && authUser.app_metadata.provider) || "google",
+    name: (profile && profile.name) || metadata.full_name || metadata.name || authUser.email || "",
+    email: authUser.email || "",
+    photo: (profile && profile.photo) || metadata.avatar_url || metadata.picture || null,
+    notifications: profile ? profile.notifications !== false : true
+  });
+}
+
+function syncCustomerFromAuth() {
+  const client = window.supabaseClient;
+  if (!client || !client.auth || typeof client.auth.getSession !== "function") return;
+
+  client.auth.getSession().then(function (result) {
+    if (result.error) {
+      showHubToast(result.error.message || (lang === "ar" ? "تعذر تحميل الحساب" : "Could not load account"));
+      return;
+    }
+    syncCustomerFromAuthSession(result.data && result.data.session);
+  }).catch(function (error) {
+    showHubToast(error.message || (lang === "ar" ? "تعذر تحميل الحساب" : "Could not load account"));
+  });
+
+  if (typeof client.auth.onAuthStateChange === "function") {
+    client.auth.onAuthStateChange(function (event, session) {
+      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        syncCustomerFromAuthSession(session);
+      }
+    });
+  }
 }
 
 const DEFAULT_USER_SVG =
@@ -521,6 +524,14 @@ function renderOffersList() {
   const offers = getOffers();
   const readSet = new Set(readReadOffers());
   list.innerHTML = "";
+
+  if (offers.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "offers-empty";
+    empty.textContent = I18N[lang].offersEmpty;
+    list.appendChild(empty);
+    return;
+  }
 
   offers.forEach(function (offer) {
     const isUnread = !readSet.has(offer.id);
@@ -1064,6 +1075,7 @@ document.addEventListener("DOMContentLoaded", function () {
   applyLang(readLang());
   updateCartBadges();
   updateProfileUi();
+  syncCustomerFromAuth();
 
   document.getElementById("lang-toggle").addEventListener("click", toggleLanguage);
   document.getElementById("viewer-lang").addEventListener("click", toggleLanguage);
@@ -1104,17 +1116,19 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-backdrop").addEventListener("click", closeProfileDrawer);
   document.getElementById("enable-push-btn").addEventListener("click", requestPushPermission);
 
-    document.getElementById("google-login-btn").addEventListener("click", async function () {
-    const client = window.supabaseClient || window.sb || window.supabase;
-    if (!client || !client.auth || !client.auth.signInWithOAuth) {
+  document.getElementById("google-login-btn").addEventListener("click", async function () {
+    const client = window.supabaseClient;
+    if (!client || !client.auth || typeof client.auth.signInWithOAuth !== "function") {
       showHubToast(lang === "ar" ? "تعذر الاتصال بخدمة الدخول" : "Auth service unavailable");
       return;
     }
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) {
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) showHubToast(error.message || (lang === "ar" ? "فشل تسجيل الدخول" : "Sign-in failed"));
+    } catch (error) {
       showHubToast(error.message || (lang === "ar" ? "فشل تسجيل الدخول" : "Sign-in failed"));
     }
   });
@@ -1139,12 +1153,12 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-photo-input").addEventListener("change", function (ev) {
     const f = ev.target.files && ev.target.files[0];
     if (!f) return;
+    const user = readCustomer();
+    if (!user) {
+      ev.target.value = "";
+      return;
+    }
     compressAvatarFile(f, function (dataUrl) {
-      const user = readCustomer() || {
-        id: "demo-google-user", provider: "google",
-        name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
-        email: "customer.demo@gmail.com", notifications: true
-      };
       user.photo = dataUrl;
       writeCustomer(user);
     });
@@ -1161,7 +1175,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-save-btn").addEventListener("click", function () {
     const user = readCustomer();
     if (!user) return;
-    user.name = (document.getElementById("profile-name-input").value || "").trim() || (lang === "ar" ? "عميل تجريبي" : "Demo Guest");
+    user.name = (document.getElementById("profile-name-input").value || "").trim();
     user.notifications = document.getElementById("profile-notif-toggle").checked;
     writeCustomer(user);
     if (user.notifications && "Notification" in window && Notification.permission === "default") {
@@ -1170,9 +1184,24 @@ document.addEventListener("DOMContentLoaded", function () {
     showHubToast(I18N[lang].savedProfileToast);
   });
 
-  document.getElementById("profile-logout-btn").addEventListener("click", function () {
-    writeCustomer(null);
-    showHubToast(I18N[lang].logoutToast);
+  document.getElementById("profile-logout-btn").addEventListener("click", async function () {
+    const client = window.supabaseClient;
+    if (!client || !client.auth || typeof client.auth.signOut !== "function") {
+      writeCustomer(null);
+      showHubToast(I18N[lang].logoutToast);
+      return;
+    }
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) {
+        showHubToast(error.message || (lang === "ar" ? "تعذر تسجيل الخروج" : "Sign-out failed"));
+        return;
+      }
+      writeCustomer(null);
+      showHubToast(I18N[lang].logoutToast);
+    } catch (error) {
+      showHubToast(error.message || (lang === "ar" ? "تعذر تسجيل الخروج" : "Sign-out failed"));
+    }
   });
 
   document.getElementById("offers-read-all").addEventListener("click", function () {
@@ -1198,7 +1227,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Listen for live offer pushes from /admin/ in same browser (demo mode)
+  // Keep the cart and profile in sync with other same-origin tabs.
   window.addEventListener("storage", function (ev) {
     if (ev.key === CART_KEY) {
       updateCartBadges();
@@ -1206,13 +1235,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (drawer && !drawer.hidden) renderCartDrawer();
     } else if (ev.key === CUSTOMER_KEY || ev.key === READ_OFFERS_KEY) {
       updateProfileUi();
-    } else if (ev.key === OFFERS_KEY) {
-      updateProfileUi();
-      const latest = getOffers()[0];
-      if (latest && latest.id && !latest.id.startsWith("offer-")) {
-        // disabled
-        showHubToast(lang === "ar" ? "🔔 وصل عرض جديد!" : "🔔 New offer received!");
-      }
     }
   });
 

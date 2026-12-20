@@ -7,6 +7,10 @@
   const SUPABASE_KEY = "sb_publishable_-EuXgfxpWix0YiVxy49Z0A_ejsqUd5X";
   const BUCKET = "food-court-images";
 
+  if (window.supabase && typeof window.supabase.createClient === "function" && !window.supabaseClient) {
+    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+
     function getAdminBearerToken() {
     try {
       if (window.FoodCourtAdminAuth && typeof window.FoodCourtAdminAuth.getAccessToken === "function") {

@@ -740,6 +740,7 @@ a { color: inherit; }
 .offers-read-btn { border: 0; background: transparent; color: var(--red); font: inherit; font-size: .76rem; font-weight: 800; cursor: pointer; }
 
 .offers-list { display: flex; flex-direction: column; gap: 10px; }
+.offers-empty { margin: 0; padding: 18px 12px; color: var(--muted); text-align: center; font-size: .86rem; font-weight: 700; }
 .offer-card {
   text-align: start; width: 100%; background: #fff; border: 1px solid var(--line);
   border-radius: 16px; overflow: hidden; cursor: pointer; padding: 0;

@@ -1,5 +1,4 @@
 (function () {
-  const SUPABASE_URL = "https://armxlfhlyrwfloyesdoi.supabase.co";
   const DEMO_CLEAN_KEY = "fc_demo_cleaned_v1";
 
   function cleanDemoStorage() {
@@ -39,15 +38,6 @@
     return Notification.requestPermission().catch(function () { return "denied"; });
   }
 
-  function startGoogleLogin() {
-    const redirectTo = encodeURIComponent(window.location.origin + window.location.pathname);
-    const authUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + redirectTo;
-    try {
-      sessionStorage.setItem("fc_pending_notif_after_google", "1");
-    } catch (_e) {}
-    window.location.href = authUrl;
-  }
-
   function isLoggedIn() {
     try {
       const hash = window.location.hash || "";
@@ -65,7 +55,8 @@
 
   function mountFloatingLoginPill() {
     if (document.getElementById("fcOfferLoginPill")) return;
-    const loginBtn = document.querySelector("[data-google-login], #googleLoginBtn, .google-login-btn");
+    const loginBtn = document.querySelector("[data-google-login], #google-login-btn, #googleLoginBtn, .google-login-btn");
+    if (!loginBtn) return;
     const pill = document.createElement("button");
     pill.id = "fcOfferLoginPill";
     pill.type = "button";
@@ -80,10 +71,11 @@
     }
 
     pill.addEventListener("click", function () {
-      if (loginBtn && typeof loginBtn.click === "function") {
+      try {
+        sessionStorage.setItem("fc_pending_notif_after_google", "1");
+      } catch (_e) {}
+      if (typeof loginBtn.click === "function") {
         loginBtn.click();
-      } else {
-        startGoogleLogin();
       }
     });
 
