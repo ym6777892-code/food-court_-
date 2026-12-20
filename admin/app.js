@@ -907,7 +907,62 @@
     });
   }
 
-  renderSentOffers();
+    var authApi = window.FoodCourtAdminAuth;
+  var gateEl = document.getElementById("adminAuthGate");
+  var mainWrapEl = document.getElementById("adminMainWrap");
+  var loginForm = document.getElementById("adminLoginForm");
+  var emailInput = document.getElementById("adminEmailInput");
+  var passInput = document.getElementById("adminPasswordInput");
+  var loginBtn = document.getElementById("adminLoginBtn");
+  var loginError = document.getElementById("adminLoginError");
+  var logoutBtn = document.getElementById("adminLogoutBtn");
+  var saveBtnEl = document.getElementById("saveBtn");
+  var panelBooted = false;
 
-  loadData(false);
+  function applyAuthState(authState) {
+    var allowed = Boolean(authState && authState.isAdmin);
+    if (gateEl) gateEl.hidden = allowed;
+    if (mainWrapEl) mainWrapEl.hidden = !allowed;
+    if (saveBtnEl) saveBtnEl.hidden = !allowed;
+    if (logoutBtn) logoutBtn.hidden = !allowed;
+    if (allowed && !panelBooted) {
+      panelBooted = true;
+      renderSentOffers();
+      loadData(false);
+    }
+  }
+
+  if (loginForm && authApi) {
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (loginError) loginError.textContent = "";
+      if (loginBtn) loginBtn.disabled = true;
+      authApi.signIn(emailInput ? emailInput.value : "", passInput ? passInput.value : "")
+        .then(function () {
+          if (passInput) passInput.value = "";
+        })
+        .catch(function (err) {
+          if (loginError) loginError.textContent = (err && err.message) ? err.message : "بيانات الدخول غير صحيحة.";
+        })
+        .finally(function () {
+          if (loginBtn) loginBtn.disabled = false;
+        });
+    });
+  }
+
+  if (logoutBtn && authApi) {
+    logoutBtn.addEventListener("click", function () {
+      authApi.signOut().catch(function () {});
+    });
+  }
+
+  if (authApi) {
+    authApi.getSession().then(applyAuthState).catch(function () {
+      applyAuthState({ isAdmin: false });
+    });
+    authApi.onAuthChange(applyAuthState);
+  } else {
+    renderSentOffers();
+    loadData(false);
+  }
 })();
