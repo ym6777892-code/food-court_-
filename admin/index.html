@@ -21,7 +21,6 @@
         </div>
       </div>
       <div class="topbar__actions">
-        <a href="../index.html" target="_blank" class="btn btn--ghost">معاينة الموقع ↗</a>
         <button id="saveBtn" type="button" class="btn btn--primary">حفظ التعديلات</button>
         <button id="adminLogoutBtn" type="button" class="btn btn--ghost" hidden>خروج</button>
       </div>
@@ -87,7 +86,8 @@
 
         <div class="offer-sender__actions">
           <button id="sendOfferBtn" type="button" class="btn btn--primary">إرسال الإشعار للعملاء 🔔</button>
-          <span class="offer-sender__note">يصل فوراً لكل العملاء المفعّلين للإشعارات (في الوضع التجريبي يظهر مباشرة على نفس المتصفح — وعند ربط الداتا بيز يصل لكل الموبايلات حتى لو الموقع مقفول).</span>
+          <button id="deleteAllOffersBtn" type="button" class="btn btn--danger-ghost">مسح كل العروض والإشعارات</button>
+          <span class="offer-sender__note">يُحفظ العرض في قاعدة البيانات ويظهر داخل الموقع بعد المزامنة. الإشعار المنبثق يظهر على جهاز الإرسال فقط؛ لا توجد إشعارات دفع للموقع المغلق.</span>
         </div>
 
         <div id="sentOffersWrap" class="sent-offers" hidden>
@@ -107,7 +107,58 @@
         <input id="showOdooIds" type="checkbox">
         <span>إظهار حقل كود Odoo</span>
       </label>
+      <button id="addItemToggle" type="button" class="btn btn--primary" aria-controls="addItemForm" aria-expanded="false">إضافة صنف +</button>
     </div>
+
+    <form id="addItemForm" class="new-item-panel" hidden>
+      <h2>إضافة صنف إلى المنيو</h2>
+      <p class="new-item-panel__note">المطعم المختار: <strong id="addItemBrandName"></strong>. اختر القسم الحالي أو أنشئ قسماً جديداً، ثم اختر M أو L أو كليهما واكتب سعر كل مقاس محدد فقط.</p>
+      <label class="field">
+        <span>القسم</span>
+        <select id="newItemSection" required></select>
+      </label>
+      <div id="newSectionFields" class="new-item-grid" hidden>
+        <label class="field">
+          <span>اسم القسم بالعربي</span>
+          <input id="newSectionNameAr" type="text" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>اسم القسم بالإنجليزي (اختياري)</span>
+          <input id="newSectionNameEn" type="text" dir="ltr" autocomplete="off">
+        </label>
+      </div>
+      <div class="new-item-grid">
+        <label class="field">
+          <span>اسم الصنف بالعربي</span>
+          <input id="newItemNameAr" type="text" required autocomplete="off">
+        </label>
+        <label class="field">
+          <span>اسم الصنف بالإنجليزي (اختياري)</span>
+          <input id="newItemNameEn" type="text" dir="ltr" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>الوصف بالعربي (اختياري)</span>
+          <textarea id="newItemDescAr" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span>الوصف بالإنجليزي (اختياري)</span>
+          <textarea id="newItemDescEn" rows="2" dir="ltr"></textarea>
+        </label>
+      </div>
+      <fieldset class="new-item-sizes">
+        <legend>الأحجام والأسعار (جنيه)</legend>
+        <div class="new-item-sizes__row">
+          <label><input id="newItemSizeM" type="checkbox" value="M"> M</label>
+          <input id="newItemPriceM" type="number" min="0" step="1" placeholder="سعر M" disabled>
+          <label><input id="newItemSizeL" type="checkbox" value="L"> L</label>
+          <input id="newItemPriceL" type="number" min="0" step="1" placeholder="سعر L" disabled>
+        </div>
+      </fieldset>
+      <div class="new-item-form__actions">
+        <button type="submit" class="btn btn--primary">إضافة الصنف</button>
+        <button id="cancelAddItemBtn" type="button" class="btn btn--tool">إلغاء</button>
+      </div>
+    </form>
 
     <!-- Menu Editor -->
     <div id="editorRoot" class="editor-root"></div>

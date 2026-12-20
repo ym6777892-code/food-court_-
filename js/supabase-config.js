@@ -73,7 +73,7 @@
   // Fetch all menu_items rows (optionally filtered by brand_id)
   function fetchMenuItems(brandId) {
     const filter = brandId ? "&brand_id=eq." + encodeURIComponent(brandId) : "";
-    return fetch(SUPABASE_URL + "/rest/v1/menu_items?select=*" + filter, {
+    return fetch(SUPABASE_URL + "/rest/v1/menu_items?select=*&order=sort_order.asc.nullslast" + filter, {
       headers: headers(),
       cache: "no-store"
     }).then(function (res) {
@@ -87,29 +87,91 @@
   // Merge live Supabase menu_items rows onto a single brand object
   function applyMenuRowsToBrand(brandObj, rows) {
     if (!brandObj || !Array.isArray(rows) || rows.length === 0) return brandObj;
-    const map = {};
-    rows.forEach(function (r) { if (r && r.id) map[r.id] = r; });
+    const sections = Object.create(null);
+    const items = Object.create(null);
+    brandObj.sections = Array.isArray(brandObj.sections) ? brandObj.sections : [];
+    brandObj.sections.forEach(function (sec) {
+      if (!sec || !sec.id) return;
+      sections[sec.id] = sec;
+      sec.items = Array.isArray(sec.items) ? sec.items : [];
+      sec.items.forEach(function (it) { if (it && it.id) items[it.id] = it; });
+    });
 
-    (brandObj.sections || []).forEach(function (sec) {
-      (sec.items || []).forEach(function (it) {
-        const r = map[it.id];
-        if (!r) return;
-        if (r.name_ar) it.name.ar = r.name_ar;
-        if (r.name_en) it.name.en = r.name_en;
-        it.desc = it.desc || { ar: "", en: "" };
-        if (typeof r.desc_ar === "string") it.desc.ar = r.desc_ar;
-        if (typeof r.desc_en === "string") it.desc.en = r.desc_en;
-        if (Array.isArray(r.prices) && r.prices.length > 0) {
-          it.prices = r.prices.map(Number);
-        } else if (r.price !== null && r.price !== undefined) {
-          it.price = Number(r.price);
-        }
-        if (r.badge) it.badge = r.badge;
-        else delete it.badge;
-        it.image = r.image_url || null;
-        it.available = r.available !== false;
-        it.odoo_id = r.odoo_id || null;
+    function normalizePriceOptions(options) {
+      if (!Array.isArray(options)) return [];
+      return options.filter(function (option) {
+        return option && typeof option === "object" &&
+          typeof option.size === "string" && option.size.length > 0 &&
+          option.price !== null && option.price !== undefined && option.price !== "" &&
+          Number.isFinite(Number(option.price));
+      }).map(function (option) {
+        return { size: option.size, price: Number(option.price) };
       });
+    }
+
+    function applyRow(item, row) {
+      item.name = item.name || { ar: "", en: "" };
+      if (typeof row.name_ar === "string") item.name.ar = row.name_ar;
+      if (typeof row.name_en === "string") item.name.en = row.name_en;
+      item.desc = item.desc || { ar: "", en: "" };
+      if (typeof row.desc_ar === "string") item.desc.ar = row.desc_ar;
+      if (typeof row.desc_en === "string") item.desc.en = row.desc_en;
+
+      const priceOptions = normalizePriceOptions(row.price_options);
+      if (priceOptions.length > 0) {
+        item.price_options = priceOptions;
+        delete item.prices;
+        delete item.price;
+      } else if (Array.isArray(row.prices) && row.prices.length > 0) {
+        item.prices = row.prices.map(function (price) {
+          return typeof price === "number" ? price : Number(price);
+        });
+        delete item.price_options;
+        delete item.price;
+      } else if (row.price !== null && row.price !== undefined) {
+        item.price = Number(row.price);
+        delete item.prices;
+        delete item.price_options;
+      }
+
+      if (row.badge) item.badge = row.badge;
+      else delete item.badge;
+      item.image = row.image_url || null;
+      item.available = row.available !== false;
+      item.odoo_id = row.odoo_id || null;
+    }
+
+    rows.forEach(function (row) {
+      if (!row || !row.id) return;
+      let section = row.section_id ? sections[row.section_id] : null;
+      if (!section && row.section_id) {
+        const titleAr = row.section_title_ar || row.section_id;
+        section = {
+          id: row.section_id,
+          title: {
+            ar: titleAr,
+            en: row.section_title_en || titleAr
+          },
+          items: []
+        };
+        sections[row.section_id] = section;
+        brandObj.sections.push(section);
+      }
+
+      let item = items[row.id];
+      if (!item && section) {
+        item = {
+          id: row.id,
+          name: {
+            ar: row.name_ar || row.name_en || "",
+            en: row.name_en || row.name_ar || ""
+          },
+          desc: { ar: row.desc_ar || "", en: row.desc_en || "" }
+        };
+        section.items.push(item);
+        items[row.id] = item;
+      }
+      if (item) applyRow(item, row);
     });
     return brandObj;
   }
@@ -168,6 +230,20 @@
     });
   }
 
+  function deleteAllOffers() {
+    return fetch(SUPABASE_URL + "/rest/v1/offers?id=not.is.null", {
+      method: "DELETE",
+      headers: headers({ Prefer: "return=minimal" })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          throw new Error("Offer delete failed (" + res.status + "): " + txt);
+        });
+      }
+      return true;
+    });
+  }
+
   window.FC_SUPABASE = {
     url: SUPABASE_URL,
     key: SUPABASE_KEY,
@@ -178,6 +254,7 @@
     upsertMenuItems: upsertMenuItems,
     fetchOffers: fetchOffers,
     createOffer: createOffer,
-    deleteOffer: deleteOffer
+    deleteOffer: deleteOffer,
+    deleteAllOffers: deleteAllOffers
   };
 })();

@@ -30,6 +30,39 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     return n;
   }
 
+  function getPriceOptions(item) {
+    if (Array.isArray(item.price_options)) return item.price_options;
+    return Array.isArray(item.prices) ? item.prices : null;
+  }
+
+  function optionPrice(option) {
+    return Number(option && typeof option === "object" ? option.price : option);
+  }
+
+  function optionLabel(item, option, index, cols) {
+    if (item.price_options && option && typeof option === "object" && option.size) return option.size;
+    if (cols && cols[index]) {
+      const label = cols[index][lang] || cols[index].ar || cols[index].en;
+      if (label) return label;
+    }
+    return lang === "ar" ? "خيار " + (index + 1) : "Option " + (index + 1);
+  }
+
+  function itemPriceSummary(item, withCurrency) {
+    const options = getPriceOptions(item);
+    if (Array.isArray(item.price_options) && item.price_options.length) {
+      return item.price_options.map(function (option, index) {
+        return optionLabel(item, option, index) + " " + optionPrice(option);
+      }).join(" / ") + (withCurrency ? (lang === "ar" ? " ج.م" : " EGP") : "");
+    }
+    const price = options && options.length
+      ? Math.min.apply(null, options.map(optionPrice))
+      : Number(item.price);
+    if (!Number.isFinite(price)) return "";
+    return String(price) + (options && options.length > 1 ? "+" : "") +
+      (withCurrency ? (lang === "ar" ? " ج.م" : " EGP") : "");
+  }
+
   /* ---------- Cart Helpers (Shared across all 5 brands) ---------- */
   function readCart() {
     try {
@@ -145,13 +178,15 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     sheet.appendChild(el("p", "v-modal__sub", lang === "ar" ? "اختر الحجم / النوع:" : "Choose option:"));
 
     const opts = el("div", "v-modal__opts");
-    item.prices.forEach(function (p, i) {
-      const label = (cols && cols[i]) ? cols[i][lang] : (lang === "ar" ? "خيار " + (i + 1) : "Option " + (i + 1));
+    const priceOptions = getPriceOptions(item) || [];
+    priceOptions.forEach(function (option, i) {
+      const label = optionLabel(item, option, i, cols);
+      const price = optionPrice(option);
       const b = el("button", "v-modal__opt");
       b.type = "button";
-      b.innerHTML = "<span>" + label + "</span><strong>" + p + " " + (lang === "ar" ? "ج.م" : "EGP") + "</strong>";
+      b.innerHTML = "<span>" + label + "</span><strong>" + price + " " + (lang === "ar" ? "ج.م" : "EGP") + "</strong>";
       b.addEventListener("click", function () {
-        addToCart(item, label, p);
+        addToCart(item, label, price);
         modal.hidden = true;
       });
       opts.appendChild(b);
@@ -177,11 +212,14 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     btn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       if (soldOut) return;
-      if (Array.isArray(item.prices) && item.prices.length > 1) {
+      const options = getPriceOptions(item);
+      if (options && options.length > 1) {
         openVariantPicker(item, cols);
       } else {
-        const p = Array.isArray(item.prices) ? item.prices[0] : item.price;
-        addToCart(item, "", p);
+        const option = options && options.length ? options[0] : null;
+        const price = option ? optionPrice(option) : item.price;
+        const label = option && item.price_options ? optionLabel(item, option, 0, cols) : "";
+        addToCart(item, label, price);
       }
     });
     return btn;
@@ -226,9 +264,7 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     }
 
     const foot = el("div", "pcard__foot");
-    const priceText = Array.isArray(item.prices)
-      ? (Math.min.apply(null, item.prices) + (lang === "ar" ? " ج.م" : " EGP") + (item.prices.length > 1 ? "+" : ""))
-      : (item.price + (lang === "ar" ? " ج.م" : " EGP"));
+    const priceText = itemPriceSummary(item, true);
     foot.appendChild(el("span", "pcard__price", priceText));
     foot.appendChild(makeAddBtn(item, cols, true));
     body.appendChild(foot);
@@ -264,7 +300,11 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     row.appendChild(info);
 
     const pricesWrap = el("div", "item-prices");
-    if (Array.isArray(item.prices)) {
+    if (Array.isArray(item.price_options)) {
+      item.price_options.forEach(function (option, index) {
+        pricesWrap.appendChild(el("span", "price-val", optionLabel(item, option, index, cols) + " " + optionPrice(option)));
+      });
+    } else if (Array.isArray(item.prices)) {
       item.prices.forEach(function (p) { pricesWrap.appendChild(el("span", "price-val", String(p))); });
     } else if (item.price != null) {
       pricesWrap.appendChild(el("span", "price-val", String(item.price)));
@@ -317,7 +357,7 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
         plainItems.forEach(function (item) {
           const soldOut = item.available === false;
           const cell = el("div", "compact-item" + (soldOut ? " is-soldout" : ""));
-          cell.appendChild(el("span", "compact-price", String(item.price)));
+          cell.appendChild(el("span", "compact-price", itemPriceSummary(item, false)));
           const txt = el("div", "compact-txt");
           txt.appendChild(el("strong", "compact-name", item.name[lang] + (soldOut ? (lang === "ar" ? " (نفذت)" : " (Sold out)") : "")));
           if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
@@ -337,7 +377,7 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
           const soldOut = item.available === false;
           const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : "") + (soldOut ? " is-soldout" : ""));
           const top = el("div", "extra-top");
-          top.appendChild(el("span", "extra-price", String(item.price)));
+          top.appendChild(el("span", "extra-price", itemPriceSummary(item, false)));
           const titles = el("div", "extra-titles");
           titles.appendChild(el("strong", "extra-name", item.name[lang]));
           if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));

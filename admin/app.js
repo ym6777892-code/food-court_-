@@ -14,6 +14,17 @@
   const odooEndpoint = document.getElementById("odooEndpoint");
   const odooEnabled = document.getElementById("odooEnabled");
   const toastEl = document.getElementById("toast");
+  const addItemToggle = document.getElementById("addItemToggle");
+  const addItemForm = document.getElementById("addItemForm");
+  const addItemBrandName = document.getElementById("addItemBrandName");
+  const newItemSection = document.getElementById("newItemSection");
+  const newSectionFields = document.getElementById("newSectionFields");
+  const newSectionNameAr = document.getElementById("newSectionNameAr");
+  const newSectionNameEn = document.getElementById("newSectionNameEn");
+  const newItemSizeM = document.getElementById("newItemSizeM");
+  const newItemSizeL = document.getElementById("newItemSizeL");
+  const newItemPriceM = document.getElementById("newItemPriceM");
+  const newItemPriceL = document.getElementById("newItemPriceL");
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -30,6 +41,55 @@
   function markDirty() {
     dirty = true;
     setStatus("لديك تعديلات غير محفوظة — اضغط «حفظ التعديلات»", "is-dirty");
+  }
+
+  function syncAddItemSections() {
+    if (!newItemSection || !state || !state.brands[activeBrand]) return;
+    addItemBrandName.textContent = state.brands[activeBrand].brand.ar;
+    const selected = newItemSection.value;
+    newItemSection.innerHTML = "";
+    const prompt = document.createElement("option");
+    prompt.value = "";
+    prompt.textContent = "اختر القسم";
+    newItemSection.appendChild(prompt);
+    state.brands[activeBrand].sections.forEach(function (section) {
+      const option = document.createElement("option");
+      option.value = section.id;
+      option.textContent = section.title.ar;
+      newItemSection.appendChild(option);
+    });
+    const createOption = document.createElement("option");
+    createOption.value = "__new__";
+    createOption.textContent = "+ إنشاء قسم جديد";
+    newItemSection.appendChild(createOption);
+    if (Array.from(newItemSection.options).some(function (option) { return option.value === selected; })) {
+      newItemSection.value = selected;
+    }
+    syncNewSectionFields();
+  }
+
+  function syncNewSectionFields() {
+    if (!newItemSection || !newSectionFields) return;
+    const creating = newItemSection.value === "__new__";
+    newSectionFields.hidden = !creating;
+    newSectionNameAr.required = creating;
+  }
+
+  function syncSizePriceInput(checkbox, input) {
+    input.disabled = !checkbox.checked;
+    input.required = checkbox.checked;
+    if (!checkbox.checked) input.value = "";
+  }
+
+  function setAddItemPanelOpen(open) {
+    if (!addItemForm || !addItemToggle) return;
+    addItemForm.hidden = !open;
+    addItemToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    addItemToggle.textContent = open ? "إغلاق إضافة صنف" : "إضافة صنف +";
+    if (open) {
+      syncAddItemSections();
+      document.getElementById("newItemNameAr").focus();
+    }
   }
 
   /* ========================================================
@@ -243,6 +303,7 @@
       });
       brandTabs.appendChild(btn);
     });
+    syncAddItemSections();
   }
 
   function renderEditor() {
@@ -252,6 +313,7 @@
     editorRoot.innerHTML = "";
 
     brand.sections.forEach(function (sec) {
+      sec.items = Array.isArray(sec.items) ? sec.items : [];
       const matched = sec.items.filter(function (it) {
         if (!q) return true;
         return (it.name.ar || "").toLowerCase().includes(q) ||
@@ -265,7 +327,13 @@
 
       const head = document.createElement("div");
       head.className = "sec-card__head";
-      head.innerHTML = "<h2>" + sec.title.ar + "</h2><span class='sec-card__count'>" + matched.length + " صنف</span>";
+      const sectionTitle = document.createElement("h2");
+      sectionTitle.textContent = sec.title.ar || sec.id;
+      const sectionCount = document.createElement("span");
+      sectionCount.className = "sec-card__count";
+      sectionCount.textContent = matched.length + " صنف";
+      head.appendChild(sectionTitle);
+      head.appendChild(sectionCount);
       card.appendChild(head);
 
       matched.forEach(function (item) {
@@ -364,7 +432,30 @@
         // Prices column
         const pricesDiv = document.createElement("div");
         pricesDiv.className = "edit-prices";
-        if (Array.isArray(item.prices)) {
+        if (Array.isArray(item.price_options)) {
+          item.price_options.forEach(function (option, pi) {
+            const pf = document.createElement("label");
+            pf.className = "price-field";
+            const lbl = document.createElement("small");
+            lbl.textContent = option.size || "سعر " + (pi + 1);
+            const inp = document.createElement("input");
+            inp.type = "number";
+            inp.min = "0";
+            inp.step = "1";
+            inp.className = "price-input";
+            inp.value = option.price;
+            inp.addEventListener("input", function () {
+              const num = Number(inp.value);
+              if (!isNaN(num)) {
+                option.price = num;
+                markDirty();
+              }
+            });
+            pf.appendChild(lbl);
+            pf.appendChild(inp);
+            pricesDiv.appendChild(pf);
+          });
+        } else if (Array.isArray(item.prices)) {
           item.prices.forEach(function (p, pi) {
             const pf = document.createElement("label");
             pf.className = "price-field";
@@ -621,12 +712,17 @@
             id: it.id,
             brand_id: bid,
             section_id: sec.id,
+            section_title_ar: (sec.title && sec.title.ar) || sec.id,
+            section_title_en: (sec.title && sec.title.en) || (sec.title && sec.title.ar) || sec.id,
             name_ar: (it.name && it.name.ar) || "",
             name_en: (it.name && it.name.en) || "",
             desc_ar: (it.desc && it.desc.ar) || "",
             desc_en: (it.desc && it.desc.en) || "",
-            price: Array.isArray(it.prices) ? null : Number(it.price || 0),
-            prices: Array.isArray(it.prices) ? it.prices.map(Number) : null,
+            price: Array.isArray(it.price_options) || Array.isArray(it.prices) ? null : Number(it.price || 0),
+            prices: Array.isArray(it.prices) && !Array.isArray(it.price_options) ? it.prices.map(Number) : null,
+            price_options: Array.isArray(it.price_options) ? it.price_options.map(function (option) {
+              return { size: option.size, price: Number(option.price) };
+            }) : null,
             badge: it.badge || null,
             image_url: it.image || null,
             available: it.available !== false,
@@ -709,6 +805,128 @@
     renderEditor();
   });
 
+  addItemToggle.addEventListener("click", function () {
+    setAddItemPanelOpen(addItemForm.hidden);
+  });
+
+  newItemSection.addEventListener("change", syncNewSectionFields);
+  newItemSizeM.addEventListener("change", function () {
+    syncSizePriceInput(newItemSizeM, newItemPriceM);
+  });
+  newItemSizeL.addEventListener("change", function () {
+    syncSizePriceInput(newItemSizeL, newItemPriceL);
+  });
+
+  document.getElementById("cancelAddItemBtn").addEventListener("click", function () {
+    addItemForm.reset();
+    syncSizePriceInput(newItemSizeM, newItemPriceM);
+    syncSizePriceInput(newItemSizeL, newItemPriceL);
+    syncNewSectionFields();
+    setAddItemPanelOpen(false);
+  });
+
+  addItemForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const brand = state && state.brands[activeBrand];
+    if (!brand) return;
+
+    const nameAr = document.getElementById("newItemNameAr").value.trim();
+    const nameEn = document.getElementById("newItemNameEn").value.trim() || nameAr;
+    if (!nameAr) {
+      toast("اكتب اسم الصنف بالعربي");
+      return;
+    }
+
+    let section;
+    let newSectionTitle = null;
+    if (newItemSection.value === "__new__") {
+      const titleAr = newSectionNameAr.value.trim();
+      const titleEn = newSectionNameEn.value.trim() || titleAr;
+      if (!titleAr) {
+        toast("اكتب اسم القسم الجديد");
+        newSectionNameAr.focus();
+        return;
+      }
+      if (brand.sections.some(function (item) { return item.title.ar.trim() === titleAr; })) {
+        toast("هذا القسم موجود بالفعل — اختره من القائمة");
+        return;
+      }
+      newSectionTitle = { ar: titleAr, en: titleEn };
+    } else {
+      section = brand.sections.find(function (item) { return item.id === newItemSection.value; });
+      if (!section) {
+        toast("اختر قسماً صالحاً");
+        return;
+      }
+    }
+
+    const priceOptions = [];
+    if (newItemSizeM.checked) {
+      const price = Number(newItemPriceM.value);
+      if (!Number.isFinite(price) || price < 0) {
+        toast("اكتب سعراً صالحاً لمقاس M");
+        newItemPriceM.focus();
+        return;
+      }
+      priceOptions.push({ size: "M", price: price });
+    }
+    if (newItemSizeL.checked) {
+      const price = Number(newItemPriceL.value);
+      if (!Number.isFinite(price) || price < 0) {
+        toast("اكتب سعراً صالحاً لمقاس L");
+        newItemPriceL.focus();
+        return;
+      }
+      priceOptions.push({ size: "L", price: price });
+    }
+    if (priceOptions.length === 0) {
+      toast("اختر مقاساً واحداً على الأقل");
+      return;
+    }
+
+    if (newSectionTitle) {
+      let sectionId = "custom-" + Date.now().toString(36);
+      while (brand.sections.some(function (item) { return item.id === sectionId; })) {
+        sectionId += "-1";
+      }
+      section = { id: sectionId, title: newSectionTitle, items: [] };
+      brand.sections.push(section);
+    }
+
+    let itemId = activeBrand + "_" + section.id + "_" + Date.now().toString(36);
+    let suffix = 1;
+    while (brand.sections.some(function (itemSection) {
+      return itemSection.items.some(function (item) { return item.id === itemId; });
+    })) {
+      itemId = activeBrand + "_" + section.id + "_" + Date.now().toString(36) + "_" + suffix++;
+    }
+
+    section.items.push({
+      id: itemId,
+      name: { ar: nameAr, en: nameEn },
+      desc: {
+        ar: document.getElementById("newItemDescAr").value.trim(),
+        en: document.getElementById("newItemDescEn").value.trim()
+      },
+      price_options: priceOptions,
+      available: true,
+      image: null,
+      odoo_id: null
+    });
+
+    searchTerm = "";
+    searchInput.value = "";
+    addItemForm.reset();
+    syncSizePriceInput(newItemSizeM, newItemPriceM);
+    syncSizePriceInput(newItemSizeL, newItemPriceL);
+    syncNewSectionFields();
+    markDirty();
+    renderTabs();
+    renderEditor();
+    setAddItemPanelOpen(false);
+    toast("تمت إضافة الصنف — اضغط «حفظ التعديلات» لنشره");
+  });
+
   document.getElementById("showOdooIds").addEventListener("change", function (ev) {
     document.body.classList.toggle("show-odoo", ev.target.checked);
   });
@@ -732,11 +950,8 @@
 
 
   /* ========================================================
-     Send Offer Notification to Customers (Demo + DB-Ready Hook)
-     Saves into localStorage["foodcourt-offers"] so hub receives
-     it live and fires native Notification if permitted.
+     Send Offer Notifications to Customers (Supabase)
      ======================================================== */
-  const OFFERS_KEY = "foodcourt-offers";
   const BRAND_NAMES = {
     "go-crispy": { ar: "GO CRISPY", en: "GO CRISPY" },
     "e3genha": { ar: "أعجنها", en: "E3GENHA" },
@@ -745,26 +960,6 @@
     "mabhara": { ar: "مبهرة", en: "MABHARA" }
   };
   let pendingOfferImage = null;
-
-  function readAdminOffers() {
-    try {
-      const raw = localStorage.getItem(OFFERS_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function writeAdminOffers(arr) {
-    try {
-      localStorage.setItem(OFFERS_KEY, JSON.stringify(arr));
-    } catch (e) {
-      toast("حجم صورة العرض كبير — جرّب صورة أصغر");
-      return false;
-    }
-    return true;
-  }
 
   function renderSentOffers() {
     const wrap = document.getElementById("sentOffersWrap");
@@ -806,12 +1001,38 @@
           sb.deleteOffer(o.id).then(function () {
             renderSentOffers();
             toast("تم حذف الإشعار من قاعدة البيانات");
-          }).catch(function () {
-            toast("تعذر حذف الإشعار");
+          }).catch(function (err) {
+            console.error(err);
+            toast("تعذر حذف الإشعار: " + (err.message || ""));
           });
         });
         row.appendChild(delBtn);
         list.appendChild(row);
+      });
+    });
+  }
+
+  const deleteAllOffersBtn = document.getElementById("deleteAllOffersBtn");
+  if (deleteAllOffersBtn) {
+    deleteAllOffersBtn.addEventListener("click", function () {
+      const sb = window.FC_SUPABASE;
+      if (!sb || !sb.deleteAllOffers) {
+        toast("تعذر الاتصال بخدمة قاعدة البيانات");
+        return;
+      }
+      if (!window.confirm("سيتم حذف جميع العروض المحفوظة من قاعدة البيانات، وستختفي من قائمة العروض داخل الموقع لدى العملاء بعد المزامنة. لا يمكن التراجع. هل تريد المتابعة؟")) return;
+
+      deleteAllOffersBtn.disabled = true;
+      deleteAllOffersBtn.textContent = "جاري المسح...";
+      sb.deleteAllOffers().then(function () {
+        renderSentOffers();
+        toast("تم مسح جميع العروض من قاعدة البيانات");
+      }).catch(function (err) {
+        console.error(err);
+        toast("تعذر مسح العروض: " + (err.message || ""));
+      }).finally(function () {
+        deleteAllOffersBtn.disabled = false;
+        deleteAllOffersBtn.textContent = "مسح كل العروض والإشعارات";
       });
     });
   }
@@ -896,7 +1117,7 @@
         offerImgPreview.removeAttribute("src");
         offerImgClearBtn.hidden = true;
         renderSentOffers();
-        toast("تم إرسال العرض لقاعدة البيانات ✓ — ظاهر الآن عند كل العملاء 🔔");
+        toast("تم حفظ العرض في قاعدة البيانات — سيظهر للعملاء بعد المزامنة");
       }).catch(function (err) {
         console.error(err);
         toast("تعذر إرسال العرض — تأكد من الإنترنت وكود SQL");

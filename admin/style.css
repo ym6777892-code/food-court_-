@@ -120,6 +120,60 @@ body.crop-open { overflow: hidden; }
 }
 .toggle-chip input { accent-color: var(--red); width: 16px; height: 16px; }
 
+/* Add Menu Item */
+.new-item-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 0 0 16px;
+  background: var(--surface);
+  border: 1.5px solid rgba(217, 11, 11, .22);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(217, 11, 11, .05);
+}
+.new-item-panel[hidden] { display: none; }
+.new-item-panel h2 { margin: 0; font-size: 1rem; font-weight: 900; }
+.new-item-panel__note { margin: -8px 0 0; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.new-item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.new-item-panel .field input, .new-item-panel .field textarea, .new-item-panel .field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #faf8f5;
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+}
+.new-item-panel .field input:focus, .new-item-panel .field textarea:focus, .new-item-panel .field select:focus {
+  outline: none;
+  border-color: var(--red);
+  background: #fff;
+}
+.new-item-sizes {
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.new-item-sizes legend { padding: 0 6px; font-size: .82rem; font-weight: 900; }
+.new-item-sizes__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.new-item-sizes__row label { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; }
+.new-item-sizes__row input[type="checkbox"] { accent-color: var(--red); }
+.new-item-sizes__row input[type="number"] {
+  width: 104px;
+  padding: 7px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+}
+.new-item-sizes__row input[type="number"]:disabled { opacity: .48; }
+.new-item-form__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .new-item-grid { grid-template-columns: 1fr; }
+}
+
 /* Section Card */
 .sec-card {
   background: var(--surface); border: 1px solid var(--line);
@@ -481,7 +535,7 @@ body.show-odoo .odoo-input { display: inline-block; }
   margin-top: 4px;
 }
 .sent-offers h4 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: .84rem;
   font-weight: 900;
   color: var(--muted);
