@@ -60,6 +60,15 @@ body.crop-open { overflow: hidden; }
 }
 .btn--tool:hover { background: #1b1917; color: #fff; border-color: #1b1917; }
 
+.admin-password-field { display: flex; gap: 8px; }
+.admin-password-field input { flex: 1; min-width: 0; }
+.admin-password-toggle {
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: .82rem;
+  font-weight: 700; cursor: pointer;
+}
+.admin-password-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
 /* Status Bar */
 .status-bar {
   display: flex; align-items: center; justify-content: space-between;

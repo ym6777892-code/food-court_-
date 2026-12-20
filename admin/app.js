@@ -913,11 +913,22 @@
   var loginForm = document.getElementById("adminLoginForm");
   var emailInput = document.getElementById("adminEmailInput");
   var passInput = document.getElementById("adminPasswordInput");
+  var passToggleBtn = document.getElementById("adminPasswordToggle");
   var loginBtn = document.getElementById("adminLoginBtn");
   var loginError = document.getElementById("adminLoginError");
   var logoutBtn = document.getElementById("adminLogoutBtn");
   var saveBtnEl = document.getElementById("saveBtn");
   var panelBooted = false;
+
+  if (passToggleBtn && passInput) {
+    passToggleBtn.addEventListener("click", function () {
+      var isShowing = passInput.type === "text";
+      passInput.type = isShowing ? "password" : "text";
+      passToggleBtn.textContent = isShowing ? "إظهار" : "إخفاء";
+      passToggleBtn.setAttribute("aria-label", isShowing ? "إظهار كلمة المرور" : "إخفاء كلمة المرور");
+      passToggleBtn.setAttribute("aria-pressed", isShowing ? "false" : "true");
+    });
+  }
 
   function applyAuthState(authState) {
     var allowed = Boolean(authState && authState.isAdmin);
