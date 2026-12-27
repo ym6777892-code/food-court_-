@@ -1,4 +1,4 @@
-const CACHE_NAME = 'food-court-admin-menu-v2';
+const CACHE_NAME = 'food-court-viewer-dock-v3';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME));

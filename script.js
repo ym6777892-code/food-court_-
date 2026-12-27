@@ -1271,13 +1271,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function syncDockLogos() {
+      const list = (typeof CONFIG !== "undefined" && Array.isArray(CONFIG.restaurants)) ? CONFIG.restaurants : [];
       const cur = findRestaurant(activeRestaurantId);
       if (cur && dockLogo) {
         dockLogo.src = cur.image;
         dockLogo.alt = (cur.name && cur.name[lang]) || "";
       }
       dockMenu.innerHTML = "";
-      RESTAURANTS.forEach(function (r) {
+      list.forEach(function (r) {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "viewer-dock__item" + (r.id === activeRestaurantId ? " is-active" : "");
@@ -1332,7 +1333,7 @@ document.addEventListener("DOMContentLoaded", function () {
     vFrame.addEventListener("load", function () {
       viewerEl.classList.remove("is-scrolled");
       setDockOpen(false);
-      syncDockLogos();
+      try { syncDockLogos(); } catch (_e) {}
       try {
         const win = vFrame.contentWindow;
         const doc = vFrame.contentDocument;
@@ -1347,7 +1348,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (ticking) return;
           ticking = true;
           win.requestAnimationFrame(function () {
-            const y = win.scrollY || doc.documentElement.scrollTop || 0;
+            const y = win.scrollY || win.pageYOffset || (doc.documentElement && doc.documentElement.scrollTop) || (doc.body && doc.body.scrollTop) || 0;
             if (y > 90) {
               viewerEl.classList.add("is-scrolled");
             } else if (y < 45) {
