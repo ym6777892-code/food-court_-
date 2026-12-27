@@ -25,15 +25,26 @@
     } catch (_e) {}
     return SUPABASE_KEY;
   }
-  function headers(extra) {
+  function publicHeaders(extra) {
     return Object.assign(
       {
         apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + getAdminBearerToken(),
         "Content-Type": "application/json"
       },
       extra || {}
     );
+  }
+  function headers(extra) {
+    const token = getAdminBearerToken();
+    const base = {
+      apikey: SUPABASE_KEY,
+      "Content-Type": "application/json"
+    };
+    // Only send Authorization when we have a real JWT (never send sb_publishable_* as Bearer!)
+    if (token && token !== SUPABASE_KEY && token.indexOf(".") > -1) {
+      base.Authorization = "Bearer " + token;
+    }
+    return Object.assign(base, extra || {});
   }
 
   function dataUrlToBlob(dataUrl) {
@@ -74,7 +85,7 @@
   function fetchMenuItems(brandId) {
     const filter = brandId ? "&brand_id=eq." + encodeURIComponent(brandId) : "";
     return fetch(SUPABASE_URL + "/rest/v1/menu_items?select=*&order=sort_order.asc.nullslast" + filter, {
-      headers: headers(),
+      headers: publicHeaders(),
       cache: "no-store"
     }).then(function (res) {
       if (!res.ok) return [];
@@ -195,7 +206,7 @@
   // Offers CRUD
   function fetchOffers() {
     return fetch(SUPABASE_URL + "/rest/v1/offers?select=*&order=created_at.desc&limit=30", {
-      headers: headers(),
+      headers: publicHeaders(),
       cache: "no-store"
     }).then(function (res) {
       if (!res.ok) return [];
@@ -247,7 +258,7 @@
   // Site-wide Tax/VAT settings (synced to all customer devices)
   function fetchTaxSettings() {
     return fetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.default&select=vat_rate,vat_included", {
-      headers: headers(),
+      headers: publicHeaders(),
       cache: "no-store"
     }).then(function (res) {
       if (!res.ok) return null;
