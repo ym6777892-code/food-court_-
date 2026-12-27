@@ -544,7 +544,7 @@ function renderOffersList() {
 
     if (offer.image) {
       const img = document.createElement("img");
-      img.className = "offer-card__img";
+      img.className = "offer-card__img"; img.loading = "lazy"; img.decoding = "async";
       img.src = offer.image;
       img.alt = "";
       btn.appendChild(img);

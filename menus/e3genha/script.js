@@ -238,7 +238,7 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
   }
 
   // Style #3: Photo-Top Card (ONLY used when item actually has an image!)
-  function renderPhotoCard(item, cols) {
+  function renderPhotoCard(item, cols, cardIndex) {
     const soldOut = item.available === false;
     const card = el("article", "pcard" + (soldOut ? " is-soldout" : ""));
 
@@ -246,7 +246,13 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     const img = el("img", "pcard__img");
     img.src = item.image;
     img.alt = item.name[lang] || "";
-    img.loading = "eager";
+    img.decoding = "async";
+    if (cardIndex < 4) {
+      img.loading = "eager";
+      try { img.fetchPriority = "high"; } catch (_e) {}
+    } else {
+      img.loading = "lazy";
+    }
     media.appendChild(img);
 
     if (soldOut) {
@@ -356,8 +362,8 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     // 1. Style #3 Photo-Top Card Grid for items WITH images
     if (picturedItems.length > 0) {
       const pgrid = el("div", "pcard-grid");
-      picturedItems.forEach(function (item) {
-        pgrid.appendChild(renderPhotoCard(item, sec.cols));
+      picturedItems.forEach(function (item, idx) {
+        pgrid.appendChild(renderPhotoCard(item, sec.cols, idx));
       });
       card.appendChild(pgrid);
     }

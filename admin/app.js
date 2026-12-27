@@ -222,7 +222,7 @@
 
     let dataUrl;
     try {
-      dataUrl = out.toDataURL("image/jpeg", 0.82);
+      dataUrl = out.toDataURL("image/webp", 0.78); if (!dataUrl || dataUrl.indexOf("data:image/webp") !== 0) dataUrl = out.toDataURL("image/jpeg", 0.75);
     } catch (e) {
       toast("تعذر تصدير هذه الصورة بسبب حماية الرابط — ارفعها من الجهاز");
       return;

@@ -90,7 +90,8 @@
       method: "POST",
       headers: {
         "Content-Type": contentType,
-        "x-upsert": "true"
+        "x-upsert": "true",
+        "cache-control": "public, max-age=31536000"
       },
       body: blob
     }).then(function (res) {
