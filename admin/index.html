@@ -49,6 +49,7 @@
       <button type="button" class="admin-nav__btn is-active" data-tab="menu">🍔 المنيو</button>
       <button type="button" class="admin-nav__btn" data-tab="excel">📊 استيراد Excel</button>
       <button type="button" class="admin-nav__btn" data-tab="offers">🔔 العروض والإشعارات</button>
+      <button type="button" class="admin-nav__btn" data-tab="tax">🧾 الضريبة</button>
       <button type="button" class="admin-nav__btn" data-tab="settings">⚙️ الإعدادات</button>
     </nav>
 
@@ -290,7 +291,75 @@
       </div>
     </section>
 
-    <!-- TAB 4: SETTINGS -->
+    <!-- TAB 4: TAX -->
+    <section class="admin-panel" data-panel="tax" hidden>
+      <div class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>🧾 إعدادات الضريبة (VAT)</h2>
+            <p>عدّل نسبة الضريبة ورسالة المنيو، أو فعّل حساب الضريبة عند الحاجة. لن يتغيّر أي سعر حالي تلقائياً.</p>
+          </div>
+        </div>
+
+        <div class="xl-map-grid">
+          <label class="field">
+            <span>نسبة الضريبة (%)</span>
+            <input id="taxRateInput" type="number" min="0" max="100" step="0.5" value="14">
+          </label>
+          <div class="field" style="justify-content:end;">
+            <span>حالة رسالة الضريبة في المنيو</span>
+            <label class="toggle-chip">
+              <input id="taxIncludedToggle" type="checkbox" checked>
+              <span>الأسعار شاملة الضريبة</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="xl-meta" id="taxPreviewBox" style="background:#faf8f5;color:#1b1917;border:1px solid rgba(27,25,23,.12);">
+          <div id="taxPreviewAr">الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%</div>
+          <div id="taxPreviewEn" dir="ltr" style="font-size:.75rem;color:#6b6359;margin-top:2px;">Prices in EGP, 14% VAT included</div>
+        </div>
+
+        <div class="xl-actions">
+          <button id="taxSaveBtn" type="button" class="btn btn--primary">حفظ إعدادات الضريبة ✓</button>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="settings-list">
+          <label class="toggle-chip">
+            <input id="taxCalcToggle" type="checkbox">
+            <span>تفعيل حساب وإضافة الضريبة تلقائياً على الأسعار</span>
+          </label>
+
+          <div id="taxCalcBox" class="xl-mapping-box" hidden>
+            <div class="xl-map-grid">
+              <label class="field">
+                <span>تطبيق على</span>
+                <select id="taxTargetBrand" class="offer-select">
+                  <option value="all">كل المطاعم (5 مطاعم)</option>
+                  <option value="go-crispy">GO CRISPY</option>
+                  <option value="e3genha">أعجنها</option>
+                  <option value="5-burger">5 BURGER</option>
+                  <option value="batatsaya">بطاطساية</option>
+                  <option value="mabhara">مبهرة</option>
+                </select>
+              </label>
+              <div class="field">
+                <span>مثال للحساب الحالي</span>
+                <div id="taxExampleText" class="xl-meta" style="margin:0;">100 ج ← 114 ج (+14%)</div>
+              </div>
+            </div>
+            <div class="xl-actions">
+              <button id="taxApplyCalcBtn" type="button" class="btn btn--accent">حساب وإضافة الضريبة للأسعار الآن</button>
+              <span class="settings-note">سيتم تقريب الأسعار لأقرب جنيه، ولن تُنشر للعملاء إلا بعد الضغط على «حفظ التعديلات».</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
     <section class="admin-panel" data-panel="settings" hidden>
       <div class="panel-card">
         <h2>⚙️ إعدادات متقدمة</h2>
@@ -379,5 +448,6 @@
   <script src="app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="excel-import.js"></script>
+  <script src="tax.js"></script>
 </body>
 </html>

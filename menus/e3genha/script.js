@@ -412,9 +412,18 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     const tagSub = document.getElementById("heroTagSub");
     if (tagSub && DATA.tagline) tagSub.textContent = DATA.tagline[lang === "ar" ? "en" : "ar"];
 
+    let __fcVat = { rate: 14, included: true };
+    try {
+      const __raw = localStorage.getItem("fc_tax_settings_v1");
+      if (__raw) {
+        const __p = JSON.parse(__raw);
+        if (__p && Number.isFinite(Number(__p.rate))) __fcVat.rate = Number(__p.rate);
+        if (__p && typeof __p.included === "boolean") __fcVat.included = __p.included;
+      }
+    } catch (_e) {}
     const vatText = lang === "ar"
-      ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
-      : "Prices in EGP, 14% VAT included";
+      ? `الأسعار بالجنيه المصري ${__fcVat.included ? "وشاملة" : "وغير شاملة"} ضريبة القيمة المضافة ${__fcVat.rate}%`
+      : `Prices in EGP, ${__fcVat.rate}% VAT ${__fcVat.included ? "included" : "not included"}`;
     const vat = document.getElementById("vatNote");
     if (vat) vat.textContent = vatText;
     const footVat = document.getElementById("footVat");
