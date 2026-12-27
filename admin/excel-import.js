@@ -30,6 +30,15 @@
   const avail = v => !/^(0|false|no|لا|غير\s*متاح|موقوف|لاغي)$/i.test(norm(v));
   const fmtPrice = it => Array.isArray(it.price_options) && it.price_options.length ? it.price_options.map(o => o.size + ": " + o.price).join(" | ") : (Array.isArray(it.prices) ? it.prices.join(" / ") : String(it.price ?? "—"));
 
+  function switchTab(name) {
+    document.querySelectorAll(".admin-nav__btn").forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.tab === name);
+    });
+    document.querySelectorAll(".admin-panel").forEach(panel => {
+      panel.hidden = panel.dataset.panel !== name;
+    });
+  }
+
   function detect(pats, used) {
     for (const p of pats) for (let i = 0; i < headers.length; i++) {
       if (!used.has(i) && headers[i] && !isCost(headers[i]) && p.test(headers[i])) return i;
@@ -45,6 +54,14 @@
     const g = id => Number($(id) ? $(id).value : -1);
     return { category: g("xlMapCategory"), nameAr: g("xlMapNameAr"), nameEn: g("xlMapNameEn"), price: g("xlMapPrice"), priceM: g("xlMapPriceM"), priceL: g("xlMapPriceL"), descAr: g("xlMapDescAr"), descEn: g("xlMapDescEn"), available: g("xlMapAvailable"), odooId: g("xlMapOdooId") };
   }
+  function getActions() {
+    return {
+      onNew: $("xlActNew") ? $("xlActNew").value : "apply",
+      onUpdate: $("xlActUpdate") ? $("xlActUpdate").value : "apply",
+      onSame: $("xlActSame") ? $("xlActSame").value : "keep",
+      onMissing: $("xlActMissing") ? $("xlActMissing").value : "keep"
+    };
+  }
   function syncBrandChips() {
     document.querySelectorAll(".xl-brand-chip").forEach(btn => {
       btn.classList.toggle("is-active", btn.dataset.brand === selectedBrand);
@@ -59,12 +76,16 @@
     if ($("xlFileInput")) $("xlFileInput").value = "";
     if ($("xlFileMeta")) { $("xlFileMeta").hidden = true; $("xlFileMeta").textContent = ""; }
     if ($("xlBrandPrompt")) $("xlBrandPrompt").hidden = true;
-    if ($("xlMappingBox")) $("xlMappingBox").hidden = true;
+    if ($("xlActionsBox")) $("xlActionsBox").hidden = true;
+    if ($("xlMappingDetails")) { $("xlMappingDetails").hidden = true; $("xlMappingDetails").open = false; }
     if ($("xlPreviewWrap")) $("xlPreviewWrap").hidden = true;
     if ($("xlPreviewBody")) $("xlPreviewBody").innerHTML = "";
     if ($("xlSummary")) $("xlSummary").innerHTML = "";
     if ($("xlWarnings")) { $("xlWarnings").hidden = true; $("xlWarnings").innerHTML = ""; }
-    if ($("xlHideMissing")) $("xlHideMissing").checked = false;
+    if ($("xlActNew")) $("xlActNew").value = "apply";
+    if ($("xlActUpdate")) $("xlActUpdate").value = "apply";
+    if ($("xlActSame")) $("xlActSame").value = "keep";
+    if ($("xlActMissing")) $("xlActMissing").value = "keep";
     if ($("xlApplyBtn")) $("xlApplyBtn").disabled = true;
     if ($("xlApplySaveBtn")) $("xlApplySaveBtn").disabled = true;
     syncBrandChips();
@@ -74,13 +95,15 @@
     selectedBrand = bid || "";
     syncBrandChips();
     if (!selectedBrand) {
-      if ($("xlMappingBox")) $("xlMappingBox").hidden = true;
+      if ($("xlActionsBox")) $("xlActionsBox").hidden = true;
+      if ($("xlMappingDetails")) $("xlMappingDetails").hidden = true;
       if ($("xlPreviewWrap")) $("xlPreviewWrap").hidden = true;
       preview = null;
       return;
     }
     if (rows.length) {
-      if ($("xlMappingBox")) $("xlMappingBox").hidden = false;
+      if ($("xlActionsBox")) $("xlActionsBox").hidden = false;
+      if ($("xlMappingDetails")) $("xlMappingDetails").hidden = false;
       buildPreview();
     }
   }
@@ -91,10 +114,11 @@
       preview = null;
       return;
     }
-    const m = getMap(), wrap = $("xlPreviewWrap"), tbody = $("xlPreviewBody"), sum = $("xlSummary"), warn = $("xlWarnings");
+    const m = getMap(), acts = getActions();
+    const wrap = $("xlPreviewWrap"), tbody = $("xlPreviewBody"), sum = $("xlSummary"), warn = $("xlWarnings");
     wrap.hidden = false;
     if (m.nameAr < 0 || (m.price < 0 && m.priceM < 0 && m.priceL < 0)) {
-      sum.innerHTML = `<span class="xl-badge xl-badge--warn">اختر عمود الاسم وعمود سعر البيع للمتابعة</span>`;
+      sum.innerHTML = `<span class="xl-badge xl-badge--warn">افتح «تعديل مطابقة الأعمدة يدوياً» واختر عمود الاسم وسعر البيع</span>`;
       tbody.innerHTML = ""; $("xlApplyBtn").disabled = $("xlApplySaveBtn").disabled = true; return;
     }
     const costWarn = [m.price, m.priceM, m.priceL].filter(i => i >= 0 && isCost(headers[i])).map(i => headers[i]);
@@ -105,7 +129,7 @@
       if (it.name && it.name.en && !byName[key(it.name.en)]) byName[key(it.name.en)] = it;
       if (it.odoo_id) byOdoo[key(it.odoo_id)] = it;
     }));
-    const parsed = [], warns = []; let lastCat = "عام", cNew = 0, cUpd = 0, cSame = 0, cSkip = 0;
+    const parsed = [], warns = []; let lastCat = "عام", cNew = 0, cUpd = 0, cSame = 0, cSkip = 0, cIgnored = 0;
     rows.forEach((r, idx) => {
       const cat = m.category >= 0 ? norm(r[m.category]) : ""; if (cat) lastCat = cat;
       const nAr = norm(r[m.nameAr]), nEn = m.nameEn >= 0 ? norm(r[m.nameEn]) : "";
@@ -116,28 +140,55 @@
       let po = null, pv = null;
       if (pM !== null || pL !== null) { po = []; if (pM >= 0) po.push({ size: "M", price: pM }); if (pL >= 0) po.push({ size: "L", price: pL }); }
       else if (p1 !== null && p1 >= 0) pv = p1;
-      if (!po && pv === null) { cSkip++; warns.push(`صف ${idx + 2}: «${nAr || nEn}» بدون سعر صالح`); parsed.push({ status: "skip", cat: lastCat, nAr: nAr || nEn, oldP: "—", newP: "غير صالح" }); return; }
+      if (!po && pv === null) {
+        cSkip++; warns.push(`صف ${idx + 2}: «${nAr || nEn}» بدون سعر صالح`);
+        parsed.push({ status: "skip", actionText: "تجاهل", ignored: true, cat: lastCat, nAr: nAr || nEn, oldP: "—", newP: "غير صالح" });
+        return;
+      }
       const newP = po ? po.map(o => o.size + ": " + o.price).join(" | ") : String(pv);
       const hit = (oid && byOdoo[key(oid)]) || byName[key(nAr || nEn)] || (nEn && byName[key(nEn)]);
       if (hit) {
         matched.add(hit.id);
         const oldP = fmtPrice(hit);
         const changed = oldP !== newP || (hit.available !== false) !== av || (dAr && dAr !== (hit.desc && hit.desc.ar || "")) || (dEn && dEn !== (hit.desc && hit.desc.en || ""));
-        if (changed) { cUpd++; parsed.push({ status: "update", cat: lastCat, nAr: nAr || nEn, nEn: nEn || nAr, dAr, dEn, pv, po, av, oid, oldP, newP, hit }); }
-        else { cSame++; parsed.push({ status: "same", cat: lastCat, nAr: nAr || nEn, oldP, newP }); }
+        if (changed) {
+          const ign = acts.onUpdate === "ignore";
+          if (ign) cIgnored++; else cUpd++;
+          parsed.push({ status: "update", ignored: ign, actionText: ign ? "تجاهل" : "سيُحدَّث", cat: lastCat, nAr: nAr || nEn, nEn: nEn || nAr, dAr, dEn, pv, po, av, oid, oldP, newP, hit });
+        } else {
+          const ign = acts.onSame === "ignore";
+          if (ign) cIgnored++; else cSame++;
+          parsed.push({ status: "same", ignored: ign, actionText: ign ? "تجاهل" : "إبقاء", cat: lastCat, nAr: nAr || nEn, oldP, newP });
+        }
       } else {
-        cNew++; parsed.push({ status: "new", cat: lastCat, nAr: nAr || nEn, nEn: nEn || nAr, dAr, dEn, pv, po, av, oid, oldP: "—", newP });
+        const ign = acts.onNew === "ignore";
+        if (ign) cIgnored++; else cNew++;
+        parsed.push({ status: "new", ignored: ign, actionText: ign ? "تجاهل" : "سيُضاف", cat: lastCat, nAr: nAr || nEn, nEn: nEn || nAr, dAr, dEn, pv, po, av, oid, oldP: "—", newP });
       }
     });
-    const toHide = $("xlHideMissing").checked ? all.filter(it => !matched.has(it.id) && it.available !== false) : [];
+    const toHide = acts.onMissing === "hide" ? all.filter(it => !matched.has(it.id) && it.available !== false) : [];
     const targetName = (brand.brand && brand.brand.ar) || bid;
-    preview = { brandId: bid, targetName, parsed, toHide, cNew, cUpd, cSame, cSkip, costWarn };
-    sum.innerHTML = `<span class="xl-badge xl-badge--target">المطعم: ${esc(targetName)}</span><span class="xl-badge xl-badge--new">جديد: ${cNew}</span><span class="xl-badge xl-badge--update">تحديث: ${cUpd}</span><span class="xl-badge xl-badge--same">مطابق: ${cSame}</span>` + (toHide.length ? `<span class="xl-badge xl-badge--hide">سيُخفى: ${toHide.length}</span>` : "") + (cSkip ? `<span class="xl-badge xl-badge--warn">تجاهل: ${cSkip}</span>` : "");
+    preview = { brandId: bid, targetName, parsed, toHide, cNew, cUpd, cSame, cSkip, cIgnored, costWarn };
+    sum.innerHTML =
+      `<span class="xl-badge xl-badge--target">المطعم: ${esc(targetName)}</span>` +
+      `<span class="xl-badge xl-badge--new">جديد: ${cNew}</span>` +
+      `<span class="xl-badge xl-badge--update">تحديث: ${cUpd}</span>` +
+      `<span class="xl-badge xl-badge--same">مطابق: ${cSame}</span>` +
+      (cIgnored ? `<span class="xl-badge xl-badge--warn">تجاهل: ${cIgnored}</span>` : "") +
+      (toHide.length ? `<span class="xl-badge xl-badge--hide">سيُخفى: ${toHide.length}</span>` : "") +
+      (cSkip ? `<span class="xl-badge xl-badge--warn">بدون سعر: ${cSkip}</span>` : "");
+
     const wl = costWarn.length ? [`تحذير: عمود السعر المختار عمود تكلفة (${costWarn.join("، ")})!`].concat(warns) : warns;
     warn.hidden = !wl.length; warn.innerHTML = wl.slice(0, 6).map(x => `<div>• ${esc(x)}</div>`).join("");
-    const lbl = { new: ["جديد", "new"], update: ["تحديث", "update"], same: ["مطابق", "same"], skip: ["تجاهل", "warn"] };
-    tbody.innerHTML = parsed.slice(0, 120).map(r => `<tr><td><span class="xl-badge xl-badge--${lbl[r.status][1]}">${lbl[r.status][0]}</span></td><td>${esc(r.cat)}</td><td><strong>${esc(r.nAr)}</strong></td><td>${r.status === "update" && r.oldP !== r.newP ? `<span class="xl-old-price">${esc(r.oldP)}</span> ← <strong>${esc(r.newP)}</strong>` : esc(r.newP)}</td></tr>`).join("");
-    $("xlApplyBtn").disabled = $("xlApplySaveBtn").disabled = (cNew + cUpd + toHide.length) === 0;
+    const lbl = { new: ["جديد", "new"], update: ["تحديث", "update"], same: ["مطابق", "same"], skip: ["بدون سعر", "warn"] };
+    tbody.innerHTML = parsed.slice(0, 120).map(r => {
+      const cls = r.ignored ? " class='xl-row-ignored'" : "";
+      const priceHtml = r.status === "update" && r.oldP !== r.newP ? `<span class="xl-old-price">${esc(r.oldP)}</span> ← <strong>${esc(r.newP)}</strong>` : esc(r.newP);
+      const actBadge = r.ignored ? "warn" : lbl[r.status][1];
+      return `<tr${cls}><td><span class="xl-badge xl-badge--${lbl[r.status][1]}">${lbl[r.status][0]}</span></td><td>${esc(r.cat)}</td><td><strong>${esc(r.nAr)}</strong></td><td>${priceHtml}</td><td><span class="xl-badge xl-badge--${actBadge}">${esc(r.actionText)}</span></td></tr>`;
+    }).join("");
+    const hasWork = (cNew + cUpd + toHide.length) > 0;
+    $("xlApplyBtn").disabled = $("xlApplySaveBtn").disabled = !hasWork;
   }
   function apply(saveNow) {
     const b = bridge(); if (!b || !preview) return;
@@ -151,6 +202,7 @@
       const s = { id, title: { ar: t, en: t }, items: [] }; brand.sections.push(s); secMap[k] = secMap[key(id)] = s; return s;
     };
     preview.parsed.forEach(r => {
+      if (r.ignored) return;
       if (r.status === "update" && r.hit) {
         if (r.po) { r.hit.price_options = r.po; delete r.hit.price; delete r.hit.prices; } else { r.hit.price = r.pv; delete r.hit.price_options; delete r.hit.prices; }
         r.hit.available = r.av; if (r.dAr) { r.hit.desc = r.hit.desc || {}; r.hit.desc.ar = r.dAr; } if (r.dEn) { r.hit.desc = r.hit.desc || {}; r.hit.desc.en = r.dEn; } if (r.oid) r.hit.odoo_id = r.oid;
@@ -163,7 +215,11 @@
     preview.toHide.forEach(it => it.available = false);
     b.setActiveBrand(preview.brandId); b.markDirty(); b.renderTabs(); b.renderEditor();
     b.toast(`تم التطبيق على ${preview.targetName}: +${preview.cNew} جديد، ${preview.cUpd} محدّث`);
-    if (saveNow) b.save();
+    if (saveNow) {
+      b.save();
+    } else {
+      switchTab("menu");
+    }
     buildPreview();
   }
   function loadFile(f) {
@@ -184,7 +240,8 @@
         const used = new Set(), pick = k => { const i = detect(RULES[k], used); if (i >= 0) used.add(i); return i; };
         Object.keys(RULES).forEach(k => fillSel("xlMap" + k[0].toUpperCase() + k.slice(1), pick(k)));
         if ($("xlBrandPrompt")) $("xlBrandPrompt").hidden = false;
-        if ($("xlMappingBox")) $("xlMappingBox").hidden = true;
+        if ($("xlActionsBox")) $("xlActionsBox").hidden = true;
+        if ($("xlMappingDetails")) { $("xlMappingDetails").hidden = true; $("xlMappingDetails").open = false; }
         if ($("xlPreviewWrap")) $("xlPreviewWrap").hidden = true;
       } catch (_err) {
         bridge() && bridge().toast("تعذر قراءة الملف — تأكد إنه بصيغة .xlsx أو .csv سليمة");
@@ -198,13 +255,21 @@
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Menu"); XLSX.writeFile(wb, "food-court-menu-template.xlsx");
   }
   function init() {
+    document.querySelectorAll(".admin-nav__btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    if ($("gotoExcelBtn")) $("gotoExcelBtn").addEventListener("click", () => switchTab("excel"));
+
     if (!$("xlFileInput")) return;
     $("xlFileInput").addEventListener("change", e => { loadFile(e.target.files[0]); e.target.value = ""; });
     document.querySelectorAll(".xl-brand-chip").forEach(btn => {
       btn.addEventListener("click", () => selectBrand(btn.dataset.brand));
     });
     if ($("xlBrandSelect")) $("xlBrandSelect").addEventListener("change", e => selectBrand(e.target.value));
-    ["xlHideMissing", "xlMapCategory", "xlMapNameAr", "xlMapNameEn", "xlMapPrice", "xlMapPriceM", "xlMapPriceL", "xlMapDescAr", "xlMapDescEn", "xlMapAvailable", "xlMapOdooId"].forEach(id => $(id) && $(id).addEventListener("change", buildPreview));
+    [
+      "xlActNew", "xlActUpdate", "xlActSame", "xlActMissing",
+      "xlMapCategory", "xlMapNameAr", "xlMapNameEn", "xlMapPrice", "xlMapPriceM", "xlMapPriceL", "xlMapDescAr", "xlMapDescEn", "xlMapAvailable", "xlMapOdooId"
+    ].forEach(id => $(id) && $(id).addEventListener("change", buildPreview));
     $("xlApplyBtn").addEventListener("click", () => apply(false));
     $("xlApplySaveBtn").addEventListener("click", () => apply(true));
     $("xlDownloadTemplateBtn").addEventListener("click", downloadTpl);

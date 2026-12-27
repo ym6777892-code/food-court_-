@@ -591,3 +591,22 @@ body.show-odoo .odoo-input { display: inline-block; }
 .xl-brand-chip.is-active{background:#d90b0b;border-color:#d90b0b;color:#fff}
 .xl-brand-prompt__foot{display:flex;justify-content:flex-end}
 .xl-badge--target{background:#1b1917;color:#fff}
+/* Tabbed Admin Layout */
+.admin-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.admin-nav::-webkit-scrollbar{display:none}
+.admin-nav__btn{flex:none;padding:10px 18px;border-radius:12px;border:1.5px solid rgba(27,25,23,.12);background:#fff;color:#1b1917;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;transition:.16s}
+.admin-nav__btn:hover{border-color:#d90b0b;color:#d90b0b}
+.admin-nav__btn.is-active{background:#d90b0b;border-color:#d90b0b;color:#fff;box-shadow:0 4px 12px rgba(217,11,11,.22)}
+.admin-panel{display:grid;gap:14px}
+.panel-card{background:#fff;border:1px solid rgba(27,25,23,.11);border-radius:16px;padding:18px;display:grid;gap:14px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.panel-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-card__head h2,.panel-card h2{margin:0;font-size:1.1rem;font-weight:900}
+.panel-card__head p{margin:4px 0 0;font-size:.82rem;color:#6b6359}
+.xl-advanced{border:1px solid rgba(27,25,23,.11);border-radius:12px;padding:10px 12px;background:#faf8f5}
+.xl-advanced summary{cursor:pointer;font-size:.82rem;font-weight:800;color:#6b6359}
+.xl-row-ignored{opacity:.48;background:#faf8f5}
+.settings-list{display:grid;gap:12px}
+.settings-list h3{margin:0;font-size:.95rem;font-weight:800}
+.settings-note{margin:2px 0 0;font-size:.8rem;color:#6b6359}
+.settings-divider{height:1px;background:rgba(27,25,23,.09);margin:4px 0}
+.settings-danger{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

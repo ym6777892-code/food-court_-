@@ -41,73 +41,97 @@
     </form>
   </div>
   <main class="wrap" id="adminMainWrap" hidden>
-    <!-- Status & Quick Actions -->
     <section class="status-bar">
       <div id="statusText" class="status-pill">جاري تحميل البيانات...</div>
-      <div class="status-actions">
-        
-        <button id="resetBtn" type="button" class="btn btn--danger-ghost">استعادة الأصلي</button>
-      </div>
     </section>
 
-    <!-- Send Offer Notification Box -->
-    <details class="offer-sender" open>
-      <summary>🔔 إرسال إشعار عرض للعملاء</summary>
-      <div class="offer-sender__body">
-        <div class="offer-sender__grid">
-          <label class="field">
-            <span>المطعم</span>
-            <select id="offerBrandSelect" class="offer-select">
-              <option value="go-crispy">GO CRISPY</option>
-              <option value="e3genha">أعجنها (E3GENHA)</option>
-              <option value="5-burger">5 BURGER</option>
-              <option value="batatsaya">بطاطساية (BATATSAYA)</option>
-              <option value="mabhara">مبهرة (MABHARA)</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>عنوان العرض</span>
-            <input id="offerTitleInput" type="text" placeholder="مثال: خصم 20% على جميع الساندوتشات اليوم">
-          </label>
-        </div>
-        <label class="field">
-          <span>تفاصيل العرض</span>
-          <textarea id="offerDescInput" rows="2" placeholder="مثال: ساري اليوم حتى الساعة 12 منتصف الليل داخل ممشى الزمالك"></textarea>
-        </label>
+    <nav class="admin-nav" aria-label="أقسام لوحة التحكم">
+      <button type="button" class="admin-nav__btn is-active" data-tab="menu">🍔 المنيو</button>
+      <button type="button" class="admin-nav__btn" data-tab="excel">📊 استيراد Excel</button>
+      <button type="button" class="admin-nav__btn" data-tab="offers">🔔 العروض والإشعارات</button>
+      <button type="button" class="admin-nav__btn" data-tab="settings">⚙️ الإعدادات</button>
+    </nav>
 
-        <div class="offer-img-row">
-          <img id="offerImgPreview" class="offer-img-preview" alt="" hidden>
-          <label class="file-btn">
-            <span>إرفاق صورة للعرض (اختياري)</span>
-            <input id="offerImgInput" type="file" accept="image/*" hidden>
-          </label>
-          <button id="offerImgClearBtn" type="button" class="clear-img-btn" hidden>مسح الصورة</button>
-        </div>
+    <!-- TAB 1: MENU -->
+    <section class="admin-panel" data-panel="menu">
+      <nav id="brandTabs" class="brand-tabs" aria-label="اختر المطعم"></nav>
 
-        <div class="offer-sender__actions">
-          <button id="sendOfferBtn" type="button" class="btn btn--primary">إرسال الإشعار للعملاء 🔔</button>
-          <button id="deleteAllOffersBtn" type="button" class="btn btn--danger-ghost">مسح كل العروض والإشعارات</button>
-          <span class="offer-sender__note">يُحفظ العرض في قاعدة البيانات ويظهر داخل الموقع بعد المزامنة. الإشعار المنبثق يظهر على جهاز الإرسال فقط؛ لا توجد إشعارات دفع للموقع المغلق.</span>
-        </div>
-
-        <div id="sentOffersWrap" class="sent-offers" hidden>
-          <h4>الإشعارات المرسلة مؤخراً</h4>
-          <div id="sentOffersList" class="sent-offers__list"></div>
-        </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="ابحث عن صنف بالعربي أو الإنجليزي..." class="search-input" autocomplete="off">
+        <button id="gotoExcelBtn" type="button" class="btn btn--tool">📊 استيراد Excel</button>
+        <button id="addItemToggle" type="button" class="btn btn--primary" aria-controls="addItemForm" aria-expanded="false">إضافة صنف +</button>
       </div>
-    </details>
 
-    <details id="excelImporterDetails" class="offer-sender excel-importer">
-      <summary>📊 استيراد / تحديث المنيو من ملف Excel (.xlsx / .csv)</summary>
-      <div class="offer-sender__body">
-        <div class="excel-top-grid">
-          <label class="xl-dropzone">
-            <input id="xlFileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
-            <strong>اضغط لاختيار ملف Excel (.xlsx / .csv)</strong>
-            <span>بعد رفع الملف هتختار المطعم المستهدف قبل أي تعديل — وأعمدة التكلفة بتتجاهَل تلقائياً</span>
+      <form id="addItemForm" class="new-item-panel" hidden>
+        <h2>إضافة صنف إلى المنيو</h2>
+        <p class="new-item-panel__note">المطعم المختار: <strong id="addItemBrandName"></strong>. اختر القسم الحالي أو أنشئ قسماً جديداً، ثم اختر M أو L أو كليهما واكتب سعر كل مقاس محدد فقط.</p>
+        <label class="field">
+          <span>القسم</span>
+          <select id="newItemSection" required></select>
+        </label>
+        <div id="newSectionFields" class="new-item-grid" hidden>
+          <label class="field">
+            <span>اسم القسم بالعربي</span>
+            <input id="newSectionNameAr" type="text" autocomplete="off">
           </label>
+          <label class="field">
+            <span>اسم القسم بالإنجليزي (اختياري)</span>
+            <input id="newSectionNameEn" type="text" dir="ltr" autocomplete="off">
+          </label>
+        </div>
+        <div class="new-item-grid">
+          <label class="field">
+            <span>اسم الصنف بالعربي</span>
+            <input id="newItemNameAr" type="text" required autocomplete="off">
+          </label>
+          <label class="field">
+            <span>اسم الصنف بالإنجليزي (اختياري)</span>
+            <input id="newItemNameEn" type="text" dir="ltr" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>الوصف بالعربي (اختياري)</span>
+            <textarea id="newItemDescAr" rows="2"></textarea>
+          </label>
+          <label class="field">
+            <span>الوصف بالإنجليزي (اختياري)</span>
+            <textarea id="newItemDescEn" rows="2" dir="ltr"></textarea>
+          </label>
+        </div>
+        <fieldset class="new-item-sizes">
+          <legend>الأحجام والأسعار (جنيه)</legend>
+          <div class="new-item-sizes__row">
+            <label><input id="newItemSizeM" type="checkbox" value="M"> M</label>
+            <input id="newItemPriceM" type="number" min="0" step="1" placeholder="سعر M" disabled>
+            <label><input id="newItemSizeL" type="checkbox" value="L"> L</label>
+            <input id="newItemPriceL" type="number" min="0" step="1" placeholder="سعر L" disabled>
+          </div>
+        </fieldset>
+        <div class="new-item-form__actions">
+          <button type="submit" class="btn btn--primary">إضافة الصنف</button>
+          <button id="cancelAddItemBtn" type="button" class="btn btn--tool">إلغاء</button>
+        </div>
+      </form>
+
+      <div id="editorRoot" class="editor-root"></div>
+    </section>
+
+    <!-- TAB 2: EXCEL IMPORT -->
+    <section class="admin-panel" data-panel="excel" hidden>
+      <div class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>استيراد / تحديث المنيو من ملف Excel</h2>
+            <p>ارفع ملف (.xlsx أو .csv) ← اختار المطعم ← حدّد الإجراء لكل نوع صنف ← راجع واضغط حفظ.</p>
+          </div>
           <button id="xlDownloadTemplateBtn" type="button" class="btn btn--tool">⬇ تحميل قالب إكسل</button>
         </div>
+
+        <label class="xl-dropzone">
+          <input id="xlFileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+          <strong>اضغط لاختيار ملف Excel (.xlsx / .csv)</strong>
+          <span>يتم تجاهل أعمدة «سعر التكلفة» والنسبة والتقييم تلقائياً لحماية خصوصيتك</span>
+        </label>
+
         <div id="xlFileMeta" class="xl-meta" hidden></div>
 
         <div id="xlBrandPrompt" class="xl-brand-prompt" hidden>
@@ -135,12 +159,45 @@
           </div>
         </div>
 
-        <div id="xlMappingBox" class="xl-mapping-box" hidden>
+        <div id="xlActionsBox" class="xl-mapping-box" hidden>
           <div class="xl-mapping-head">
-            <strong>مطابقة الأعمدة</strong>
-            <label class="toggle-chip"><input id="xlHideMissing" type="checkbox"><span>إخفاء الأصناف غير الموجودة</span></label>
+            <strong>التعامل مع كل نوع من الأصناف</strong>
           </div>
           <div class="xl-map-grid">
+            <label class="field">
+              <span>الأصناف الجديدة</span>
+              <select id="xlActNew" class="offer-select">
+                <option value="apply" selected>إضافة للمنيو</option>
+                <option value="ignore">— تجاهل —</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>الأصناف المحدّثة (تحديث)</span>
+              <select id="xlActUpdate" class="offer-select">
+                <option value="apply" selected>تحديث الصنف والسعر</option>
+                <option value="ignore">— تجاهل —</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>الأصناف المطابقة</span>
+              <select id="xlActSame" class="offer-select">
+                <option value="keep" selected>إبقاء كما هي</option>
+                <option value="ignore">— تجاهل —</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>أصناف غير موجودة بالملف</span>
+              <select id="xlActMissing" class="offer-select">
+                <option value="keep" selected>إبقاء كما هي</option>
+                <option value="hide">إخفاء (غير متاح)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <details id="xlMappingDetails" class="xl-advanced" hidden>
+          <summary>تعديل مطابقة الأعمدة يدوياً (للمتقدمين — تم التعرف تلقائياً)</summary>
+          <div id="xlMappingBox" class="xl-map-grid" style="margin-top:10px;">
             <label class="field"><span>القسم</span><select id="xlMapCategory" class="offer-select"></select></label>
             <label class="field"><span>الاسم عربي *</span><select id="xlMapNameAr" class="offer-select"></select></label>
             <label class="field"><span>الاسم إنجليزي</span><select id="xlMapNameEn" class="offer-select"></select></label>
@@ -152,12 +209,25 @@
             <label class="field"><span>متاح</span><select id="xlMapAvailable" class="offer-select"></select></label>
             <label class="field"><span>كود Odoo</span><select id="xlMapOdooId" class="offer-select"></select></label>
           </div>
-        </div>
+        </details>
 
         <div id="xlPreviewWrap" class="xl-preview-wrap" hidden>
           <div id="xlSummary" class="xl-summary"></div>
           <div id="xlWarnings" class="xl-warnings" hidden></div>
-          <div class="xl-table-scroll"><table class="xl-table"><thead><tr><th>الحالة</th><th>القسم</th><th>الصنف</th><th>السعر</th></tr></thead><tbody id="xlPreviewBody"></tbody></table></div>
+          <div class="xl-table-scroll">
+            <table class="xl-table">
+              <thead>
+                <tr>
+                  <th>الحالة</th>
+                  <th>القسم</th>
+                  <th>الصنف</th>
+                  <th>السعر</th>
+                  <th>الإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="xlPreviewBody"></tbody>
+            </table>
+          </div>
           <div class="xl-actions">
             <button id="xlApplyBtn" type="button" class="btn btn--accent" disabled>تطبيق للمراجعة</button>
             <button id="xlApplySaveBtn" type="button" class="btn btn--primary" disabled>تطبيق وحفظ في Supabase ✓</button>
@@ -165,88 +235,96 @@
           </div>
         </div>
       </div>
-    </details>
-    <!-- Restaurant Tabs -->
-    <nav id="brandTabs" class="brand-tabs" aria-label="اختر المطعم"></nav>
+    </section>
 
-    <!-- Search & Filters -->
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="ابحث عن صنف بالعربي أو الإنجليزي..." class="search-input" autocomplete="off">
-      <label class="toggle-chip">
-        <input id="showOdooIds" type="checkbox">
-        <span>إظهار حقل كود Odoo</span>
-      </label>
-      <button id="addItemToggle" type="button" class="btn btn--primary" aria-controls="addItemForm" aria-expanded="false">إضافة صنف +</button>
-    </div>
-
-    <form id="addItemForm" class="new-item-panel" hidden>
-      <h2>إضافة صنف إلى المنيو</h2>
-      <p class="new-item-panel__note">المطعم المختار: <strong id="addItemBrandName"></strong>. اختر القسم الحالي أو أنشئ قسماً جديداً، ثم اختر M أو L أو كليهما واكتب سعر كل مقاس محدد فقط.</p>
-      <label class="field">
-        <span>القسم</span>
-        <select id="newItemSection" required></select>
-      </label>
-      <div id="newSectionFields" class="new-item-grid" hidden>
-        <label class="field">
-          <span>اسم القسم بالعربي</span>
-          <input id="newSectionNameAr" type="text" autocomplete="off">
-        </label>
-        <label class="field">
-          <span>اسم القسم بالإنجليزي (اختياري)</span>
-          <input id="newSectionNameEn" type="text" dir="ltr" autocomplete="off">
-        </label>
-      </div>
-      <div class="new-item-grid">
-        <label class="field">
-          <span>اسم الصنف بالعربي</span>
-          <input id="newItemNameAr" type="text" required autocomplete="off">
-        </label>
-        <label class="field">
-          <span>اسم الصنف بالإنجليزي (اختياري)</span>
-          <input id="newItemNameEn" type="text" dir="ltr" autocomplete="off">
-        </label>
-        <label class="field">
-          <span>الوصف بالعربي (اختياري)</span>
-          <textarea id="newItemDescAr" rows="2"></textarea>
-        </label>
-        <label class="field">
-          <span>الوصف بالإنجليزي (اختياري)</span>
-          <textarea id="newItemDescEn" rows="2" dir="ltr"></textarea>
-        </label>
-      </div>
-      <fieldset class="new-item-sizes">
-        <legend>الأحجام والأسعار (جنيه)</legend>
-        <div class="new-item-sizes__row">
-          <label><input id="newItemSizeM" type="checkbox" value="M"> M</label>
-          <input id="newItemPriceM" type="number" min="0" step="1" placeholder="سعر M" disabled>
-          <label><input id="newItemSizeL" type="checkbox" value="L"> L</label>
-          <input id="newItemPriceL" type="number" min="0" step="1" placeholder="سعر L" disabled>
+    <!-- TAB 3: OFFERS -->
+    <section class="admin-panel" data-panel="offers" hidden>
+      <div class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>🔔 إرسال إشعار عرض للعملاء</h2>
+            <p>يُحفظ العرض في قاعدة البيانات ويظهر داخل الموقع بعد المزامنة.</p>
+          </div>
         </div>
-      </fieldset>
-      <div class="new-item-form__actions">
-        <button type="submit" class="btn btn--primary">إضافة الصنف</button>
-        <button id="cancelAddItemBtn" type="button" class="btn btn--tool">إلغاء</button>
-      </div>
-    </form>
+        <div class="offer-sender__body" style="padding:0;border:0;">
+          <div class="offer-sender__grid">
+            <label class="field">
+              <span>المطعم</span>
+              <select id="offerBrandSelect" class="offer-select">
+                <option value="go-crispy">GO CRISPY</option>
+                <option value="e3genha">أعجنها (E3GENHA)</option>
+                <option value="5-burger">5 BURGER</option>
+                <option value="batatsaya">بطاطساية (BATATSAYA)</option>
+                <option value="mabhara">مبهرة (MABHARA)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>عنوان العرض</span>
+              <input id="offerTitleInput" type="text" placeholder="مثال: خصم 20% على جميع الساندوتشات اليوم">
+            </label>
+          </div>
+          <label class="field">
+            <span>تفاصيل العرض</span>
+            <textarea id="offerDescInput" rows="2" placeholder="مثال: ساري اليوم حتى الساعة 12 منتصف الليل داخل ممشى الزمالك"></textarea>
+          </label>
 
-    <!-- Menu Editor -->
-    <div id="editorRoot" class="editor-root"></div>
+          <div class="offer-img-row">
+            <img id="offerImgPreview" class="offer-img-preview" alt="" hidden>
+            <label class="file-btn">
+              <span>إرفاق صورة للعرض (اختياري)</span>
+              <input id="offerImgInput" type="file" accept="image/*" hidden>
+            </label>
+            <button id="offerImgClearBtn" type="button" class="clear-img-btn" hidden>مسح الصورة</button>
+          </div>
 
-    <!-- Future Odoo Integration Box -->
-    <details class="odoo-box">
-      <summary>إعدادات الربط المستقبلي مع نظام Odoo (غير مفعّل حالياً)</summary>
-      <div class="odoo-box__body">
-        <p>عند ربط سيستم Odoo لاحقاً، يمكنك وضع رابط الـ API الذي يُرجع نفس هيكل <code>data/menus.json</code> لتتحدث الأسعار في المنيو تلقائياً بمجرد تغييرها في Odoo.</p>
-        <label class="field">
-          <span>رابط API (Endpoint URL)</span>
-          <input id="odooEndpoint" type="url" dir="ltr" placeholder="https://your-server.com/api/menus.json">
-        </label>
-        <label class="toggle-chip">
-          <input id="odooEnabled" type="checkbox">
-          <span>تفعيل الجلب التلقائي من Odoo عند تحميل المنيو</span>
-        </label>
+          <div class="offer-sender__actions">
+            <button id="sendOfferBtn" type="button" class="btn btn--primary">إرسال الإشعار للعملاء 🔔</button>
+            <button id="deleteAllOffersBtn" type="button" class="btn btn--danger-ghost">مسح كل العروض والإشعارات</button>
+          </div>
+
+          <div id="sentOffersWrap" class="sent-offers" hidden>
+            <h4>الإشعارات المرسلة مؤخراً</h4>
+            <div id="sentOffersList" class="sent-offers__list"></div>
+          </div>
+        </div>
       </div>
-    </details>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section class="admin-panel" data-panel="settings" hidden>
+      <div class="panel-card">
+        <h2>⚙️ إعدادات متقدمة</h2>
+        <div class="settings-list">
+          <label class="toggle-chip">
+            <input id="showOdooIds" type="checkbox">
+            <span>إظهار حقل كود Odoo داخل كروت الأصناف</span>
+          </label>
+
+          <div class="settings-divider"></div>
+
+          <h3>الربط المستقبلي مع نظام Odoo</h3>
+          <p class="settings-note">عند ربط سيستم Odoo لاحقاً، ضع رابط الـ API الذي يُرجع نفس هيكل <code>data/menus.json</code> لتتحدث الأسعار تلقائياً.</p>
+          <label class="field">
+            <span>رابط API (Endpoint URL)</span>
+            <input id="odooEndpoint" type="url" dir="ltr" placeholder="API Endpoint URL">
+          </label>
+          <label class="toggle-chip">
+            <input id="odooEnabled" type="checkbox">
+            <span>تفعيل الجلب التلقائي من Odoo عند تحميل المنيو</span>
+          </label>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-danger">
+            <div>
+              <strong>استعادة البيانات الأصلية من السيرفر</strong>
+              <p class="settings-note">يمسح أي تعديلات محلية غير محفوظة ويعيد تحميل المنيو من Supabase.</p>
+            </div>
+            <button id="resetBtn" type="button" class="btn btn--danger-ghost">استعادة الأصلي</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Built-in HTML5 Canvas Image Cropper / Adjuster Modal -->
