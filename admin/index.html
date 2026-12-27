@@ -101,23 +101,40 @@
       <summary>📊 استيراد / تحديث المنيو من ملف Excel (.xlsx / .csv)</summary>
       <div class="offer-sender__body">
         <div class="excel-top-grid">
-          <label class="field"><span>المطعم المستهدف</span>
-            <select id="xlBrandSelect" class="offer-select">
+          <label class="xl-dropzone">
+            <input id="xlFileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+            <strong>اضغط لاختيار ملف Excel (.xlsx / .csv)</strong>
+            <span>بعد رفع الملف هتختار المطعم المستهدف قبل أي تعديل — وأعمدة التكلفة بتتجاهَل تلقائياً</span>
+          </label>
+          <button id="xlDownloadTemplateBtn" type="button" class="btn btn--tool">⬇ تحميل قالب إكسل</button>
+        </div>
+        <div id="xlFileMeta" class="xl-meta" hidden></div>
+
+        <div id="xlBrandPrompt" class="xl-brand-prompt" hidden>
+          <div class="xl-brand-prompt__head">
+            <strong>الملف ده لأي مطعم؟</strong>
+            <span>اختار المطعم عشان نقارن الأصناف ونطبّق التعديل عليه فقط:</span>
+          </div>
+          <div class="xl-brand-chips">
+            <button type="button" class="xl-brand-chip" data-brand="go-crispy">GO CRISPY</button>
+            <button type="button" class="xl-brand-chip" data-brand="e3genha">أعجنها</button>
+            <button type="button" class="xl-brand-chip" data-brand="5-burger">5 BURGER</button>
+            <button type="button" class="xl-brand-chip" data-brand="batatsaya">بطاطساية</button>
+            <button type="button" class="xl-brand-chip" data-brand="mabhara">مبهرة</button>
+          </div>
+          <div class="xl-brand-prompt__foot">
+            <select id="xlBrandSelect" class="offer-select" hidden>
+              <option value="">— اختر المطعم —</option>
               <option value="go-crispy">GO CRISPY</option>
               <option value="e3genha">أعجنها</option>
               <option value="5-burger">5 BURGER</option>
               <option value="batatsaya">بطاطساية</option>
               <option value="mabhara">مبهرة</option>
             </select>
-          </label>
-          <button id="xlDownloadTemplateBtn" type="button" class="btn btn--tool">⬇ تحميل قالب إكسل</button>
+            <button id="xlCancelPromptBtn" type="button" class="btn btn--danger-ghost">إلغاء</button>
+          </div>
         </div>
-        <label class="xl-dropzone">
-          <input id="xlFileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
-          <strong>اضغط لاختيار ملف Excel (.xlsx / .csv)</strong>
-          <span>يتم تجاهل أعمدة التكلفة والنسبة والتقييم تلقائياً</span>
-        </label>
-        <div id="xlFileMeta" class="xl-meta" hidden></div>
+
         <div id="xlMappingBox" class="xl-mapping-box" hidden>
           <div class="xl-mapping-head">
             <strong>مطابقة الأعمدة</strong>
@@ -136,6 +153,7 @@
             <label class="field"><span>كود Odoo</span><select id="xlMapOdooId" class="offer-select"></select></label>
           </div>
         </div>
+
         <div id="xlPreviewWrap" class="xl-preview-wrap" hidden>
           <div id="xlSummary" class="xl-summary"></div>
           <div id="xlWarnings" class="xl-warnings" hidden></div>
@@ -143,6 +161,7 @@
           <div class="xl-actions">
             <button id="xlApplyBtn" type="button" class="btn btn--accent" disabled>تطبيق للمراجعة</button>
             <button id="xlApplySaveBtn" type="button" class="btn btn--primary" disabled>تطبيق وحفظ في Supabase ✓</button>
+            <button id="xlCancelBtn" type="button" class="btn btn--danger-ghost">إلغاء</button>
           </div>
         </div>
       </div>

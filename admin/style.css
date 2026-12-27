@@ -581,3 +581,13 @@ body.show-odoo .odoo-input { display: inline-block; }
 .xl-table-scroll{max-height:280px;overflow:auto;border:1px solid rgba(27,25,23,.11);border-radius:12px;background:#fff}
 .xl-table{width:100%;border-collapse:collapse;font-size:.8rem}.xl-table th,.xl-table td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(27,25,23,.11)}
 .xl-old-price{text-decoration:line-through;color:#6b6359;margin-left:4px}.xl-actions{display:flex;gap:8px;flex-wrap:wrap}
+.xl-brand-prompt{display:grid;gap:10px;padding:14px;border:1.5px solid #d90b0b;border-radius:14px;background:#fff5f5}
+.xl-brand-prompt__head{display:grid;gap:2px}
+.xl-brand-prompt__head strong{font-size:.95rem;color:#1b1917}
+.xl-brand-prompt__head span{font-size:.8rem;color:#6b6359}
+.xl-brand-chips{display:flex;gap:8px;flex-wrap:wrap}
+.xl-brand-chip{padding:9px 16px;border-radius:12px;border:1.5px solid rgba(27,25,23,.18);background:#fff;color:#1b1917;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:.15s}
+.xl-brand-chip:hover{border-color:#d90b0b;color:#d90b0b}
+.xl-brand-chip.is-active{background:#d90b0b;border-color:#d90b0b;color:#fff}
+.xl-brand-prompt__foot{display:flex;justify-content:flex-end}
+.xl-badge--target{background:#1b1917;color:#fff}
