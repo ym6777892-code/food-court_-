@@ -409,6 +409,9 @@ function syncCustomerFromAuthSession(session) {
     photo: (profile && profile.photo) || metadata.avatar_url || metadata.picture || null,
     notifications: profile ? profile.notifications !== false : true
   });
+  if (window.FC_SUPABASE && typeof window.FC_SUPABASE.syncCustomerUser === "function") {
+    window.FC_SUPABASE.syncCustomerUser(session);
+  }
 }
 
 function syncCustomerFromAuth() {
@@ -652,7 +655,7 @@ function writeCart(cart) {
   if (drawer && !drawer.hidden) renderCartDrawer();
   const frame = document.getElementById("viewer-frame");
   if (frame && frame.contentWindow) {
-    try { frame.contentWindow.postMessage({ type: "fc-cart-sync" }, "*"); } catch (e) {}
+    try { frame.contentWindow.postMessage({ type: "fc-cart-sync" }, window.location.origin); } catch (e) {}
   }
 }
 
@@ -1217,6 +1220,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin) return;
     if (!ev.data || typeof ev.data !== "object") return;
     if (ev.data.type === "fc-cart-updated") {
       updateCartBadges();
@@ -1250,7 +1254,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   syncOffersFromSupabase(true);
-  setInterval(function () { syncOffersFromSupabase(false); }, 60000);
+  setInterval(function () { if (document.visibilityState === "visible") syncOffersFromSupabase(false); }, 60000);
 
   /* === Floating Scroll Dock + Hide Duplicate Lang Button === */
   (function initViewerDock() {

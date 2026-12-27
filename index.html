@@ -16,6 +16,8 @@
   <link rel="apple-touch-icon" href="food_court_logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://armxlfhlyrwfloyesdoi.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="style.css?v=4">
 </head>
@@ -39,7 +41,7 @@
     <!-- Centered quiet brand hero + 3 + 2 icon grid -->
     <main class="stage" id="restaurants">
       <div class="brand-head">
-        <img class="brand-head__logo" src="food_court_logo.jpg" width="160" height="72" alt="" data-i18n-alt="logoAlt">
+        <img class="brand-head__logo" src="food_court_logo.jpg" fetchpriority="high" decoding="async" width="160" height="72" alt="" data-i18n-alt="logoAlt">
         <h1 class="brand-head__title">FOOD COURT</h1>
         <p class="brand-head__sub" data-i18n="location">ممشى الزمالك</p>
         <p class="brand-head__hint" data-i18n="pickLabel">اختر مطعمك</p>
@@ -291,9 +293,9 @@
 
   <div id="hub-toast" class="hub-toast" hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js?v=6"></script>
-  <script src="script.js?v=4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js?v=7" defer></script>
+  <script src="script.js?v=5" defer></script>
   <script src="js/fc-guest-offers-ui.js?v=2" defer></script>
 </body>
 </html>

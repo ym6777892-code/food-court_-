@@ -320,6 +320,52 @@
     });
   }
 
+
+  // Customer profile sync (uses the logged-in customer's JWT — RLS enforces auth.uid() = id)
+  function syncCustomerUser(session) {
+    const user = session && session.user;
+    const token = session && session.access_token;
+    if (!user || !token || token.indexOf(".") === -1) return Promise.resolve(false);
+    const meta = user.user_metadata || {};
+    const body = {
+      id: user.id,
+      email: user.email || null,
+      name: meta.full_name || meta.name || user.email || null,
+      photo_url: meta.avatar_url || meta.picture || null,
+      provider: (user.app_metadata && user.app_metadata.provider) || "google",
+      last_login_at: new Date().toISOString()
+    };
+    return fetch(SUPABASE_URL + "/rest/v1/customer_users?on_conflict=id", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates,return=minimal"
+      },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.ok;
+    }).catch(function () {
+      return false;
+    });
+  }
+
+  // Admin-only: fetch list of customers who signed in (RLS blocks non-admin tokens)
+  function fetchCustomerUsers() {
+    return adminFetch(SUPABASE_URL + "/rest/v1/customer_users?select=*&order=last_login_at.desc&limit=500", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" }
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          throw new Error("Users fetch failed (" + res.status + "): " + txt);
+        });
+      }
+      return res.json();
+    });
+  }
+
   window.FC_SUPABASE = {
     url: SUPABASE_URL,
     key: SUPABASE_KEY,
@@ -333,6 +379,8 @@
     deleteOffer: deleteOffer,
     deleteAllOffers: deleteAllOffers,
     fetchTaxSettings: fetchTaxSettings,
-    saveTaxSettings: saveTaxSettings
+    saveTaxSettings: saveTaxSettings,
+    syncCustomerUser: syncCustomerUser,
+    fetchCustomerUsers: fetchCustomerUsers
   };
 })();

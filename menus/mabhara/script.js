@@ -77,7 +77,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
     updateFloatingCart();
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "fc-cart-updated", count: cart.reduce(function (s, i) { return s + i.qty; }, 0) }, "*");
+        window.parent.postMessage({ type: "fc-cart-updated", count: cart.reduce(function (s, i) { return s + i.qty; }, 0) }, window.location.origin);
       }
     } catch (e) {}
   }
@@ -121,7 +121,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
   function openCartParent() {
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "fc-open-cart" }, "*");
+        window.parent.postMessage({ type: "fc-open-cart" }, window.location.origin);
         return;
       }
     } catch (e) {}
@@ -144,10 +144,10 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
       fab.hidden = true;
     } else {
       fab.hidden = false;
-      fab.innerHTML =
-        '<span class="fc-cart-fab__count">' + count + '</span>' +
-        '<span class="fc-cart-fab__label">' + (lang === "ar" ? "عرض السلة" : "View Cart") + '</span>' +
-        '<strong class="fc-cart-fab__total">' + total + ' ' + (lang === "ar" ? "ج.م" : "EGP") + '</strong>';
+      fab.textContent = "";
+      fab.appendChild(el("span", "fc-cart-fab__count", String(count)));
+      fab.appendChild(el("span", "fc-cart-fab__label", lang === "ar" ? "عرض السلة" : "View Cart"));
+      fab.appendChild(el("strong", "fc-cart-fab__total", total + " " + (lang === "ar" ? "ج.م" : "EGP")));
     }
   }
 
@@ -184,7 +184,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
       const price = optionPrice(option);
       const b = el("button", "v-modal__opt");
       b.type = "button";
-      b.innerHTML = "<span>" + label + "</span><strong>" + price + " " + (lang === "ar" ? "ج.م" : "EGP") + "</strong>";
+      b.appendChild(el("span", "", label)); b.appendChild(el("strong", "", price + " " + (lang === "ar" ? "ج.م" : "EGP")));
       b.addEventListener("click", function () {
         addToCart(item, label, price);
         modal.hidden = true;
@@ -475,18 +475,34 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
       return Promise.resolve();
     }
 
-    fetch("../../data/menus.json", { cache: "no-store" })
+    // Parallel fetch: don't block live Supabase sync behind menus.json
+    const jsonTask = fetch("../../data/menus.json")
       .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (json) {
-        if (json && json.brands && json.brands[BRAND_ID]) {
-          DATA = json.brands[BRAND_ID];
-          render();
-        }
-        return applyLiveSupabase();
-      })
-      .catch(function () {
-        return applyLiveSupabase();
-      });
+      .catch(function () { return null; });
+    const liveTask = (window.FC_SUPABASE && window.FC_SUPABASE.fetchMenuItems)
+      ? window.FC_SUPABASE.fetchMenuItems(BRAND_ID).catch(function () { return []; })
+      : Promise.resolve([]);
+    const taxTask = (window.FC_SUPABASE && window.FC_SUPABASE.fetchTaxSettings)
+      ? window.FC_SUPABASE.fetchTaxSettings().catch(function () { return null; })
+      : Promise.resolve(null);
+
+    Promise.all([jsonTask, liveTask, taxTask]).then(function (results) {
+      const json = results[0], rows = results[1], remoteTax = results[2];
+      let changed = false;
+      if (json && json.brands && json.brands[BRAND_ID]) {
+        DATA = json.brands[BRAND_ID];
+        changed = true;
+      }
+      if (rows && rows.length > 0 && window.FC_SUPABASE && window.FC_SUPABASE.applyMenuRowsToBrand) {
+        window.FC_SUPABASE.applyMenuRowsToBrand(DATA, rows);
+        changed = true;
+      }
+      if (remoteTax) {
+        try { localStorage.setItem("fc_tax_settings_v1", JSON.stringify(remoteTax)); } catch (_e) {}
+        changed = true;
+      }
+      if (changed) render();
+    });
   }
 
   function toggleLang() {
@@ -500,6 +516,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
   });
 
   window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin) return;
     if (ev.data && ev.data.type === "fc-cart-sync") updateFloatingCart();
   });
 

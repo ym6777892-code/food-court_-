@@ -51,6 +51,7 @@
       <button type="button" class="admin-nav__btn" data-tab="excel">📊 استيراد Excel</button>
       <button type="button" class="admin-nav__btn" data-tab="offers">🔔 العروض والإشعارات</button>
       <button type="button" class="admin-nav__btn" data-tab="tax">🧾 الضريبة</button>
+      <button type="button" class="admin-nav__btn" data-tab="users">👥 العملاء</button>
       <button type="button" class="admin-nav__btn" data-tab="settings">⚙️ الإعدادات</button>
     </nav>
 
@@ -360,6 +361,39 @@
       </div>
     </section>
 
+
+    <!-- TAB: USERS -->
+    <section class="admin-panel" data-panel="users" hidden>
+      <div class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>👥 العملاء المسجلين (<span id="usersCountBadge">0</span>)</h2>
+            <p id="usersStatusText">اضغط تحديث لعرض آخر العملاء الذين سجلوا الدخول بحساب Google.</p>
+          </div>
+          <button id="usersRefreshBtn" type="button" class="btn btn--tool">↻ تحديث</button>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:12px;">
+          <input id="usersSearchInput" type="search" placeholder="ابحث بالاسم أو البريد الإلكتروني..." class="search-input" autocomplete="off">
+        </div>
+
+        <div class="xl-table-scroll">
+          <table class="xl-table">
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>البريد الإلكتروني</th>
+                <th>المزود</th>
+                <th>آخر تسجيل دخول</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+        <p id="usersEmptyState" class="settings-note" style="text-align:center;padding:18px 0;" hidden>لا يوجد عملاء مسجلين حتى الآن.</p>
+      </div>
+    </section>
+
     <!-- TAB 5: SETTINGS -->
     <section class="admin-panel" data-panel="settings" hidden>
       <div class="panel-card">
@@ -444,11 +478,12 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="../js/supabase-config.js?v=6"></script>
+  <script src="../js/supabase-config.js?v=7"></script>
   <script src="auth.js"></script>
   <script src="app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="excel-import.js"></script>
   <script src="tax.js"></script>
+  <script src="users.js?v=1"></script>
 </body>
 </html>
