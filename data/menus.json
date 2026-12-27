@@ -2830,6 +2830,141 @@
               "odoo_id": null,
               "available": true,
               "image": null
+            },
+            {
+              "id": "mabhara_pasta_09",
+              "name": {
+                "ar": "اسباجتي بولونيز",
+                "en": "Spaghetti Bolognese"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 195,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_10",
+              "name": {
+                "ar": "اسباجتي تشيكن ريد",
+                "en": "Chicken Red Sauce Spaghetti"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 250,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_11",
+              "name": {
+                "ar": "بيستو تشيكن",
+                "en": "Pesto Chicken Pasta"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 250,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_12",
+              "name": {
+                "ar": "فروت دي ماري بالوايت صوص (سي فود)",
+                "en": "Frutti di Mare White Sauce (Seafood)"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 350,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_13",
+              "name": {
+                "ar": "باستا ميت بولز",
+                "en": "Meatballs Pasta"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 280,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_14",
+              "name": {
+                "ar": "نجرسكو تشيكن",
+                "en": "Chicken Negresco"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 320,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_15",
+              "name": {
+                "ar": "ماك أند تشيز بالجبن الشيدر الفاخر",
+                "en": "Premium Cheddar Mac & Cheese"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 290,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_16",
+              "name": {
+                "ar": "بيني السجق الشرقي بالخلطة الخاصة",
+                "en": "Special Oriental Sausage Penne"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 250,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_pasta_17",
+              "name": {
+                "ar": "بيني الكبدة الإسكندراني بالصوص الغني",
+                "en": "Alexandrian Liver Penne"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 180,
+              "odoo_id": null,
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2928,6 +3063,21 @@
               },
               "price": 170,
               "id": "mabhara_noodles_06",
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_noodles_07",
+              "name": {
+                "ar": "نودلز خضار",
+                "en": "Vegetable Noodles"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 140,
               "odoo_id": null,
               "available": true,
               "image": null
@@ -3041,6 +3191,546 @@
                 "ar": "",
                 "en": ""
               }
+            }
+          ]
+        },
+        {
+          "id": "soups",
+          "title": {
+            "ar": "شوربات",
+            "en": "Soups"
+          },
+          "items": [
+            {
+              "id": "mabhara_soups_01",
+              "name": {
+                "ar": "شوربة كريمي تشكن مشروم",
+                "en": "Creamy Chicken Mushroom Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 210,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_soups_02",
+              "name": {
+                "ar": "شوربة كريمي مشروم",
+                "en": "Creamy Mushroom Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 160,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_soups_03",
+              "name": {
+                "ar": "شوربة تشيكن كريمي",
+                "en": "Creamy Chicken Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 190,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_soups_04",
+              "name": {
+                "ar": "شوربة عدس",
+                "en": "Lentil Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 120,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_soups_05",
+              "name": {
+                "ar": "شوربة سي فود وايت",
+                "en": "White Seafood Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 260,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_soups_06",
+              "name": {
+                "ar": "كوكو شريمب",
+                "en": "Coco Shrimp Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 270,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "salads",
+          "title": {
+            "ar": "السلطات",
+            "en": "Salads"
+          },
+          "items": [
+            {
+              "id": "mabhara_salads_01",
+              "name": {
+                "ar": "سلاط تشيكن سيزر",
+                "en": "Chicken Caesar Salad"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 190,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_salads_02",
+              "name": {
+                "ar": "سلاط فتوش",
+                "en": "Fattoush Salad"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 160,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_salads_03",
+              "name": {
+                "ar": "سلاط جريك",
+                "en": "Greek Salad"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 130,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_salads_04",
+              "name": {
+                "ar": "سلاط تونة",
+                "en": "Tuna Salad"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 190,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_salads_05",
+              "name": {
+                "ar": "سلاط تشيكن مكسيكان",
+                "en": "Mexican Chicken Salad"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 210,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "sandwiches",
+          "title": {
+            "ar": "ساندوتشات",
+            "en": "Sandwiches"
+          },
+          "items": [
+            {
+              "id": "mabhara_sandwiches_01",
+              "name": {
+                "ar": "سندوتش فاهيتا تشيكن",
+                "en": "Chicken Fajita Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 170,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_02",
+              "name": {
+                "ar": "سندوتش فاهيتا شريمب",
+                "en": "Shrimp Fajita Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 240,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_03",
+              "name": {
+                "ar": "ساندوتش فاهيتا لحم",
+                "en": "Beef Fajita Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 195,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_04",
+              "name": {
+                "ar": "ساندوتش كبدة إسكندراني",
+                "en": "Alexandrian Liver Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 140,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_05",
+              "name": {
+                "ar": "ساندوتش سجق شرقي",
+                "en": "Oriental Sausage Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 140,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_06",
+              "name": {
+                "ar": "ساندوتش بيف أند تشيز",
+                "en": "Beef & Cheese Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 240,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_07",
+              "name": {
+                "ar": "ساندوتش كفتة",
+                "en": "Kofta Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 180,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_sandwiches_08",
+              "name": {
+                "ar": "ساندوتش شيش طاووق",
+                "en": "Shish Tawook Sandwich"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 170,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "mains",
+          "title": {
+            "ar": "الأطباق الرئيسية",
+            "en": "Main Courses"
+          },
+          "items": [
+            {
+              "id": "mabhara_mains_01",
+              "name": {
+                "ar": "شيش طاووق",
+                "en": "Shish Tawook"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 290,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_02",
+              "name": {
+                "ar": "جريلد تشيكن",
+                "en": "Grilled Chicken"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 310,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_03",
+              "name": {
+                "ar": "سويت أند سور",
+                "en": "Sweet & Sour Chicken"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 290,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_04",
+              "name": {
+                "ar": "كوردن بلو",
+                "en": "Cordon Bleu"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 310,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_05",
+              "name": {
+                "ar": "تشيكن كاري",
+                "en": "Chicken Curry"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 315,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_06",
+              "name": {
+                "ar": "بيف استروجونوف",
+                "en": "Beef Stroganoff"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 340,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_07",
+              "name": {
+                "ar": "فيليه تندرلوين",
+                "en": "Tenderloin Fillet"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 450,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_08",
+              "name": {
+                "ar": "فاهيتا فراخ",
+                "en": "Chicken Fajita"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 290,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_mains_09",
+              "name": {
+                "ar": "فاهيتا جمبري",
+                "en": "Shrimp Fajita"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 380,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            }
+          ]
+        },
+        {
+          "id": "appetizers",
+          "title": {
+            "ar": "المقبلات",
+            "en": "Appetizers"
+          },
+          "items": [
+            {
+              "id": "mabhara_appetizers_01",
+              "name": {
+                "ar": "فرايد موزاريلا",
+                "en": "Fried Mozzarella"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 115,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_appetizers_02",
+              "name": {
+                "ar": "كساديا تشيكن",
+                "en": "Chicken Quesadilla"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 220,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_appetizers_03",
+              "name": {
+                "ar": "حلقات بصل",
+                "en": "Onion Rings"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 115,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_appetizers_04",
+              "name": {
+                "ar": "تشيكن بونبون",
+                "en": "Chicken Bonbon"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 180,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
+              "id": "mabhara_appetizers_05",
+              "name": {
+                "ar": "فرايد شريمب",
+                "en": "Fried Shrimp"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 270,
+              "odoo_id": null,
+              "available": true,
+              "image": null
             }
           ]
         }
