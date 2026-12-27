@@ -19,14 +19,9 @@
 
   function ensureBottomBarFixed() {
     document.body.classList.add("fc-has-bottom-bar");
-    const bar = document.querySelector(".fc-sticky-bottom-bar, .bottom-nav, .bottom-bar, [data-bottom-bar], nav.bottom");
-    if (bar) {
+    const bar = document.querySelector(".bottom-nav, .bottom-bar, [data-bottom-bar], nav.bottom");
+    if (bar && !bar.classList.contains("bottom-nav")) {
       bar.classList.add("fc-sticky-bottom-bar");
-      bar.style.position = "fixed";
-      bar.style.bottom = "0";
-      bar.style.left = "0";
-      bar.style.right = "0";
-      bar.style.zIndex = "9990";
     }
   }
 
@@ -113,10 +108,6 @@
     boot();
   }
   window.addEventListener("hashchange", handlePostGoogleReturn);
-  const observer = new MutationObserver(function () {
-    ensureBottomBarFixed();
-    removeDemoNodes();
-  });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  // No global MutationObserver needed; demo cleanup and bar setup run once on boot.
 })();
 ;(function(){ try { ['fc_demo_offers','fc_mock_offers','food_court_demo_images','fc_test_offers'].forEach(k => localStorage.removeItem(k)); } catch(e){} })();

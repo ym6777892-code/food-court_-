@@ -276,7 +276,8 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
   // Original clean PDF-matching row (used for items WITHOUT images so un-pictured sites stay unchanged!)
   function renderItemRow(item, cols) {
     const soldOut = item.available === false;
-    const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : "") + (soldOut ? " is-soldout" : ""));
+    const isStack = cols && cols.length > 2;
+    const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : "") + (isStack ? " item-row--stack" : "") + (soldOut ? " is-soldout" : ""));
     const info = el("div", "item-info");
     const head = el("div", "item-head");
     head.appendChild(el("h3", "item-name", item.name[lang]));
@@ -305,7 +306,17 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
         pricesWrap.appendChild(el("span", "price-val", optionLabel(item, option, index, cols) + " " + optionPrice(option)));
       });
     } else if (Array.isArray(item.prices)) {
-      item.prices.forEach(function (p) { pricesWrap.appendChild(el("span", "price-val", String(p))); });
+      item.prices.forEach(function (p, i) {
+        if (isStack) {
+          const cell = el("div", "price-cell");
+          const lblTxt = cols && cols[i] ? (cols[i][lang] || cols[i].ar || cols[i].en || "") : "";
+          if (lblTxt) cell.appendChild(el("small", "price-lbl", lblTxt));
+          cell.appendChild(el("span", "price-val", String(p)));
+          pricesWrap.appendChild(cell);
+        } else {
+          pricesWrap.appendChild(el("span", "price-val", String(p)));
+        }
+      });
     } else if (item.price != null) {
       pricesWrap.appendChild(el("span", "price-val", String(item.price)));
     }
@@ -322,7 +333,8 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
     const plainItems = sec.items.filter(function (it) { return !it.image; });
     const hasPlainMulti = sec.cols && sec.cols.length > 1 && plainItems.length > 0;
 
-    const head = el("div", "sec-head" + (hasPlainMulti ? " sec-head--multi" : ""));
+    const hasStack = hasPlainMulti && sec.cols && sec.cols.length > 2;
+    const head = el("div", "sec-head" + (hasPlainMulti ? " sec-head--multi" : "") + (hasStack ? " sec-head--stack" : ""));
     const titleWrap = el("div", "sec-title-wrap");
     titleWrap.appendChild(el("h2", "sec-title", sec.title[lang]));
     const otherLang = lang === "ar" ? "en" : "ar";
@@ -487,9 +499,19 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
     if (ev.key === CART_KEY) updateFloatingCart();
   });
 
+  window.addEventListener("message", function (ev) {
+    if (ev.data && ev.data.type === "fc-cart-sync") updateFloatingCart();
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("langBtn");
-    if (btn) btn.addEventListener("click", toggleLang);
+    if (btn) {
+      if (window.self !== window.top) {
+        btn.style.display = "none";
+      } else {
+        btn.addEventListener("click", toggleLang);
+      }
+    }
     render();
     loadLatestData();
   });

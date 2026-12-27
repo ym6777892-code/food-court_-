@@ -774,27 +774,31 @@ a { color: inherit; }
   .rest-item { opacity: 1; }
 }
 
-/* FOOD COURT: Fixed bottom bar + floating login offer pill */
+/* FOOD COURT: Fixed bottom bar + floating login offer pill (keep z-index below viewer/modals/toast) */
 .fc-sticky-bottom-bar,
-.bottom-nav,
 .bottom-bar,
 [data-bottom-bar] {
-  position: fixed !important;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 9990;
+  z-index: 40;
+}
+.bottom-nav {
+  z-index: 40;
 }
 
-body.fc-has-bottom-bar {
-  padding-bottom: 84px;
+body.viewer-open .fc-offer-login-pill,
+body.cart-open .fc-offer-login-pill,
+body.profile-open .fc-offer-login-pill {
+  display: none !important;
 }
 
 .fc-offer-login-pill {
   position: fixed;
   right: 16px;
-  bottom: 76px;
-  z-index: 9995;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 45;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -835,12 +839,15 @@ body.fc-has-bottom-bar {
   transform: translateX(-140%);
   opacity: 0;
   pointer-events: none;
-  transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .28s ease, bottom .24s ease;
 }
 .viewer.is-scrolled .viewer-dock {
   transform: translateX(0);
   opacity: 1;
   pointer-events: auto;
+}
+.viewer.has-cart .viewer-dock {
+  bottom: calc(78px + env(safe-area-inset-bottom));
 }
 .viewer-dock__row {
   display: flex;

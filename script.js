@@ -1312,6 +1312,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!topCartBadge || !dockCartBadge) return;
       dockCartBadge.textContent = topCartBadge.textContent;
       dockCartBadge.hidden = topCartBadge.hidden;
+      viewerEl.classList.toggle("has-cart", !topCartBadge.hidden);
     }
 
     if (topCartBadge && dockCartBadge) {
