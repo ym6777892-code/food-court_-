@@ -1251,5 +1251,126 @@ document.addEventListener("DOMContentLoaded", function () {
 
   syncOffersFromSupabase(true);
   setInterval(function () { syncOffersFromSupabase(false); }, 60000);
+
+  /* === Floating Scroll Dock + Hide Duplicate Lang Button === */
+  (function initViewerDock() {
+    const viewerEl = document.getElementById("menu-viewer");
+    const dockEl = document.getElementById("viewer-dock");
+    const dockToggle = document.getElementById("viewer-dock-toggle");
+    const dockLogo = document.getElementById("viewer-dock-logo");
+    const dockMenu = document.getElementById("viewer-dock-menu");
+    const dockCart = document.getElementById("viewer-dock-cart");
+    const dockCartBadge = document.getElementById("viewer-dock-cart-badge");
+    const topCartBadge = document.getElementById("viewer-cart-badge");
+    const vFrame = document.getElementById("viewer-frame");
+    if (!viewerEl || !dockEl || !dockToggle || !dockMenu || !vFrame) return;
+
+    function setDockOpen(open) {
+      dockMenu.hidden = !open;
+      dockToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function syncDockLogos() {
+      const cur = findRestaurant(activeRestaurantId);
+      if (cur && dockLogo) {
+        dockLogo.src = cur.image;
+        dockLogo.alt = (cur.name && cur.name[lang]) || "";
+      }
+      dockMenu.innerHTML = "";
+      RESTAURANTS.forEach(function (r) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "viewer-dock__item" + (r.id === activeRestaurantId ? " is-active" : "");
+        b.title = (r.name && r.name[lang]) || r.id;
+        b.setAttribute("aria-label", b.title);
+        const im = document.createElement("img");
+        im.src = r.image;
+        im.alt = b.title;
+        b.appendChild(im);
+        b.addEventListener("click", function () {
+          setDockOpen(false);
+          if (r.id !== activeRestaurantId) openViewer(r.id);
+        });
+        dockMenu.appendChild(b);
+      });
+      const homeBtn = document.createElement("button");
+      homeBtn.type = "button";
+      homeBtn.className = "viewer-dock__home";
+      homeBtn.title = lang === "ar" ? "كل المطاعم" : "All restaurants";
+      homeBtn.setAttribute("aria-label", homeBtn.title);
+      homeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+      homeBtn.addEventListener("click", function () {
+        setDockOpen(false);
+        viewerEl.classList.remove("is-scrolled");
+        closeViewer(true);
+      });
+      dockMenu.appendChild(homeBtn);
+    }
+
+    function syncDockCartBadge() {
+      if (!topCartBadge || !dockCartBadge) return;
+      dockCartBadge.textContent = topCartBadge.textContent;
+      dockCartBadge.hidden = topCartBadge.hidden;
+    }
+
+    if (topCartBadge && dockCartBadge) {
+      new MutationObserver(syncDockCartBadge).observe(topCartBadge, {
+        childList: true, characterData: true, attributes: true, subtree: true
+      });
+      syncDockCartBadge();
+    }
+
+    dockToggle.addEventListener("click", function () {
+      setDockOpen(dockMenu.hidden);
+    });
+    if (dockCart) {
+      dockCart.addEventListener("click", function () {
+        openCartDrawer();
+      });
+    }
+
+    vFrame.addEventListener("load", function () {
+      viewerEl.classList.remove("is-scrolled");
+      setDockOpen(false);
+      syncDockLogos();
+      try {
+        const win = vFrame.contentWindow;
+        const doc = vFrame.contentDocument;
+        if (!win || !doc) return;
+
+        // Hide duplicate language toggle inside iframe (top bar already has EN/ع)
+        const innerLang = doc.getElementById("langBtn");
+        if (innerLang) innerLang.style.display = "none";
+
+        let ticking = false;
+        const onScroll = function () {
+          if (ticking) return;
+          ticking = true;
+          win.requestAnimationFrame(function () {
+            const y = win.scrollY || doc.documentElement.scrollTop || 0;
+            if (y > 90) {
+              viewerEl.classList.add("is-scrolled");
+            } else if (y < 45) {
+              viewerEl.classList.remove("is-scrolled");
+              setDockOpen(false);
+            }
+            ticking = false;
+          });
+        };
+        win.addEventListener("scroll", onScroll, { passive: true });
+      } catch (_e) {}
+    });
+
+    // Reset scrolled state whenever viewer is hidden
+    new MutationObserver(function () {
+      if (viewerEl.hidden) {
+        viewerEl.classList.remove("is-scrolled");
+        setDockOpen(false);
+      } else {
+        syncDockLogos();
+      }
+    }).observe(viewerEl, { attributes: true, attributeFilter: ["hidden"] });
+  })();
+
   syncFromHash();
 });

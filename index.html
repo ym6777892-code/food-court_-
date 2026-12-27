@@ -131,6 +131,21 @@
         referrerpolicy="same-origin"
       ></iframe>
     </div>
+    <!-- Floating Scroll Dock (Option B: single expandable logo icon + always-visible cart) -->
+    <div id="viewer-dock" class="viewer-dock" aria-label="التبديل السريع بين المطاعم">
+      <div id="viewer-dock-menu" class="viewer-dock__menu" hidden></div>
+      <div class="viewer-dock__row">
+        <button id="viewer-dock-toggle" class="viewer-dock__toggle" type="button" aria-expanded="false" aria-label="تبديل المطعم">
+          <img id="viewer-dock-logo" src="food_court_logo.jpg" alt="">
+        </button>
+        <button id="viewer-dock-cart" class="viewer-dock__cart" type="button" aria-label="سلة الطلبات">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span id="viewer-dock-cart-badge" class="viewer-dock__badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Unified Shopping Cart Drawer -->
