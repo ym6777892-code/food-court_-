@@ -47,6 +47,30 @@
     return Object.assign(base, extra || {});
   }
 
+  function ensureFreshAdminToken() {
+    if (window.FoodCourtAdminAuth && typeof window.FoodCourtAdminAuth.getSession === "function") {
+      return window.FoodCourtAdminAuth.getSession().then(function (st) {
+        if (st && st.session && st.session.access_token) return st.session.access_token;
+        return null;
+      }).catch(function () { return null; });
+    }
+    return Promise.resolve(getAdminBearerToken());
+  }
+
+  function adminFetch(url, options) {
+    return ensureFreshAdminToken().then(function (token) {
+      if (!token || token === SUPABASE_KEY || token.indexOf(".") === -1) {
+        throw new Error("انتهت جلسة الدخول — اعمل تسجيل دخول تاني في لوحة الأدمن.");
+      }
+      const opts = Object.assign({}, options || {});
+      opts.headers = Object.assign({}, opts.headers || {}, {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + token
+      });
+      return fetch(url, opts);
+    });
+  }
+
   function dataUrlToBlob(dataUrl) {
     const parts = dataUrl.split(",");
     const mimeMatch = (parts[0] || "").match(/:(.*?);/);
@@ -62,11 +86,9 @@
     const blob = typeof dataUrlOrBlob === "string" ? dataUrlToBlob(dataUrlOrBlob) : dataUrlOrBlob;
     const contentType = blob.type || "image/jpeg";
     const cleanPath = String(path || "").replace(/^\/+/, "");
-    return fetch(SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" + cleanPath, {
+    return adminFetch(SUPABASE_URL + "/storage/v1/object/" + BUCKET + "/" + cleanPath, {
       method: "POST",
       headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: "Bearer " + getAdminBearerToken(),
         "Content-Type": contentType,
         "x-upsert": "true"
       },
@@ -189,9 +211,9 @@
 
   // Upsert array of menu_items rows to Supabase
   function upsertMenuItems(rows) {
-    return fetch(SUPABASE_URL + "/rest/v1/menu_items?on_conflict=id", {
+    return adminFetch(SUPABASE_URL + "/rest/v1/menu_items?on_conflict=id", {
       method: "POST",
-      headers: headers({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+      headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify(rows)
     }).then(function (res) {
       if (!res.ok) {
@@ -217,9 +239,9 @@
   }
 
   function createOffer(offerRow) {
-    return fetch(SUPABASE_URL + "/rest/v1/offers", {
+    return adminFetch(SUPABASE_URL + "/rest/v1/offers", {
       method: "POST",
-      headers: headers({ Prefer: "return=representation" }),
+      headers: { "Content-Type": "application/json", Prefer: "return=representation" },
       body: JSON.stringify(offerRow)
     }).then(function (res) {
       if (!res.ok) {
@@ -232,9 +254,9 @@
   }
 
   function deleteOffer(id) {
-    return fetch(SUPABASE_URL + "/rest/v1/offers?id=eq." + encodeURIComponent(id), {
+    return adminFetch(SUPABASE_URL + "/rest/v1/offers?id=eq." + encodeURIComponent(id), {
       method: "DELETE",
-      headers: headers()
+      headers: { "Content-Type": "application/json" }
     }).then(function (res) {
       if (!res.ok) throw new Error("Offer delete failed (" + res.status + ")");
       return true;
@@ -242,9 +264,9 @@
   }
 
   function deleteAllOffers() {
-    return fetch(SUPABASE_URL + "/rest/v1/offers?id=not.is.null", {
+    return adminFetch(SUPABASE_URL + "/rest/v1/offers?id=not.is.null", {
       method: "DELETE",
-      headers: headers({ Prefer: "return=minimal" })
+      headers: { "Content-Type": "application/json", Prefer: "return=minimal" }
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (txt) {
@@ -284,9 +306,9 @@
       vat_included: Boolean(settings && settings.included),
       updated_at: new Date().toISOString()
     };
-    return fetch(SUPABASE_URL + "/rest/v1/site_settings?on_conflict=id", {
+    return adminFetch(SUPABASE_URL + "/rest/v1/site_settings?on_conflict=id", {
       method: "POST",
-      headers: headers({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+      headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify(body)
     }).then(function (res) {
       if (!res.ok) {
