@@ -322,11 +322,12 @@
       });
       if (matched.length === 0) return;
 
-      const card = document.createElement("section");
+      const card = document.createElement("details");
       card.className = "sec-card";
+      if (q) card.open = true;
 
-      const head = document.createElement("div");
-      head.className = "sec-card__head";
+      const head = document.createElement("summary");
+      head.className = "sec-card__head sec-card__summary";
       const sectionTitle = document.createElement("h2");
       sectionTitle.textContent = sec.title.ar || sec.id;
       const sectionCount = document.createElement("span");

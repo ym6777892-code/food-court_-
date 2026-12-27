@@ -612,3 +612,11 @@ body.show-odoo .odoo-input { display: inline-block; }
 .settings-danger{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 [hidden]{display:none !important}
 .admin-panel[hidden]{display:none !important}
+
+/* Collapsible Menu Sections (Accordion) */
+details.sec-card > summary.sec-card__summary{list-style:none;cursor:pointer;user-select:none}
+details.sec-card > summary.sec-card__summary::-webkit-details-marker{display:none}
+details.sec-card > summary.sec-card__summary h2::before{content:"▸";display:inline-block;margin-left:8px;color:#d90b0b;transition:transform .16s}
+details.sec-card[open] > summary.sec-card__summary h2::before{transform:rotate(-90deg)}
+details.sec-card:not([open]) > summary.sec-card__summary{border-bottom:none}
+details.sec-card > summary.sec-card__summary:hover{background:#faf8f5}
