@@ -246,7 +246,7 @@ window.FALLBACK_DATA = {"storageKey": "5b-lang", "brand": {"ar": "5 BURGER", "en
     const img = el("img", "pcard__img");
     img.src = item.image;
     img.alt = item.name[lang] || "";
-    img.loading = "lazy";
+    img.loading = "eager";
     media.appendChild(img);
 
     if (soldOut) {

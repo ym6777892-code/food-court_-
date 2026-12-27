@@ -1,4 +1,4 @@
-const CACHE_NAME = 'food-court-viewer-dock-v3';
+const CACHE_NAME = 'food-court-v4';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME));
@@ -10,12 +10,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Never intercept cross-origin requests (Supabase API, Storage images, Google Fonts, CDNs)
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(event.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+    fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match(event.request))
+    }).catch(() => caches.match(req))
   );
 });

@@ -246,7 +246,7 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     const img = el("img", "pcard__img");
     img.src = item.image;
     img.alt = item.name[lang] || "";
-    img.loading = "lazy";
+    img.loading = "eager";
     media.appendChild(img);
 
     if (soldOut) {

@@ -246,7 +246,7 @@ window.FALLBACK_DATA = {"storageKey": "e3genha-lang", "brand": {"ar": "أعجن�
     const img = el("img", "pcard__img");
     img.src = item.image;
     img.alt = item.name[lang] || "";
-    img.loading = "lazy";
+    img.loading = "eager";
     media.appendChild(img);
 
     if (soldOut) {
