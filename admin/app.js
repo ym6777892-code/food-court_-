@@ -1188,6 +1188,13 @@
     });
   }
 
+  window.FoodCourtAdminBridge = {
+    getState: () => state,
+    getActiveBrand: () => activeBrand,
+    setActiveBrand: bid => { if (state && state.brands && state.brands[bid]) activeBrand = bid; },
+    markDirty, renderTabs, renderEditor, toast, save: savePreview
+  };
+
   if (authApi) {
     authApi.getSession().then(applyAuthState).catch(function () {
       applyAuthState({ isAdmin: false });

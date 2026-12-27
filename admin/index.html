@@ -97,6 +97,56 @@
       </div>
     </details>
 
+    <details id="excelImporterDetails" class="offer-sender excel-importer">
+      <summary>📊 استيراد / تحديث المنيو من ملف Excel (.xlsx / .csv)</summary>
+      <div class="offer-sender__body">
+        <div class="excel-top-grid">
+          <label class="field"><span>المطعم المستهدف</span>
+            <select id="xlBrandSelect" class="offer-select">
+              <option value="go-crispy">GO CRISPY</option>
+              <option value="e3genha">أعجنها</option>
+              <option value="5-burger">5 BURGER</option>
+              <option value="batatsaya">بطاطساية</option>
+              <option value="mabhara">مبهرة</option>
+            </select>
+          </label>
+          <button id="xlDownloadTemplateBtn" type="button" class="btn btn--tool">⬇ تحميل قالب إكسل</button>
+        </div>
+        <label class="xl-dropzone">
+          <input id="xlFileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+          <strong>اضغط لاختيار ملف Excel (.xlsx / .csv)</strong>
+          <span>يتم تجاهل أعمدة التكلفة والنسبة والتقييم تلقائياً</span>
+        </label>
+        <div id="xlFileMeta" class="xl-meta" hidden></div>
+        <div id="xlMappingBox" class="xl-mapping-box" hidden>
+          <div class="xl-mapping-head">
+            <strong>مطابقة الأعمدة</strong>
+            <label class="toggle-chip"><input id="xlHideMissing" type="checkbox"><span>إخفاء الأصناف غير الموجودة</span></label>
+          </div>
+          <div class="xl-map-grid">
+            <label class="field"><span>القسم</span><select id="xlMapCategory" class="offer-select"></select></label>
+            <label class="field"><span>الاسم عربي *</span><select id="xlMapNameAr" class="offer-select"></select></label>
+            <label class="field"><span>الاسم إنجليزي</span><select id="xlMapNameEn" class="offer-select"></select></label>
+            <label class="field"><span>سعر البيع</span><select id="xlMapPrice" class="offer-select"></select></label>
+            <label class="field"><span>سعر M</span><select id="xlMapPriceM" class="offer-select"></select></label>
+            <label class="field"><span>سعر L</span><select id="xlMapPriceL" class="offer-select"></select></label>
+            <label class="field"><span>الوصف عربي</span><select id="xlMapDescAr" class="offer-select"></select></label>
+            <label class="field"><span>الوصف إنجليزي</span><select id="xlMapDescEn" class="offer-select"></select></label>
+            <label class="field"><span>متاح</span><select id="xlMapAvailable" class="offer-select"></select></label>
+            <label class="field"><span>كود Odoo</span><select id="xlMapOdooId" class="offer-select"></select></label>
+          </div>
+        </div>
+        <div id="xlPreviewWrap" class="xl-preview-wrap" hidden>
+          <div id="xlSummary" class="xl-summary"></div>
+          <div id="xlWarnings" class="xl-warnings" hidden></div>
+          <div class="xl-table-scroll"><table class="xl-table"><thead><tr><th>الحالة</th><th>القسم</th><th>الصنف</th><th>السعر</th></tr></thead><tbody id="xlPreviewBody"></tbody></table></div>
+          <div class="xl-actions">
+            <button id="xlApplyBtn" type="button" class="btn btn--accent" disabled>تطبيق للمراجعة</button>
+            <button id="xlApplySaveBtn" type="button" class="btn btn--primary" disabled>تطبيق وحفظ في Supabase ✓</button>
+          </div>
+        </div>
+      </div>
+    </details>
     <!-- Restaurant Tabs -->
     <nav id="brandTabs" class="brand-tabs" aria-label="اختر المطعم"></nav>
 
@@ -230,5 +280,7 @@
   <script src="../js/supabase-config.js"></script>
   <script src="auth.js"></script>
   <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="excel-import.js"></script>
 </body>
 </html>

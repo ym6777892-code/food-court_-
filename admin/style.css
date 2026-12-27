@@ -564,3 +564,20 @@ body.show-odoo .odoo-input { display: inline-block; }
 .sent-offer-item__info { flex: 1; min-width: 0; }
 .sent-offer-item__info strong { display: block; font-size: .84rem; font-weight: 800; }
 .sent-offer-item__info small { display: block; font-size: .72rem; color: var(--muted); }
+
+.excel-importer{margin-bottom:14px}
+.excel-top-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.xl-dropzone{display:grid;gap:4px;place-items:center;text-align:center;padding:18px;border:2px dashed rgba(27,25,23,.22);border-radius:14px;background:#faf8f5;cursor:pointer}
+.xl-dropzone span{font-size:.76rem;color:#6b6359}
+.xl-meta{font-size:.78rem;font-weight:700;color:#15803d;background:#f0fdf4;border-radius:10px;padding:7px 12px}
+.xl-mapping-box{display:grid;gap:10px;padding:12px;border:1px solid rgba(27,25,23,.11);border-radius:12px;background:#faf8f5}
+.xl-mapping-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem}
+.xl-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.xl-preview-wrap{display:grid;gap:10px}.xl-summary{display:flex;gap:8px;flex-wrap:wrap}
+.xl-badge{padding:3px 9px;border-radius:999px;font-size:.74rem;font-weight:800}
+.xl-badge--new{background:#dcfce7;color:#166534}.xl-badge--update{background:#dbeafe;color:#1e40af}
+.xl-badge--same{background:#f3f4f6;color:#4b5563}.xl-badge--hide{background:#fee2e2;color:#991b1b}.xl-badge--warn{background:#fef3c7;color:#92400e}
+.xl-warnings{font-size:.76rem;color:#92400e;background:#fffbeb;border-radius:10px;padding:8px 12px}
+.xl-table-scroll{max-height:280px;overflow:auto;border:1px solid rgba(27,25,23,.11);border-radius:12px;background:#fff}
+.xl-table{width:100%;border-collapse:collapse;font-size:.8rem}.xl-table th,.xl-table td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(27,25,23,.11)}
+.xl-old-price{text-decoration:line-through;color:#6b6359;margin-left:4px}.xl-actions{display:flex;gap:8px;flex-wrap:wrap}
