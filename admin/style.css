@@ -610,3 +610,5 @@ body.show-odoo .odoo-input { display: inline-block; }
 .settings-note{margin:2px 0 0;font-size:.8rem;color:#6b6359}
 .settings-divider{height:1px;background:rgba(27,25,23,.09);margin:4px 0}
 .settings-danger{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[hidden]{display:none !important}
+.admin-panel[hidden]{display:none !important}
