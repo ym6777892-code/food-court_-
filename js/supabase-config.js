@@ -244,6 +244,49 @@
     });
   }
 
+  // Site-wide Tax/VAT settings (synced to all customer devices)
+  function fetchTaxSettings() {
+    return fetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.default&select=vat_rate,vat_included", {
+      headers: headers(),
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) return null;
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) return null;
+      const r = rows[0];
+      const rate = Number(r.vat_rate);
+      return {
+        rate: Number.isFinite(rate) && rate >= 0 && rate <= 100 ? rate : 14,
+        included: typeof r.vat_included === "boolean" ? r.vat_included : true
+      };
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function saveTaxSettings(settings) {
+    const rate = Number(settings && settings.rate);
+    const body = {
+      id: "default",
+      vat_rate: Number.isFinite(rate) && rate >= 0 && rate <= 100 ? rate : 14,
+      vat_included: Boolean(settings && settings.included),
+      updated_at: new Date().toISOString()
+    };
+    return fetch(SUPABASE_URL + "/rest/v1/site_settings?on_conflict=id", {
+      method: "POST",
+      headers: headers({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) {
+          throw new Error("Tax save failed (" + res.status + "): " + txt);
+        });
+      }
+      return true;
+    });
+  }
+
   window.FC_SUPABASE = {
     url: SUPABASE_URL,
     key: SUPABASE_KEY,
@@ -255,6 +298,8 @@
     fetchOffers: fetchOffers,
     createOffer: createOffer,
     deleteOffer: deleteOffer,
-    deleteAllOffers: deleteAllOffers
+    deleteAllOffers: deleteAllOffers,
+    fetchTaxSettings: fetchTaxSettings,
+    saveTaxSettings: saveTaxSettings
   };
 })();

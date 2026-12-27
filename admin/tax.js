@@ -63,14 +63,28 @@
     if (st) {
       st.vat_rate = settings.rate;
       st.vat_included = settings.included;
-      if (b.markDirty) b.markDirty();
-    }
-    if (b && b.toast) {
-      b.toast(settings.included
-        ? `تم حفظ الضريبة (${settings.rate}% — شاملة)`
-        : `تم حفظ الضريبة (${settings.rate}% — غير شاملة)`);
     }
     updatePreview();
+
+    const sb = window.FC_SUPABASE;
+    const btn = $("taxSaveBtn");
+    if (sb && sb.saveTaxSettings) {
+      if (btn) { btn.disabled = true; btn.textContent = "جاري الحفظ..."; }
+      sb.saveTaxSettings(settings).then(() => {
+        if (b && b.toast) {
+          b.toast(settings.included
+            ? `تم حفظ الضريبة على Supabase لكل العملاء (${settings.rate}% — شاملة) ✓`
+            : `تم حفظ الضريبة على Supabase لكل العملاء (${settings.rate}% — غير شاملة) ✓`);
+        }
+      }).catch(err => {
+        console.error(err);
+        if (b && b.toast) b.toast("تعذر الحفظ على Supabase — تأكد من تشغيل ملف tax-settings.sql");
+      }).finally(() => {
+        if (btn) { btn.disabled = false; btn.textContent = "حفظ إعدادات الضريبة ✓"; }
+      });
+    } else if (b && b.toast) {
+      b.toast("تم الحفظ محلياً فقط");
+    }
   }
 
   function applyTaxToPrices() {
@@ -136,6 +150,18 @@
     $("taxRateInput").value = String(saved.rate);
     if ($("taxIncludedToggle")) $("taxIncludedToggle").checked = saved.included;
     updatePreview();
+
+    // Sync latest value from Supabase when panel loads
+    const sb = window.FC_SUPABASE;
+    if (sb && sb.fetchTaxSettings) {
+      sb.fetchTaxSettings().then(remote => {
+        if (!remote) return;
+        $("taxRateInput").value = String(remote.rate);
+        if ($("taxIncludedToggle")) $("taxIncludedToggle").checked = remote.included;
+        try { localStorage.setItem(TAX_KEY, JSON.stringify(remote)); } catch (_e) {}
+        updatePreview();
+      });
+    }
 
     $("taxRateInput").addEventListener("input", updatePreview);
     if ($("taxIncludedToggle")) $("taxIncludedToggle").addEventListener("change", updatePreview);

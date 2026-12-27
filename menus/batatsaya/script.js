@@ -441,6 +441,17 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
 
   function loadLatestData() {
     function applyLiveSupabase() {
+      if (window.FC_SUPABASE && window.FC_SUPABASE.fetchTaxSettings) {
+        window.FC_SUPABASE.fetchTaxSettings().then(function (remoteTax) {
+          if (!remoteTax) return;
+          try { localStorage.setItem("fc_tax_settings_v1", JSON.stringify(remoteTax)); } catch (_e) {}
+          const vatTxt = lang === "ar"
+            ? `الأسعار بالجنيه المصري ${remoteTax.included ? "وشاملة" : "وغير شاملة"} ضريبة القيمة المضافة ${remoteTax.rate}%`
+            : `Prices in EGP, ${remoteTax.rate}% VAT ${remoteTax.included ? "included" : "not included"}`;
+          const v1 = document.getElementById("vatNote"); if (v1) v1.textContent = vatTxt;
+          const v2 = document.getElementById("footVat"); if (v2) v2.textContent = vatTxt;
+        });
+      }
       if (window.FC_SUPABASE && window.FC_SUPABASE.fetchMenuItems) {
         return window.FC_SUPABASE.fetchMenuItems(BRAND_ID).then(function (rows) {
           if (rows && rows.length > 0) {
