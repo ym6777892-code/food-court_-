@@ -2758,21 +2758,6 @@
             },
             {
               "name": {
-                "ar": "بيني بيستو",
-                "en": "Penne Pesto"
-              },
-              "desc": {
-                "ar": "فراخ، صوص بيستو، صوص أبيض",
-                "en": "Chicken, pesto, white sauce"
-              },
-              "price": 275,
-              "id": "mabhara_pasta_04",
-              "odoo_id": null,
-              "available": true,
-              "image": null
-            },
-            {
-              "name": {
                 "ar": "بيني تونة",
                 "en": "Penne Tuna"
               },
@@ -2810,7 +2795,7 @@
                 "ar": "صوص أحمر حار، فلفل ألوان، زيتون",
                 "en": "Spicy red sauce, bell peppers, olives"
               },
-              "price": 235,
+              "price": 120,
               "id": "mabhara_pasta_07",
               "odoo_id": null,
               "available": true,
@@ -2872,36 +2857,6 @@
                 "en": ""
               },
               "price": 250,
-              "odoo_id": null,
-              "available": true,
-              "image": null
-            },
-            {
-              "id": "mabhara_pasta_12",
-              "name": {
-                "ar": "فروت دي ماري بالوايت صوص (سي فود)",
-                "en": "Frutti di Mare White Sauce (Seafood)"
-              },
-              "desc": {
-                "ar": "",
-                "en": ""
-              },
-              "price": 350,
-              "odoo_id": null,
-              "available": true,
-              "image": null
-            },
-            {
-              "id": "mabhara_pasta_13",
-              "name": {
-                "ar": "باستا ميت بولز",
-                "en": "Meatballs Pasta"
-              },
-              "desc": {
-                "ar": "",
-                "en": ""
-              },
-              "price": 280,
               "odoo_id": null,
               "available": true,
               "image": null
@@ -2985,7 +2940,7 @@
                 "ar": "فراخ متبلة وصوص النودلز",
                 "en": "Marinated chicken, noodle sauce"
               },
-              "price": 185,
+              "price": 180,
               "id": "mabhara_noodles_01",
               "odoo_id": null,
               "available": true,
@@ -3146,7 +3101,7 @@
                 "ar": "صدور فراخ، أرز برياني، صوص برياني",
                 "en": "Chicken breast, biryani rice, biryani sauce"
               },
-              "price": 335,
+              "price": 305,
               "id": "mabhara_biryani_04",
               "odoo_id": null,
               "available": true,
@@ -3201,21 +3156,6 @@
             "en": "Soups"
           },
           "items": [
-            {
-              "id": "mabhara_soups_01",
-              "name": {
-                "ar": "شوربة كريمي تشكن مشروم",
-                "en": "Creamy Chicken Mushroom Soup"
-              },
-              "desc": {
-                "ar": "",
-                "en": ""
-              },
-              "price": 210,
-              "odoo_id": null,
-              "available": true,
-              "image": null
-            },
             {
               "id": "mabhara_soups_02",
               "name": {
