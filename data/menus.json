@@ -3157,6 +3157,21 @@
           },
           "items": [
             {
+              "id": "mabhara_soups_01",
+              "name": {
+                "ar": "شوربة كريمي تشكن مشروم",
+                "en": "Creamy Chicken Mushroom Soup"
+              },
+              "desc": {
+                "ar": "",
+                "en": ""
+              },
+              "price": 210,
+              "odoo_id": null,
+              "available": true,
+              "image": null
+            },
+            {
               "id": "mabhara_soups_02",
               "name": {
                 "ar": "شوربة كريمي مشروم",

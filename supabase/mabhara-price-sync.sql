@@ -9,7 +9,6 @@ UPDATE public.menu_items SET price = 305, updated_at = now() WHERE id = 'mabhara
 -- 2) Remove cancelled item ("لاغي" in Excel) & higher-priced duplicate pasta items
 DELETE FROM public.menu_items
 WHERE id IN (
-  'mabhara_soups_01', -- شوربة كريمي تشكن مشروم (لاغي)
   'mabhara_pasta_04', -- بيني بيستو 275 (مكرر — أبقينا بيستو تشيكن 250)
   'mabhara_pasta_13', -- باستا ميت بولز 280 (مكرر — أبقينا سباجيتي كرات اللحم 250)
   'mabhara_pasta_12'  -- فروت دي ماري 350 (مكرر — أبقينا بيني سي فود 305)
