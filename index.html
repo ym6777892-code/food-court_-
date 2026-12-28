@@ -13,13 +13,18 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="food_court_logo.jpg">
-  <link rel="apple-touch-icon" href="food_court_logo.jpg">
+    <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FOOD COURT">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://armxlfhlyrwfloyesdoi.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="hub">
@@ -32,6 +37,12 @@
           </svg>
         </span>
         <span class="notif-dot" id="notif-dot" hidden></span>
+      </button>
+      <button id="install-app-btn" class="install-btn" type="button" hidden aria-label="تثبيت التطبيق">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+        </svg>
+        <span>تثبيت التطبيق</span>
       </button>
       <button id="lang-toggle" class="lang-btn" type="button" data-i18n-aria="langAria">
         <span data-i18n="langBtn">EN</span>
@@ -297,5 +308,6 @@
   <script src="js/supabase-config.js?v=8" defer></script>
   <script src="script.js?v=5" defer></script>
   <script src="js/fc-guest-offers-ui.js?v=2" defer></script>
+  <script src="js/pwa-install.js?v=1" defer></script>
 </body>
 </html>

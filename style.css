@@ -961,3 +961,26 @@ body.profile-open .fc-offer-login-pill {
   transition: background .16s;
 }
 .viewer-dock__home:hover { background: #d90b0b; border-color: #d90b0b; }
+
+/* PWA Install App button */
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(217, 11, 11, .28);
+  transition: background .16s, transform .12s;
+  white-space: nowrap;
+}
+.install-btn:hover { background: var(--red-dark); }
+.install-btn:active { transform: scale(.95); }
+.install-btn[hidden] { display: none !important; }

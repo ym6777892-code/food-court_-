@@ -1,6 +1,6 @@
-const CACHE_NAME = 'food-court-v6';
+const CACHE_NAME = 'food-court-v7';
 const IMG_CACHE = 'food-court-imgs-v1';
-const STATIC_EXT = /\.(?:css|js|jpg|jpeg|png|webp|svg|woff2?)$/i;
+const STATIC_EXT = /\.(?:css|js|jpg|jpeg|png|webp|svg|woff2?|webmanifest)$/i;
 const SUPABASE_IMG_PREFIX = 'https://armxlfhlyrwfloyesdoi.supabase.co/storage/v1/object/public/';
 
 self.addEventListener('install', (event) => {
